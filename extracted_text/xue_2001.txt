@@ -1,0 +1,625 @@
+                                   Applied Thermal Engineering 21 (2001) 1829±1844
+                                                                                      www.elsevier.com/locate/apthermeng
+
+
+
+
+Performance evaluation of the recuperative heat exchanger in
+            a miniature Joule±Thomson cooler
+                                   H. Xue a,*, K.C. Ng b, J.B. Wang b
+      a
+           Mechanical Engineering Department, California State Polytechnic University, 3801 West Temple Avenue,
+                                               Pomona, CA 91768, USA
+          b
+            Department of Mechanical Engineering, National University of Singapore, Singapore 119260, Singapore
+                                     Received 10 July 2000; accepted 24 April 2001
+
+
+
+Abstract
+   To develop eective heat exchangers for miniature and micro-Joule±Thomson (J±T) cooling system, the
+performance of the recuperative heat exchanger in a miniature J±T cooler is analyzed and evaluated. The
+evaluation is based on a theoretical model of the Hampson-type counter-¯ow heat exchanger. The eect of
+the pressure and temperature-dependent properties and longitudinal heat conduction are considered. The
+results of the numerical simulation are validated with the corresponding experimental measurements. The
+performance of the heat exchanger on eectiveness, ¯ow and various heat conduction losses as well as
+lique®ed yield fraction are analyzed and discussed. The simulation model provides a useful tool for mini-
+ature J±T cooler design. Ó 2001 Elsevier Science Ltd. All rights reserved.
+
+Keywords: Joule±Thomson cooler; Heat exchanger; Performance; Eectiveness; Heat losses
+
+
+
+
+1. Introduction
+
+   Miniature Joule±Thomson (J±T) cooler is widely used in electronic industry for thermal
+management of power intensive electronic components [1,2], due to its special features of short
+cool-down time, simple con®guration and no moving parts. Recent developments of the J±T
+cooler have been in the realm of miniaturization of the heat exchanger using micro machining
+technique [3,4]. The J±T eect can be ampli®ed by using a cold gas to pre-cool an incoming
+gas within a counter-¯ow heat exchanger. To miniaturize the J±T cooler, the return gas after
+throttling expansion is integrally housed with a recuperative heat exchanger. The coecient of
+
+  *
+   Corresponding author. Tel.: +1-909-869-4304; fax: +1-909-869-4341.
+   E-mail address: hxue@csupomona.edu (H. Xue).
+
+1359-4311/01/$ - see front matter Ó 2001 Elsevier Science Ltd. All rights reserved.
+PII: S 1 3 5 9 - 4 3 1 1 ( 0 1 ) 0 0 0 5 0 - 3
+1830                 H. Xue et al. / Applied Thermal Engineering 21 (2001) 1829±1844
+
+
+  Nomenclature
+
+  A      cross-sectional area of ¯ow passage, m2
+  C      capacity rate
+  Cp     isobaric speci®c heat, J/(kg K)
+  Cv     isochoric speci®c heat, J/(kg K)
+  D, d   diameter of tubes, m
+  e      emissivity,
+  f      fanning friction factor
+  G      mass velocity, kg/(m2 s)
+  h      heat transfer coecient, W/(m2 K)
+  L      length of the heat exchanger, m
+  k      thermal conductivity, W/(m K)
+  m_     mass ¯ow-rate, kg/s
+  Mv     volume ¯ow-rate, SLPM
+  NTU    conductance ratio
+  P      pressure, Pa
+  p      perimeter of heat transfer, m
+  Pr     Prandtl number
+  R      ideal gas constant, J/(kg K)
+  Re     Reynolds number
+  T      temperature, K
+  u      average gas velocity, m/s
+  x      axial coordinate, m
+  X      dimensionless length
+  y      lique®ed yield fraction
+  Greeks
+  U      dimensionless pressure
+  H      dimensionless temperature
+  W      ratio of total loss of longitudinal heat conduction to ¯ow loss
+  X      normalized total energy loss
+  k      dimensionless longitudinal conduction parameter
+  g      dynamic viscosity, Pa s
+  l      capacity rate ratio
+  r      Stefan±Boltzmann constant
+  q      density, kg/m3
+  e      eectiveness
+  Subscripts
+  1, 2, 3, 4, 5, 10 State point
+  amb ambient (room temperature) condition
+  c        cold ¯uid or Low-pressure gas
+  ci       capillary inside
+                      H. Xue et al. / Applied Thermal Engineering 21 (2001) 1829±1844             1831
+
+
+  co      capillary outside
+  cr      critical state
+  cu      copper
+  f       saturated liquid state
+  g       saturated steam state
+  H       hydraulic
+  h       hot ¯uid or High-pressure gas
+  hel     helical
+  in      inlet
+  m       mandrel
+  min     minimum
+  mo      mandrel outside
+  mn      monel alloy
+  out     outlet
+  pc      polycarbonate
+  r       radiation
+  s       shield
+  si      shield inside
+  so      shield outside
+  ss      stainless steel
+  w       wall of ®nned capillary
+
+
+performance (COP) attainable in a J±T cooler is strongly dependent on the eectiveness of heat
+exchanger used and operating pressures.
+   There are dierent types of recuperative heat exchangers used in the miniature J±T cooler.
+Hampson type exchanger is widely used, in which the high-pressure tube is ®nned with copper
+ribbon and wound in a helix within the annular space of co-axial cylinders [5]. So far there is limited
+experimental and theoretical work reported in the literature because of complicated analysis in-
+volving compressible working media, variable physical properties, longitudinal heat conduction as
+well as complex geometry. Studies on transient characteristics of the cold-down process for a ®xed-
+ori®ce J±T cryocooler were performed by Chou et al. [6,7]. Maytal [8] carried out an experiment
+using regulated J±T cryocooler to analyze and formulate the relationship between pressure and
+operating time. Similarly, Chien et al. [9] conducted a study on transient characteristics of cold-
+down process for a self-regulating J±T cryocooler. Many of these theoretical analyses ignored local
+variation of physical properties and their models were not validated with experiments. In addition,
+the presence of heat leaks in the longitudinal direction of the heat exchanger was often neglected.
+   In this study, we are motivated by the development of eective heat exchangers for miniature
+and micro J±T cooling system. Attention is focused on the eect of reduction on heat exchanger
+surface area as well as the in¯uence of axial heat conduction. A mathematical model of the
+Hampson type counter-¯ow heat exchanger is developed using a database that covers the entire
+working range of temperature and pressure. The results of the numerical simulation are validated
+with our experiments and thus the eectiveness of heat exchanger is determined.
+1832                 H. Xue et al. / Applied Thermal Engineering 21 (2001) 1829±1844
+
+2. Mathematical model
+
+   A Hampson-type J±T exchanger is shown in Fig. 1, which consists of a coiled-capillary with
+helical ®ns, an inner mandrel tube and an outer shield tube. The incoming high-pressure gas enters
+a coiled-capillary, and expands to the cold end of the J±T cooler. After the expansion, the cold gas
+
+
+
+
+                                    Fig. 1. Hampson-type J±T cooler.
+                      H. Xue et al. / Applied Thermal Engineering 21 (2001) 1829±1844            1833
+
+
+
+
+                                    Fig. 2. T±S diagram of J±T cooler.
+
+
+
+returns through a complexly-shaped passage that is enveloped by the ®nned capillary, the outer
+surface of the mandrel and inner surface of the shield. The thermodynamic processes of the J±T
+cooler, involving the Argon as the working ¯uid, are illustrated on a T±S diagram in Fig. 2. From
+state 2 to 3, the high-pressure gas is cooled in a Hampson-type counter-¯ow heat exchanger by the
+low-pressure returning ¯uid after throttling expansion. From 5 to 1, the saturated vapor merges
+into unlique®ed gas in the heat exchanger to pre-cool the high-pressure gas. It is obvious that the
+Argon experiences dramatic changes in pressure and temperature within the heat exchanger. Fig.
+3 shows the control volume of the heat exchanger, which comprises the two counter-¯ow gas
+streams. The ¯ow is assumed steady, one-dimensional and compressible. The longitudinal heat
+conduction within the ®nned capillary, mandrel and shield are also considered.
+   To account for the thermo-physical properties of argon, the relationship for computing
+properties, such as density q, speci®c heat Cp , viscosity g and thermal conductivity k, as a function
+of P and T has been established. The physical property correlations have been compared with the
+
+
+
+
+                               Fig. 3. Model of counter-¯ow heat exchanger.
+1834                         H. Xue et al. / Applied Thermal Engineering 21 (2001) 1829±1844
+
+tabulated data of the International Thermodynamics Table [10]. Deviations in density, speci®c
+heat and viscosity are found to be less than 0.3%, and those of thermal conductivity are less than
+0.5%, except a narrow temperature and pressure range near the critical point [11,12].
+   The set of governing equations are as follows:
+
+
+2.1. Continuity equation
+
+     dm_   d GA
+                  0;                                                                    1
+     dx      dx
+where m_  quA  GA is a constant, G  qu is the mass velocity of ¯uid and volume ¯ow rate is
+                _
+given by Mv  m=q.
+
+
+2.2. Momentum equation
+
+  From the Navier±Stokes equations, the pressure drop for the capillary is given by
+                             
+    dP      2f        dq 1      1
+                                    ;                                                          2
+    dx     qDH        dP q2 G2
+where dP =dx represents pressure drop of the ¯uid, f is friction factor, and dq=dP can be obtained
+from the equation of state of argon [12]. The Fanning friction factor in a helical coil is given by
+[13]
+
+       f  0:184 1  3:5Dci =Dhel =Re0:2 :                                                     3
+
+2.3. Energy equations
+
+  Energy conservation equations have to be derived separately for the following components of
+the exchanger. The temperature variations in radial direction of the conductive components are
+not considered.
+  (i) High pressure gas
+            dTh
+       m_ h Cph  hh pci Tw ±Th ;                                                            4
+            dx
+where hh is convective heat transfer coecient on high-pressure gas side. A well-known turbulent
+¯ow correlation proposed by Flynn [13], is employed in the modeling, i.e.,
+                                       2=3
+       hh  0:023Cph Gh Reh 0:2 Prh          1  3:5Dci =Dhel ;                                5
+             _ h . The above correlation is suitable for single-phase turbulent ¯ow with
+where Gh  m=A
+Re > 1:0  104 .
+  (ii) Low-pressure gas
+                  dTc
+       m_ c Cpc        hc pco Tc   Tw   psi Tc     Ts   pmo Tc   Tm ;                   6
+                  dx
+                                    H. Xue et al. / Applied Thermal Engineering 21 (2001) 1829±1844   1835
+
+where hc is convective heat transfer coecient on low-pressure gas side. The following empirical
+correlation suggested by Flynn [13] is used
+     hc  0:26Cpc Gc Rec 0:4 Prc 2=3 ;                                                                 7
+             _ c . The above correlation is suitable for the range of turbulent ¯ow of 2  103 <
+where Gc  m=A
+Re < 3:2  104 . An equivalent hydraulic diameter DH;c is used for calculating the Reynolds
+number.
+  (iii) Finned capillary
+         d2 Tw
+     kw Aw      hh pci Tw                   Th   hc pco Tw    Tc ;                                 8
+          dx2
+  (iv) Mandrel tube
+           d2 Tm
+     km Am        hc pmo Tm                   Tc ;                                                   9
+            dx2
+  (v) Shield tube
+         d2 Ts
+     k s As                                   4
+                hc psi Ts Tc   hr pso Ts4 Tamb :                                    10
+          dx2
+  Radiative heat transfer between the ambient and the shield is accounted for in the energy
+balance. The equivalent radiative heat transfer coecient is given by
+                           r
+     hr                                                                                            11
+              1
+              es
+                  AAsor       1
+                               er
+                                     1
+
+where es and er are emissivities of the shield and ambient, respectively, and r is Stefan±Boltzmann
+constant.
+   Before solving the above set of ordinary dierential equations, the governing equations are
+recast into non-dimensional form. Non-dimensional variables used are de®ned as
+
+     X  Lx ; U  PP2
+     Hh  TTh2 TT55 ;                 Hc  TT2c TT55 ;   Hw  TTw2 TT55 ;
+     Hm  TTm2 TT55 ;                 Hs  TT2s TT55 ;   Hamb  Tamb
+                                                                   T2 T5
+                                                                          T5
+                                                                             ;
+     kw  CkwminAwL ;                        s As
+                                      ks  Ckmin L
+                                                   ;          km Am
+                                                         km  Cmin L ;
+
+where Cmin is the minimum capacity rate between Ch  m_ h Cph and Cc  m_ c Cpc . The conduction
+parameters describe the relative importance of heat conduction compared to the energy ¯ow
+carried by the ¯uid. The ratios of the capacity rate are given as
+     l1  Ch =Cmin ;                l2  Cc =Ch
+  Therefore, Eqs. (2), (4), (6) and (8)±(10) become
+                                   
+    dU        2L             dq 1      q
+        f            P2                   ;                                                          12
+    dX        Dci           dP q G2
+1836                    H. Xue et al. / Applied Thermal Engineering 21 (2001) 1829±1844
+
+          dHh
+       l1       NTUh Hw Hh ;                                                                     13
+           dX
+                                                                         
+             dHc             Aco                        Asi               Amo
+       l1 l2      NTUc Hc         Hw                         Hs               Hm ;                14
+             dX               Ac                        Ac                Ac
+                            
+          d2 Hw          Aco
+       kw        NTUc         Hw        Hc   NTUh Hw                  Hh ;                     15
+           dX 2          Ac
+                            
+          d2 Hm          Amo
+       km        NTUc         Hm         Hc ;                                                    16
+           dX 2          Ac
+                                                                         
+          d2 Hs         Asi                                   Aso        hr
+       ks        NTUc      Hs         Hc   NTUc                                H4s   H4amb :   17
+          dX  2         Ac                                    Ac         hc
+The conductance ratios are introduced using the concept of numbers of transfer unit (NTU),
+which are de®ned as follows:
+
+                hh Ah                     hc Ac
+       NTUh            and NTUc               ;
+                Cmin                      Cmin
+
+where Ah  Aci is the convective heat transfer area of the high-pressure gas, and Ac  Aco  Amo 
+Asi  is the overall convective heat transfer area of the low-pressure gas.
+    The boundary conditions for above equations are follows:
+
+  At x  0, or X  0, H0h  1; H0w  1; H0s  1; H0m  1; U  1
+  At x  L, or X  1, H1c  0; dH1w =dX  0; dH1s =dX  0; dH1m =dX  0
+
+  The governing dierential equations are solved using a ®nite-volume scheme. Equations of
+thermo-physical properties varying with temperature and pressure and correlations of tempera-
+ture-dependent thermal conductivities of materials are coupled with the numerical process.
+During each iteration, the dynamic state thermo-physical properties of argon are updated ac-
+cording to the local values of P and T.
+  The assembled computer code invokes the IMSL routines. It is computed on a Pentium III PC
+using a Fortran compiler with typical CPU time of 20 min per run. The number of iteration for
+such a run is about 1000.
+
+
+
+3. Experimental validation
+
+   In order to validate the numerical model, a Hampson-type J±T cooler was designed and built,
+as shown in Fig. 1. The con®guration of experimental apparatus is shown schematically in Fig. 4.
+Pure argon gas at 120±180 bar is tapped from a gas tank into the Hampson-type heat exchanger.
+The high-pressure argon is expanded in the helical ®nned capillary tube where the J±T eect takes
+                      H. Xue et al. / Applied Thermal Engineering 21 (2001) 1829±1844            1837
+
+
+
+
+                               Fig. 4. Schematic of experimental apparatus.
+
+
+
+
+place due to the rapid expansion of the gas. At the end of the capillary tube, the argon is expe-
+rienced a free expansion at supersonic speed reaching the vapor liquid equilibrium state corre-
+sponding to its saturation pressure and temperature. Cooling load is introduced by an external
+DC thick ®lm resistant heater, which is exposed to the impinging jet of argon and can be con-
+trolled during the experiment up to 4.5 W. In the recuperative process, the returning gas ¯ows
+over the outer surface of the capillary tube to pre-cool the incoming gas and amplify the J±T
+coecient of the argon in its expansion process. Temperatures are measured by Type K ther-
+mocouples that are mineral-insulated stainless steel sheathed probes and 0.5 mm in diameter. The
+thermocouples were calibrated with an accuracy of 1°C. Three pressure transducers with fully
+signal conditioned and temperature compensated functions were employed to record the pressure.
+They were calibrated with a relative accuracy of 1%. Type AWM 5104VA ¯ow rate meter made by
+Honeywell is a microbridge mass air¯ow sensor with the linearity error of 3% reading, and
+repeatability and hysteresis of 0.5% reading, which was also calibrated using argon. All sensors
+were connected to a HP 34970A data logger. A photograph of experimental system is shown in
+Fig. 5.
+   For a given test, several variables are monitored: P2 , T2 , P5 , T5 , Mv and T10 . The transient
+variations of temperature and pressure at two dierent inlet pressures P2  179:12 bar and
+P2  140:47 bar are shown in Figs. 6 and 7, respectively. It is observed that the J±T cooler has a
+rapid cold-down rate at higher supply pressure, which is typically about 30 s. The minimum
+temperature achieved at the cold end is around 110 K. Steady state conditions were achieved in
+less than 1 min for all tests. Uncertainty analyses of the experimental data were performed using
+the root-sum-square (RSS) model with 95% con®dence level. The uncertainty of the measured
+temperature was 1.1 K, and uncertainties for pressure and ¯ow rate were 1.5% and 3.4% of
+the reading, respectively.
+   Table 1 lists the experimental results at ®ve inlet pressures. They represent averages of the real
+time data measured at steady state. A comparison between the predicted and measured T10 , the
+1838                    H. Xue et al. / Applied Thermal Engineering 21 (2001) 1829±1844
+
+
+
+
+                                Fig. 5. A photograph of experimental apparatus.
+
+
+
+
+       Fig. 6. Transient variations of temperature and pressure at Ph;in  179:12 bar and q  17:83 W/cm2 .
+
+
+
+
+outlet temperature of the returning gas on the Hampson-type J±T heat exchanger, is also tabu-
+lated. As evidenced in the table, the relative errors are less than 0.6%.
+                           H. Xue et al. / Applied Thermal Engineering 21 (2001) 1829±1844                       1839
+
+
+
+
+          Fig. 7. Transient variations of temperature and pressure at Ph;in  140:47 bar and q  17:83 W/cm2 .
+
+
+Table 1
+Experimental data and simulation results of T10
+  P2           P5         Mv         T2           T5       T10 (K)
+  (bar)        (bar)      (SLPM)     (K)          (K)      Experiment      Simulation        Relative error, %
+  179.12       1.7272     13.927     291.49       110.36   282.57          284.18            0.5689
+  169.86       1.7460     13.102     291.40       110.42   283.73          284.26            0.1884
+  160.10       1.6362     11.943     292.25       109.90   284.77          285.48            0.2476
+  149.66       1.4713     10.948     292.14       109.28   284.90          285.65            0.2624
+  140.47       1.3426     10.145     291.94       108.70   284.98          285.65            0.2351
+
+
+4. Results and discussion
+
+   Dierent from the conventional counter-¯ow heat exchanger analysis, signi®cant pressure drop
+in the capillary is considered. Physical properties are varied along the both hot and cold ¯ow
+passages. The ¯ow and heat transfer characteristics of the Hampson-type heat exchanger is largely
+dependent on the local distribution of pressure and temperature, which are dominated by the inlet
+pressure. Therefore the performance evaluation of the Hampson-type heat exchanger is focused
+on examination of eectiveness, heat loss of various components and lique®ed yield fraction in
+relation with the inlet pressure.
+
+4.1. Eectiveness of Hampson-type heat exchanger
+
+  The eectiveness of heat exchanger can be de®ned by using inlet temperatures of gas, and it is
+expressed as
+1840                          H. Xue et al. / Applied Thermal Engineering 21 (2001) 1829±1844
+
+
+
+
+  Fig. 8. Variation of eectiveness and lique®ed yield fraction of the heat exchanger with dierent inlet pressures.
+
+
+
+            Qreal   h10        h5   C c T 10 T 5 
+       e                                         l1 l2 Hc;out :                                               18
+            Qideal h1          h5 C min T2 T5 
+For the recuperative heat exchanger, the mass ¯ow rates of hot and cold streams are identical,
+                      _ hence,
+namely, m_ h  m_ c  m,
+                              h10   h5
+       C c  m_ c C pc  m_            ;                                                                          19
+                              T10   T5
+where C c is average capacity rates of the cold gas for the heat exchanger. When the cold ¯uid acts
+as the limiting steam, namely, C min  C c , the product of two capacity rate ratios is equal to one,
+l1 l2  1.
+   Since both hot and cold end condition of heat exchanger can be used to express the eec-
+tiveness, in this work, we choose the hot end condition due to l1 l2  1 and the outlet temperature
+of cold ¯uid can be obtained from experimental data. Thus, the eectiveness reduces to e  Hc;out .
+Fig. 8 shows the variation of eectiveness of the J±T heat exchanger with dierent inlet pressures
+measured in experiments. It is found that the eectiveness decreases slightly as P2 increases from
+140 to 179 bar. But overall eectiveness exceeds 95%, which is considered as satisfactory. The
+decrease in eectiveness indicates that there is an excess in cooling power due to the ®xed-ori®ce
+throttling jet used in the heat exchanger.
+
+
+4.2. Ratio of the longitudinal heat conduction loss to ¯ow loss
+
+  The ratio of heat conduction loss to ¯ow loss is used to evaluate total heat conduction loss as
+well as the losses in various components.
+                         H. Xue et al. / Applied Thermal Engineering 21 (2001) 1829±1844         1841
+
+  The rate of ¯ow energy loss due to non-unity eectiveness is presented by
+    Q_ flow±loss  mC
+                   _ p hot T2 T10 ;                                                             20
+where the average speci®c heat C p hot of hot ¯uid is de®ned at the hot end of the heat exchanger,
+              h2 h10
+    C p hot                                                                                     21
+              T2 T10
+Substituting Eq. (18) of the eectiveness de®nition into Eq. (20), the ¯ow loss can be rearranged as
+     Q_ flow±loss  mC
+                    _ p hot T2     T5  1            _ p hot T2
+                                                e  mC             T5  1   Hc;out  X 0        22
+The total loss of longitudinal heat conduction is a summation of the longitudinal heat conduction
+losses generated in ®nned capillary, mandrel and shield, and given by
+                                                                            
+     _Qcond±loss  T2 T5       kw Aw
+                                     dHw
+                                               km Am
+                                                      dHm
+                                                                ks As
+                                                                       dHs
+                                                                                              23
+                      L               dX X 0          dX X 0         dX X 0
+Accordingly, the ratio of total loss of longitudinal heat conduction to ¯ow loss is
+           Q_ cond±loss  dHw =dX jX 0           dHs =dX jX 0       dHm =dX jX 0
+     W                 kw                  ks                  ks                 ;         24
+           _Qflow±loss      1 Hc;out  X 0       1 Hc;out  X 0       1 Hc;out  X 0
+where
+            kw Aw                  ks As                 km Am
+     kw            ;    ks              ;     km 
+           _ p hot L
+           mC                     _ p hot L
+                                  mC                    _ p hot L
+                                                        mC
+are averaged thermal conductivities.
+   It is noted that only the magnitudes of temperature gradients are needed for calculating the
+longitudinal heat conduction loss. Fig. 9 shows the heat losses occurred in various components of
+the heat exchanger. The most signi®cant longitudinal heat conduction loss is from the shield tube,
+which is ®ve times of that in the mandrel. The total heat conduction loss keeps almost unchanged
+with dierent inlet pressures. On the other hand, the ¯ow loss increases dramatically from 1 to 1.6
+W when inlet pressure of gas rises, and it occupies about two thirds of the total heat loss. The ratio
+of total loss of longitudinal heat conduction to ¯ow loss is plotted in Fig. 10. It is observed that
+the ratio at lower inlet pressure P2  140:47 bar is 0.5, and it becomes 0.36 at P2  179:12 bar. In
+spite of the miniaturization in the heat exchanger dimension, ¯ow loss is still the main loss. This is
+signi®cantly dierent from the result of micro counter-¯ow heat exchanger analysis with in-
+compressible working ¯uid [14].
+
+4.3. Total energy loss of J±T heat exchanger
+
+  The total energy loss of the heat exchanger can be expressed by adding Eqs. (22) and (23)
+                             _ p min T2 T5 , which represents the possible maximum heat ex-
+together, and normalized by mC
+change. Thus, the normalized total energy loss is
+                Q_ total    C p hot              dHw              dHs              dHm
+     X                            1 e  kmin
+                                             w             kmin
+                                                              s             kmin
+                                                                               m            ; 25
+           _ p min T2 T5  C p min
+          mC                                      dX X 0         dX  X 0          dX X 0
+where
+1842                      H. Xue et al. / Applied Thermal Engineering 21 (2001) 1829±1844
+
+
+
+
+                     Fig. 9. Variation of the dierent heat losses occurred in the heat exchanger.
+
+
+
+
+Fig. 10. Variation of the ratio of total conduction loss to ¯ow loss and the normalized total heat loss at dierent inlet
+pressures.
+
+
+                kw Aw                        ks As                 km Am                          h1   h5
+       kmin
+         w              ;       kmin
+                                   s                ;      kmin
+                                                              m            ;         C p min            :
+               _ p min L
+               mC                          _ p min L
+                                           mC                     _ p min L
+                                                                  mC                              T2   T5
+
+The relationship between normalized total energy loss and inlet pressure is also presented in Fig.
+10. The total heat loss of heat exchanger is only 5±6% of the most possible heat transfer in heat
+exchanger, which again re¯ects the high eectiveness of the heat exchanger.
+                        H. Xue et al. / Applied Thermal Engineering 21 (2001) 1829±1844           1843
+
+4.4. Lique®ed yield of J±T cooler
+
+   To maintain steady state condition in practical application, J±T coolers generally operate on
+the two-phase region in which the working gas is partially lique®ed at the expansion space of cold
+end. The lique®ed yield is an important parameter to evaluate the performance of the J±T cooler
+as it aects the eectiveness of the J±T device. The lique®ed fraction y of the working gas can be
+derived applying the ®rst law to the recuperative heat exchanger, throttling jet and liquid reser-
+voir. Considering a temperature dierence existing at the hot end of the counter-¯ow heat ex-
+changer, the lique®ed fraction is
+
+     m_ f h10    h2
+                   :                                                                              26
+      m_   h1    hf
+
+Combining the Eqs. (18) and (26), and using speci®c enthalpy (hg ) of the saturated steam to
+represent h5 , the lique®ed yield is given as
+
+          h1     h2    1    e h1   hg 
+     y                                   :                                                        27
+          h1     hf    1    e h1   hg 
+
+Eq. (27) indicates the direct eect of the inlet hot gas condition and the heat exchanger eec-
+tiveness on the lique®ed yield. The relationship between the lique®ed yield fraction and inlet-
+pressure of the gas is illustrated in Fig. 8. It is observed that the lique®ed yield fraction increases
+about 30% as the pressure of incoming gas rise from 140 to 180 bar in spite of the decrease of the
+eectiveness.
+
+
+
+5. Conclusions
+
+   We have successfully established a theoretical model and built an experimental system for
+assessing the performance of the Hampson-type heat exchanger of a miniature J±T cooler. The
+steady state simulation of the Hampson-type exchanger has been conducted. The eect of the
+temperature and pressure-dependent properties and longitudinal heat conduction are considered
+in the simulation. The simulation results show a good agreement with the experimental data
+measured at the hot end of heat exchanger.
+   The performance of the Hampson-type heat exchanger is evaluated with the eectiveness, ¯ow
+and various heat conduction losses as well as the lique®ed yield fraction. It is found that the
+eectiveness decreases as inlet pressure rises, but overall eectiveness exceeds 95%. The ratio of
+total loss of longitudinal heat conduction to ¯ow loss indicates that ¯ow loss still occupies a great
+portion in the Hampson-type heat exchanger in spite of miniaturization in size. The lique®ed yield
+fraction will increase with the inlet pressure. It has been demonstrated that the computational
+code built upon the theoretical model is a useful engineering tool for miniature J±T cooler design
+where its application can be extended to the cooling of the highly integrated electronic circuit and
+component.
+1844                      H. Xue et al. / Applied Thermal Engineering 21 (2001) 1829±1844
+
+References
+
+ [1] F.R. Barron, Cryogenic Heat Transfer, Taylor & Francis, London, 1999.
+ [2] Y. Joo, K. Dieu, C.-J. Kim, Fabrication of monolithic microchannels for IC chip cooling, IEEE, 1995, pp. 362±
+     367.
+ [3] W.A. Little, Microminiature refrigeration, Rev. Scienti®c Instr. 55 (5) (1984) 661±680.
+ [4] S.P. Narayanan, G. Venkatarathnam, Performance degradation due to longitudinal heat conduction in very high
+     NTU counter¯ow heat exchangers, Cryogenics 38 (1998) 927±930.
+ [5] K.G. White, Experimental techniques in low-temperature physics, Clarendon Press, Oxford, 1987, pp. 59±73.
+ [6] F.C. Chou, S.B. Chien, Preliminary experimental and numerical study of transient characteristics for a Joule±
+     Thomson cryocooler, Cryogenics 35 (1995) 311±316.
+ [7] F.C. Chou, S.M. Wu, C.F. Pai, Prediction of ®nal temperature following Joule±Thomson expansion of nitrogen
+     gas, Cryogenics 33 (1993) 857±862.
+ [8] B.Z. Maytal, Performance of ideal ¯ow regulated Joule±Thomson cryocooler, Cryogenics 34 (1994) 723±726.
+ [9] S.B. Chien, A study on the transient characteristics of a self-regulating Joule±Thomson Cryocooler, Cryogenics 36
+     (1996) 979±984.
+[10] S. Angus, B. Armstrong, International Thermodynamic Tables of the Fluid State Argon, International Union of
+     Pure and Applied Chemistry, vol. 1, 1971, pp. 1±99.
+[11] H.J.M. Hanley, R.D. McCarty, W.M. Haynes, The viscosity and thermal conductivity coecients for dense
+     gaseous and liquid argon, krypton, xenon, nitrogen and oxygen, J. Phys. Chem. Ref. Data 3 (4) (1974) 979±1014.
+[12] B.A. Younglove, Thermophysical properties of ¯uids. 1. Argon, ethylene, parahydrogen, nitrogen, nitrogen
+     tri¯uoride, and oxygen, J. Phys. Chem. Ref. Data. 11 supplement 1, 1982.
+[13] M.T. Flynn, Cryogenic Engineering, Marcel Dekker Inc., NewYork, 1997.
+[14] R.B. Peterson, Numerical modelling of conduction eects in microscale counter¯ow heat exchangers, Microscale
+     Thermophys. Engng. 3 (1999) 17±30.
+

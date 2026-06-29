@@ -1,0 +1,665 @@
+                                international journal of refrigeration 60 (2015) 155–165
+
+
+
+                                                          Available online at www.sciencedirect.com
+
+                                                                         ScienceDirect
+
+                                             j o u r n a l h o m e p a g e : w w w. e l s e v i e r. c o m / l o c a t e / i j r e f r i g
+
+
+
+Thermodynamic optimization of the
+recuperative heat exchanger for Joule–Thomson
+cryocoolers using response surface methodology
+
+Yingwen Liu a,*, Liu Liu a, Lili Liang a, Xin Liu a, Jiapeng Li b
+a
+  Key Laboratory of Thermo-Fluid Science and Engineering of MOE, School of Energy and Power Engineering,
+Xi’an Jiaotong University, Xi’an 710049, China
+b
+  Kunming Institute of Physics, Kunming 650223, China
+
+
+
+A R T I C L E         I N F O                A B S T R A C T
+
+Article history:                             In this paper, a numerical study is performed to investigate the effects of geometrical pa-
+Received 3 April 2015                        rameters on the thermodynamic performance of the helically coiled recuperative heat
+Received in revised form 7 July 2015         exchanger in a Joule–Thomson (J–T) cryocooler. A novel optimization model is developed
+Accepted 28 July 2015                        based on the available work loss minimization for the recuperative heat exchanger. The ex-
+Available online 13 August 2015              periments are conducted based on four factors: L, Dt, S, Ds, one level: Nd, and the results are
+                                             analyzed according to the principle of Response Surface Methodology (RSM). The final pre-
+Keywords:                                    dicted optimum combination of geometrical parameters for the heat exchanger is:
+Joule–Thomson cryocooler                     L = 430.5 mm, Dt = 0.45 mm, S = 5.41, Ds = 4.3 mm. The optimization results are in good agree-
+Heat exchanger                               ment with our model, and the deviations of predicted values are less than 1.32%. The model
+Available work loss                          and results presented here for the optimization of the heat exchanger can provide helpful
+RSM                                          guidance and a new way for the optimization of J–T cryocooler.
+Thermodynamic optimization                            © 2015 Elsevier Ltd and International Institute of Refrigeration. All rights reserved.
+
+
+
+
+Optimisation thermodynamique de l’échangeur de chaleur de
+récupération pour les cryorefroidisseurs Joule-Thomson en
+utilisant la méthodologie de surface de réponse
+Mots clés : Cryo refroidisseur de Joule-Thomson ; Echangeur de chaleur
+
+
+
+                                                                                It is widely used for the thermal management of power in-
+1.        Introduction                                                          tensive electronic devices due to its advantages such as compact
+                                                                                configuration, rapid cooling time and having no moving parts
+The miniature Joule–Thomson cryocooler has been a popular                       (Maytal and Pfotenhauer, 2012). Fig. 1 shows the schematic of
+device in the field of refrigeration applications for many years.               a typical Hampson-type J–T cryocooler. It mainly consists of
+
+
+  * Corresponding author. Key Laboratory of Thermo-Fluid Science and Engineering of MOE, School of Energy and Power Engineering, Xi’an
+Jiaotong University, Xi’an 710049, China. Tel.: +86 13087588436; Fax: +86 02982668789.
+    E-mail address: ywliu@mail.xjtu.edu.cn (Y. Liu).
+http://dx.doi.org/10.1016/j.ijrefrig.2015.07.034
+0140-7007/© 2015 Elsevier Ltd and International Institute of Refrigeration. All rights reserved.
+156                          international journal of refrigeration 60 (2015) 155–165
+
+
+
+
+  Nomenclature                                                    u         velocity of working fluid [m s−1]
+  A       surface area of heat transfer [m2]                      UA        conductance [W K−1]
+  A,B,C,D factors                                                 x         factor [–]
+  Cp      specific heat [kJ kg−1 K−1]                             y         response [–]
+  D       diameter [m]                                            z         axial coordinate [–]
+  f       Fanning friction factor [–]                             ΔTm       logarithm mean temperature difference [K]
+  G       mass velocity [kg m−2 s−1]                              ρ         density [kg m−3]
+  h       heat transfer coefficient [W m−2 K−1]                   ε         statistical error [–]
+  L       tube length [m]
+  m       mass flow rate [kg s−1]                                 Subscripts
+  Nd      total available work loss [W]                           c          cold side
+  Nt      available work loss of heat transfer [W]                f          working fluid
+  Nf      available work loss of flow friction [W]                h          hot side
+  P       pressure [MPa]                                          Hx         hydraulic diameter
+  p       perimeter of heat transfer area [m]                     i          the ith segment of heat exchanger
+  Pr      Prandtl number [–]                                      in         inlet of the heat exchanger
+  Q       heat flux [W]                                           loss       heat loss
+  Re      Reynold number [–]                                      m          mandrel
+  s       helical direction [–]                                   r          ambient
+  S       rib effect coefficient [–]                              t          capillary tube
+  T       temperature of working fluid [K]                        w          wall
+
+
+
+three parts, namely, recuperative heat exchanger, throttle and    Maytal (1994) analyzed the performance of an ideal flow regu-
+evaporator. The working fluid such as pure nitrogen or argon      lated J–T cryocooler. The numerical results had limited accuracy
+with high pressure flows through the helically coiled tube        because many important factors were not included such as the
+(recuperator) for the precooling, and then goes through an        varied properties of the working fluid as well as the heat trans-
+isoenthalpic process with a pressure and temperature drop in      fer among the refrigerant, tube wall, mandrel and shell. Ng et al.
+the throttle. After absorbing heat from the load, the low-        (2002) and Xue et al. (2001) reported experimental and nu-
+pressure and temperature fluid returns to the recuperator to      merical studies of a Hampson-type J–T cryocooler with argon
+recover the cold energy.                                          as the working fluid. The effectiveness, flow characteristics, liq-
+   The thermodynamic performance of the J–T cryocooler is         uefied yield and heat conduction loss were considered in the
+strongly influenced by the performance of the recuperator. Pre-   simulation of the J–T cryocooler, and the predicted perfor-
+vious studies on the J–T cryocoolers have focused on finding      mance was comparative to the experimental results. However,
+the best mixed refrigerants and predicting the cool-down rates.   the steady-state condition was assumed in the numerical
+Few studies of the J–T cryocooler were reported on the pre-       model. Moreover, the secondary flow, torsion effect caused by
+diction of the flow and heat transfer characteristics in the      the helical capillary tube and fins, and the choking flow were
+recuperator due to the complicated configuration, varied prop-    not considered. Chua et al. (2006) performed a numerical study
+erties of the working fluid and thermal losses. Early in 1994,    to predict the performance of the J–T cryocooler. In their study,
+                                                                  an improved geometry model of the recuperator is presented
+                                                                  and incorporated into the simulation of recuperator perfor-
+                                                                  mance. The effectiveness, cooling capacity and choking flow
+                                                                  were studied to evaluate the performance of the J–T cryocooler.
+                                                                  Again, the torsion and secondary flow effect were neglected.
+                                                                  Recently, the unsteady state characteristics of the J–T cryocooler
+                                                                  has been numerically studied by some researchers (Fredrickson
+                                                                  et al., 2006; Tzabar and Kaplansky, 2014). Ardhapurkar and Atrey
+                                                                  (2014) put forward an area correction factor for the geometry
+                                                                  of the recuperator and optimized the J–T cryocooler based on
+                                                                  the cooling capacity and effectiveness of recuperative heat ex-
+                                                                  changer. The results showed the effect of geometry parameters
+                                                                  on the performance of J–T cryocoolers. But the correlation
+                                                                  between the geometry factors was not included, and there-
+                                                                  fore only restricted optimization could be obtained in their
+                                                                  study. Additionally, there are few studies related to the effect
+                                                                  of geometry on the performance of the J–T cryocooler.
+                                                                      The studies mentioned above focused on the analysis of
+Fig. 1 – Schematic of a typical Hampson-type J–T                  the geometry of the recuperator in J–T cryocooler. The
+cryocooler.                                                       computational model of the recuperative heat exchanger has
+                                international journal of refrigeration 60 (2015) 155–165                                             157
+
+
+been well developed, but there lacks a suitable method to find
+out the optimized geometry of recuperative heat exchanger              2.      Mathematical model
+in the design of J–T cryocooler because of difficulty to incor-
+                                                                       2.1.    Numerical model of helically coiled heat exchanger
+porate the large number influence factors and to meet the
+complex criterion in optimization. Under these circum-
+                                                                       A helically coiled heat exchanger was used in the J–T cryocooler.
+stances, this study focuses on the design and optimization of
+                                                                       It consists of a mandrel, a shell and helically coiled finned tube.
+a high performance recuperative heat exchanger in J–T
+                                                                       A stainless steel tube wrapped by the thin copper strip twines
+cryocooler.
+                                                                       round the mandrel in the shell, forming a helically coiled heat
+    It is well known that the irreversibility related to the
+                                                                       exchanger. The schematic and notations for the geometrical
+flow friction and heat transfer is a criterion to evaluate the per-
+                                                                       parameters associated with the modeled helically coiled heat
+formance in the analysis and design of heat exchanger.Therefore,
+                                                                       exchanger are indicated in Fig. 2.
+it is necessary to give special attention to analyze the irre-
+                                                                           A numerical model in one-dimensional description is de-
+versibility of both flow friction and heat transfer. Bejan and Moran
+                                                                       veloped using the control volume finite difference method,
+(1996) introduced an entropy generation minimization (EGM)
+                                                                       which considers the property variation of the working fluid
+method to analyze the irreversibility in heat transfer based on
+                                                                       along the axis direction of the tubes and the heat losses of
+the second law of thermodynamics, which has been widely used
+                                                                       the heat exchanger including the heat conduction and heat
+in the optimization design of various heat exchangers (Ahmadi
+                                                                       radiation. The fluid property is determined using the Engi-
+et al., 2011; Guo et al., 2010; Hermes, 2013; Lerou et al., 2005;
+                                                                       neering Equation Solver (EES) software interfaced with NIST
+Ye and Lee, 2012). In the EGM method, the entropy generation,
+                                                                       that is capable of computing the thermo-physical properties
+as a quantitative measure of the irreversibility related to the
+                                                                       of various fluids. The thermo-physical properties are com-
+flow friction and heat transfer of heat exchanger, represents
+                                                                       puted as a function of temperature and pressure. During
+the drop of the “useful” energy or the available work loss. In
+                                                                       iterations, the thermo-physical properties of working fluid are
+other words, the concept of minimizing the entropy genera-
+                                                                       updated according to the local values of T and P. Fig. 3 illus-
+tion is actually the idea of reducing available work loss. In this
+                                                                       trates the computational grids of the heat exchanger used in
+way, we analyze the heat exchanger using the available work
+                                                                       the numerical model. In the model, the heat exchanger is
+loss minimization theory originated from the EGM method.This
+                                                                       divided into a number of small heat exchanger segments (N).
+method is also based on the second law of thermodynamics,
+                                                                       The length of each segment is chosen as a fraction (1/N) of
+but explains the irreversibility easier and more visually.
+                                                                       the total length. The thermodynamic parameters of the
+Therefore, the available work loss minimization is more ap-
+                                                                       hot and cold outflow streams at the interface between each
+propriate for the design of heat exchanger from the engineering
+                                                                       segment are determined by the continuity equation, momen-
+viewpoint.
+                                                                       tum equation and energy equation. Once the boundary
+    The main objective of this work is to evaluate the effect of
+                                                                       conditions were specified, all the equations are solved by EES
+geometry parameters on the performance of recuperative heat
+                                                                       automatically. In each segment, the governing equations for
+exchanger and find out the optimized combination. The per-
+                                                                       energy balance and heat transfer, respectively, are applied as
+formance of the helically coiled recuperative heat exchanger
+                                                                       follows:
+in J–T cryocooler depends on many geometry parameters, in-
+cluding tube diameter, tube length, the amount of fins, curvature
+radius, etc. From the review of the literature, it is shown that
+the optimization has not been performed or limited to the
+simple one-factor analysis in the design of recuperative heat
+exchangers because of the complex correlations between the
+geometry parameters. In order to overcome this problem, a new
+method called response surface methodology (RSM) intro-
+duced by Box and Wilson (1951) is incorporated in the
+optimization. It has been widely used in the fields of manu-
+facturing for optimization (Grum and Slabe, 2004; Han et al.,
+2014; Ozcelik and Erzurumlu, 2005), and great success of this
+optimization method was achieved.
+    In the present work, we investigate the effects of geometry
+parameters on the performance of recuperative heat ex-
+changer based on the available work loss minimization. The
+tube length “L”, tube diameter “Dt”, rib effect coefficient “S” (the
+ratio of outside area to inside area of the finned tube) and shell
+diameter “Ds” are selected as influencing factors. The experi-
+ments are conducted based on four factors, one level and Box–
+Behnken Design (BBD) with full factorial.The results are analyzed
+according to the principle of Response Surface Methodology
+(RSM). The goodness of fit of the regression model is exam-
+ined by the Analysis of Variance (ANOVA). Finally, the optimum
+geometry is obtained and validated by numerical experiment.              Fig. 2 – Schematic of the helically coiled heat exchanger.
+158                                              international journal of refrigeration 60 (2015) 155–165
+
+
+
+
+                                                                                      Qi
+                                                       i=0                     i              i+1
+                                           inlet                                                                                            outlet
+                                                                        Ph,i            Ph,i+1
+                                                                        Th,i            Th,i+1
+
+
+
+
+                                                                      (a) Hot gas in finned tube
+
+                                                                                   Qloss,i
+                                                 i=0                     i                    i+1                     shell
+
+                                      inlet                           Pc,i              Pc,i+1                                                     outlet
+                                                                      Tc,i              Tc,i+1
+
+
+
+                                                                                                                   mandrel           finned tube
+
+                                                                      (b) Cold gas in return path
+                                                             Fig. 3 – Computational grids of heat exchanger.
+
+
+
+
+Q i = mh c ph,i ( Th,i + 1 − Th,i )                                                     (1)                            ⎛          D ⎞
+                                                                                                    f f = 0.184 Re−0.2 ⎜ 1.0 + 3.5 t ⎟                           (6)
+                                                                                                                       ⎝          DHx ⎠
+
+Q i = mc c pc,i ( Tc,i + 1 − Tc,i ) + Q loss,i                                          (2)
+                                                                                                       The gas temperature distribution along the helically coiled
+                                                                                                    tube could be described by
+Q i = UAi ΔTm,i                                                                         (3)
+                                                                                                          dTf    d (u2f 2)
+where Qi is the heat flux for ith segment of heat exchanger,                                        mCp       +m           = h f p f ( Tf − Tw )                 (7)
+                                                                                                           ds       ds
+Qloss,i is the heat loss for ith segment of heat exchanger, ΔTm,i
+is the logarithm mean temperature difference for the ith                                            where h f is the heat transfer coefficient between the hot gas
+segment, and UAi is the amount of conductance required by                                           and tube wall. As suggested by Flynn (2004), it is calculated as
+the ith segment.                                                                                    follows
+
+                                                                                                                                     ⎛          D ⎞
+2.2.          Governing equations                                                                   h f = 0.023CpG f Re−0.2 Pr − 2 3 ⎜ 1.0 + 3.5 t ⎟             (8)
+                                                                                                                                     ⎝          DHx ⎠
+Since the capillary tube diameter is much smaller than the tube
+                                                                                                       The conservation of mass of the cold gas in return path
+length, one dimension steady state flow is assumed. The con-
+                                                                                                    along the vertical direction of the helically coiled tube could
+servation of mass of the hot gas inside the helically coiled tube
+                                                                                                    be expressed as
+could be expressed as
+
+dm d (GA)                                                                                           dm d (GA)
+   =      =0                                                                            (4)            =      =0                                                 (9)
+ds    ds                                                                                            dz    dz
+
+   The gas pressure inside the helically coiled tube drops rapidly                                     The momentum equation of the cold return gas along
+due to the high velocity and viscosity of the fluid. The pres-                                      the vertical direction of the helically coiled tube is repre-
+sure drop along the helical direction of the hot gas is given by                                    sented by
+
+dPf    2 f f ρ f u2f d ( ρ f u2f )                                                                  dP   2 f ρ u2 d ( ρ f u2f )
+    =−              −                                                                   (5)            =− c c c −                                               (10)
+ds         Dt            ds                                                                         dz      Dc        dz
+
+where f f is the Fanning friction factor of hot gas and the ex-                                     where the Fanning friction factor of cold return gas fc is
+pression is described below (Flynn, 2004)                                                           given by
+                                       international journal of refrigeration 60 (2015) 155–165                                         159
+
+
+fc = 0.184 Re−0.2                                                (11)     results. It can be seen that the relative errors are less than 1.1%,
+                                                                          which indicates good agreement between numerical results and
+   The energy balance equation of the cold return gas along               experimental data. Therefore, it can be concluded that the nu-
+the vertical direction of the helically coiled tube is repre-             merical model is reliable to predict the performance of the heat
+sented by                                                                 exchanger.
+
+
+       dTc    d (uc2 2)
+mCp        +m           = hc pc (Tc − Tw ) + Q loss              (12)
+       dz        dz                                                       3.          Response surface methodology
+
+where the heat transfer coefficient of the cold gas hc is given
+                                                                          The main objective of this study is to evaluate the influence
+by (Flynn, 2004)
+                                                                          of geometry parameters on the performance of the heat
+                                                                          exchanger. The response surface methodology (RSM) is em-
+hc = 0.26CpGc Re−0.2 Pr − 2 3                                    (13)     ployed for modeling and analysis of the results. The RSM is an
+                                                                          empirical approach used for modeling and optimization of pro-
+2.3.       Available work loss analysis                                   cesses, which is a combination of mathematical and statistical
+                                                                          methods. It can be used to arrange the experimental design
+Generally, the irreversibility originates from two parts, heat            to obtain the relevant experimental data, and then the mul-
+transfer and flow friction. The available work loss due to heat           tivariate quadratic regression equation is used to fit the
+transfer can be expressed as                                              functional relationship between the factors and the re-
+                                                                          sponse. Finally, the multivariable problems are analyzed and
+        ⎛1 1⎞                                                             optimized by the regression equation analysis. The proce-
+Nt = Tr ⎜ − ⎟ dQ                                                 (14)
+        ⎝ Tc Th ⎠                                                         dures of RSM include experimental design, modeling, model
+                                                                          testing, finding optimized combination and so on. The RSM is
+where T means temperature, and dQ is heat flux between hot                suitable to identify the coupled impacts and correlation between
+and cold gas. The subscripts r, c and h represent the ambi-               various design parameters and responses. It has important ap-
+ence, cold gas and hot gas, respectively.                                 plication in the design, development and formulation of new
+   On the other hand, flow friction of the heat exchanger also            products, as well as in the improvement of existing product
+contributes significantly to the irreversibility, i.e. the avail-         designs. Therefore, the RSM has been popular in the proce-
+able work loss. The flow friction includes two parts, flow in             dure of optimization design recently. The model used to
+helically coiled tube and flow in return path, respectively. Thus,        establish the function can be expressed as follows
+the available work loss due to flow friction can be expressed
+as                                                                              (              )
+                                                                          y = f x1, x 2, … , x i + ε                                        (16)
+
+         ⎛ m ΔP m ΔP ⎞                                                    where y is the response, xi represents the factor, f is the rela-
+N f = Tr ⎜ h h + c c ⎟                                           (15)
+         ⎝ ρh Th ρc Tc ⎠                                                  tion function between y and x, and ε represents the statistical
+                                                                          error.
+where m means mass flow rate, ΔP is pressure drop, and ρ                      The evaluation procedure of this approach is illustrated in
+means density of fluid.                                                   Fig. 4. The first step is to determine a desirable objective as the
+                                                                          response. In this study, the available work loss due to heat trans-
+2.4.       Validation of mathematical model                               fer and flow friction is used. Model calculations based on EES
+                                                                          are performed according to the design matrix based on BBD
+In this section, the mathematical model is validated against              (Box–Behnken Design), and then the analysis of variance is
+the experimental results available in the literature (Ng et al.,          carried out to analyze the results. In ANOVA, if the p-value of
+2002). The parameters of the helically coiled heat exchanger              a factor is less than 0.05, the factor would be considered having
+in the referred experiments are used in the calculation. The              significant effect on the response. The quality of fit can be ex-
+numerical results are compared with the experimental data                 amined using the determination coefficient (R2), which is defined
+as shown in Table 1. The outlet temperatures of return gas in             as the ratio of the explained variation to the total variation.
+five experimental cases are compared with the numerical                   The value of R2 spans from 0 to 1. A R2 value closer to 1 indi-
+
+
+
+  Table 1 – A comparison between numerical and experimental results (Ng et al., 2002).
+  Case            Ph,in/MPa           Pc,in/MPa       M/g·s−1   Th,in/K        Tc,in/K                          Tc,out/K
+                                                                                                   Experiment   Simulation         Relative
+                                                                                                                                   error/%
+  1                 17.912             0.17272         0.414    291.49         110.36                  282.57     280.53             0.72
+  2                 16.986             0.17460         0.390    291.40         110.42                  283.73     280.65             1.09
+  3                 16.010             0.16362         0.359    292.25         109.90                  284.77     281.86             1.03
+  4                 14.966             0.14713         0.326    292.14         109.28                  284.19     282.39             0.63
+  5                 14.047             0.13426         0.302    291.94         108.70                  284.15     282.60             0.55
+160                             international journal of refrigeration 60 (2015) 155–165
+
+
+
+
+                                                                           Table 3 – Design of experimental matrix and results.
+                                                                           Run                          Factors                  Response
+                                                                                         A         B          C          D          Nd/W
+                                                                            1           0.3       300         7.5        5         20.079
+                                                                            2           0.4       100         7.5        5         19.553
+                                                                            3           0.4       500         7.5       10         18.462
+                                                                            4           0.5       300        12          7.5       23.170
+                                                                            5           0.3       300        12          7.5       21.187
+                                                                            6           0.5       300         3          7.5       18.122
+                                                                            7           0.4       100         7.5       10         21.151
+                                                                            8           0.3       100         7.5        7.5       20.416
+                                                                            9           0.4       300         7.5        7.5       18.473
+                                                                           10           0.3       300         7.5       10         21.908
+                                                                           11           0.4       300         3         10         18.652
+                                                                           12           0.4       300         3          5         18.152
+                                                                           13           0.4       300         7.5        7.5       18.473
+                                                                           14           0.4       500        12          7.5       19.812
+                                                                           15           0.4       300        12          5         19.324
+                                                                           16           0.3       300         3          7.5       21.492
+                                                                           17           0.3       500         7.5        7.5       22.427
+                                                                           18           0.4       300         7.5        7.5       18.473
+                                                                           19           0.4       500         7.5        5         17.370
+                                                                           20           0.4       100        12          7.5       22.953
+                                                                           21           0.4       300         7.5        7.5       18.473
+      Fig. 4 – Flow chart of the optimization procedure.                   22           0.4       300        12         10         21.213
+                                                                           23           0.5       300         7.5       10         19.362
+                                                                           24           0.5       500         7.5        7.5       17.238
+cates a higher quality of the response model. If the quality of            25           0.4       500         3          7.5       18.280
+fit is unsatisfactory, the design matrix will be reconstructed             26           0.4       300         7.5        7.5       18.473
+
+by adding more design points.
+    The performance of the helically coiled recuperative heat
+exchanger in J–T cryocooler depends on many geometry pa-                  changer, which are shown in Table 3. The first column of the
+rameters. In the experimental design model, we choose the                 table shows the run number of experiments. The next four
+specification of copper strip (the material of fin) as a fixed value,     columns represent the actual conditions of runs and the last
+which means that the fin height and thickness are fixed. In               column represents the results of experiments.
+this way, the tube diameter (Dt), tube length (L), rib effect co-             After the numerical experiments, a quadratic model in the
+efficient (S) and shell diameter (Ds) are selected as the factors         fitting formula of a regression equation for total available work
+while the total available work loss due to the heat transfer and          loss is given by RSM according to the experimental data, which
+flow friction is selected as response. The height and thick-              can be expressed as
+ness of the fin are 0.25 mm and 0.1 mm, respectively. Other
+specific parameters are shown in Table 2. The ranges of the               Nd = 18.47 − 0.53A − 1.16B + 1.10C + 0.56D − 2.12 AB
+factors are given according to the engineering design. The                     + 1.34 AC − 0.51AD − 0.41BC − 0.13BD + 0.35CD               (17)
+working fluid is argon. The mass flow rate of the heat ex-                       + 1.71A2 + 0.77B2 + 0.89C2 − 0.027D2
+changer is 0.32 g·s−1. The inlet temperatures of the hot (Th,in) and
+cold (Tc,in) fluids are 293.15 K and 100 K, respectively. The pres-
+sures of hot and cold fluids entering the heat exchanger are
+set as: Ph,in = 15 MPa, Pc,in = 0.2 MPa.                                  4.        Results and discussion
+    According to the arrangement of design points in BBD, dif-
+ferent input parameters are supplied to our model based on                4.1.      ANOVA analysis and model diagnostics
+EES platform to determine the performance of the heat ex-
+                                                                          Based on the results of BBD, the total available work loss is fitted
+                                                                          to a quadratic model given by formula (17). The adequacy and
+                                                                          significance of the quadratic model is tested by ANOVA. The
+ Table 2 – Ranges and levels in BBD.
+                                                                          ANOVA results of the model are shown in Table 4. The sum
+ Items        Parameters          Types                  Levels           of squares indicates the fluctuation of the experimental data.
+                                                 Low          High        The mean squares are obtained by dividing the sum of squares
+                                                value         value       of each section by the respective degrees of freedom. The F value
+ A            (Dt)/mm            Factor            0.3              0.5   of the model is equal to 72.334, which indicates that the qua-
+ B            (L)/mm             Factor          100              500     dratic model has a significant effect on the response. The
+ C            (S)/               Factor            3               12     p-value is used to evaluate whether the F value is large enough
+ D            (Ds)/mm            Factor            5               10     to indicate significance. In general, a p-value smaller than 0.05
+ Nd/W                            Response
+                                                                          can indicate a high confidence level of the fitting. The model
+                                 international journal of refrigeration 60 (2015) 155–165                                            161
+
+
+
+ Table 4 – ANOVA for available work loss.
+ Source                Sum of                df              Mean square                  F value            p-Value
+                       squares                                                                               Prob > F
+ Model                  73.444             14.000                 5.246                    72.334             <0.0001         Significant
+ A                       2.122              1.000                 2.122                    29.259              0.0002         Significant
+ B                      10.323              1.000                10.323                   142.342             <0.0001         Significant
+ C                      11.825              1.000                11.825                   163.053             <0.0001         Significant
+ D                       3.050              1.000                 3.050                    42.055             <0.0001         Significant
+ AB                     10.525              1.000                10.525                   145.119             <0.0001         Significant
+ AC                      7.165              1.000                 7.165                    98.800             <0.0001         Significant
+ AD                      0.628              1.000                 0.628                     8.653              0.0134         Significant
+ BC                      0.400              1.000                 0.400                     5.513              0.0386         Significant
+ BD                      0.064              1.000                 0.064                     0.884              0.3673
+ CD                      0.482              1.000                 0.482                     6.653              0.0256         Significant
+ A2                     14.281              1.000                14.281                   196.912             <0.0001         Significant
+ B2                      2.874              1.000                 2.874                    39.632             <0.0001         Significant
+ C2                      4.352              1.000                 4.352                    60.013             <0.0001         Significant
+ D2                      0.004              1.000                 0.004                     0.056              0.8172
+ Residual                0.798             11.000                 0.073
+ Lack of fit             0.798              7.000                 0.114
+ Pure error              0.000              4.000                 0.000
+ Cor total              74.242             25.000
+ R-squared = 0.9893                                                                       Adj R-squared = 0.9756
+
+
+
+
+gives “R-squared” of 0.9893 and “Adjusted R-squared” of 0.9756            near to zero, meaning that the transformation of the
+which are very close to 1, indicating a good association between          response may provide a better analysis. The relationship
+the actual value from our model and the predicted value from              between available work loss obtained from our model and pre-
+RSM. From Table 4, the main effects of tube diameter (A), tube            dicted by RSM is illustrated in Fig. 6. It can be seen that the
+length (B), rib effect coefficient (C), shell diameter (D), and the       design points are distributed evenly on the diagonal line and
+correlation of AB, AC, AD, BC and CD are statistically signifi-           the deviations between the actual values and the predicted
+cant for the available work loss because their p-values are               values for available work loss are within ±2%, which implies
+smaller than 0.05. Other interaction term like BD with larger             a good quality of fitting.
+p-values can be considered to have minor influence on avail-
+able work loss.                                                           4.2.      The interaction effect of geometry parameters
+   Fig. 5 displays the normal probability plot based on RSM.
+A pattern spreads like “S-shaped” curve on a diagonal line, and           RSM method is used to study the effects of correlation between
+almost all the internally studentized residuals are in small range        the four factors on the performance of heat exchanger. The 2-D
+
+
+
+
+               Fig. 5 – Normal plot of residuals.                                Fig. 6 – RSM predictions versus our model’s results.
+162                            international journal of refrigeration 60 (2015) 155–165
+
+
+
+
+                              Fig. 7 – The combined effect of tube diameter and tube length on Nd.
+
+
+
+contour plots and 3-D surface plots show the effects of cor-         because that the increasing Dt reduces the available work loss
+relation between two factors. Five sets of correlation including     of flow friction, but it leads to an increasing available work loss
+AB, AC, AD, BC and CD, as shown in Figs. 7–11, were studied          of heat transfer. With the increase of tube length, the opti-
+in this section. The corresponding significant factors are listed    mized point moves to the right gradually and the upward trend
+in Table 4. In Figs. 7–11, the minimum Nd is represented by the      of the curve disappears. It is mainly because the increase of
+blue area while the maximum N d is marked by the red                 tube length primarily results in an enhancement of heat trans-
+color.                                                               fer at bigger tube diameter, i.e. a decrease of Nt. On the other
+    The combined effect of tube diameter and tube length on          hand, the available work loss increases with the increase of
+the available work loss is shown in Fig. 7a and b in terms of        tube length at small tube diameter but turns into an oppo-
+contour plot and 3-D surface plot, respectively. In this case, the   site trend at a bigger tube diameter. It can be explained that
+minimum available work loss was obtained when the tube di-           the available work loss of flow friction is predominant at a small
+ameter is increased to 0.45 mm with longer tube length. It can       tube diameter while the available work loss of heat transfer
+be observed that the effect of correlation between tube diam-        is predominant at a big tube diameter. The results imply that
+eter and tube length is complex from the 3-D surface plot. The       the tube diameter and tube length have a strong correlation
+available work loss will first decrease and then increase with       between each other. However, these effects could not be studied
+the increase of tube diameter for a short tube length. This is       by the one-factor analysis.
+
+
+
+
+                          Fig. 8 – The combined effect of tube diameter and rib effect coefficient on Nd.
+                                 international journal of refrigeration 60 (2015) 155–165                                              163
+
+
+
+
+                               Fig. 9 – The combined effect of tube diameter and shell diameter on Nd.
+
+
+    Fig. 8 illustrates the combined effect of tube diameter and          4.0. Either the increase or decrease of rib effect coefficient will
+rib effect coefficient on the available work loss. In the contour        result in a larger loss of the total available work.
+plot, the optimized Nd can be observed clearly, which is below               The effect of correlation between the tube and shell diam-
+18 W in the blue area. The optimized tube diameter of 0.45 mm            eter on the available work loss is shown in Fig. 9a and b in terms
+is the same as the result in Fig. 7. It can be observed from the         of contour plot and 3-D surface plot respectively. It can be seen
+3-D surface plot that the available work loss will first de-             from the 3-D surface plot that the available work loss will first
+crease and then increase with the increase of tube diameter              decrease and then increase with the increase of tube diam-
+at a small rib effect coefficient. With the increase of the rib effect   eter. This phenomenon can be explained by the fact that the
+coefficient, the minimum point moves to the left gradually. As           lower velocity at a bigger Dt can lead to a decrease of flow fric-
+well known, a larger rib effect coefficient always means a better        tion but an increase of thermal resistance of heat transfer, i.e.,
+heat transfer rate but a larger flow friction. Thus, there is a bal-     a decrease of Nf and an increase of Nt. It shows that the minimum
+anced point which minimizes the sum of the available work                available work loss can be achieved by increasing the tube di-
+loss of heat transfer and flow friction. It can be seen from Fig. 8      ameter to 0.4 mm at which the minimum available work loss
+that the optimized rib effect coefficient corresponding to the           of 18 W is obtained. A further increase in the tube diameter will
+minimum available work loss obtained from the plot is about              increase the available work loss. Furthermore, the increase of
+
+
+
+
+                            Fig. 10 – The combined effect of tube length and rib effect coefficient on Nd.
+164                            international journal of refrigeration 60 (2015) 155–165
+
+
+
+
+                         Fig. 11 – The combined effect of rib effect coefficient and shell diameter on Nd.
+
+
+shell diameter results in an increase of available work loss. In       the minimum available work loss can be achieved by reduc-
+the present case, the optimized tube diameter and shell diam-          ing the shell diameter to 5.0 mm with the rib effect coefficient
+eter are 0.4 mm and 5 mm, respectively. Finally, the increase of       of 5.0. The increase of rib effect coefficient leads to a signifi-
+tube diameter seems to counteract the effect of shell diam-            cant enhanced effect of the shell diameter on available work
+eter on available work loss, while the increase of the shell           loss, while the change of shell diameter seems to have a small
+diameter can enhance the effect of the tube diameter.                  effect on the rib effect coefficient.
+    Tube length is an important factor which has a significant
+effect on the available work loss. The effect of tube length and       4.3.    Validation of optimal design parameters
+rib effect coefficient on available work loss is shown in Fig. 10a
+and b in terms of contour plot and 3-D surface plot                    In the optimization analysis on the geometry of the heat
+respectively. It can be observed that the available work loss de-      exchanger, RSM method provides us an optimal design pa-
+creases gradually with the increase of rib effect coefficient at       rameters combination by solving the regression equation in
+the beginning, and then increases significantly with the in-           Design-Expert, as shown in Table 5. The asterisk here means
+crease of rib effect coefficient. The increase of tube length          the selected combination is optimal. It can be seen that the
+basically results in a significant increase of available work loss     optimal combination of parameters agree with the contour plot
+but a slight decrease in the end. Furthermore, the increase of         analysis with a small difference. The small difference is because
+tube length and rib effect coefficient seems to counteract with        that the interaction between two factors is studied in the
+each other and the minimum available work loss occurs at a             contour plot when the other two factors are fixed. However,
+small rib effect coefficient and large tube length. The opti-          the results from the solution of the regression equation reflect
+mized point is obtained when the rib effect coefficient equals         the correlation between all four factors. Once the optimal level
+5.0 and the tube length increases to 420 mm.                           of the geometry of heat exchanger is identified as acquired from
+    The effect of correlation between the rib effect coefficient       the analysis, a validation test is performed for Nd in order to
+and shell diameter, which seems weaker than the others, is             verify the adequacy of the response obtained from RSM. The
+illustrated in Fig. 11. It can be observed that the increase of        data from the validation run and its comparison with the pre-
+shell diameter results in a larger available work loss. By con-        dicted value are listed in Table 5. The range of deviation between
+trast, the available work loss will firstly decrease and then          the numerical and the predicted values of Nd lies within 1.32%,
+increase with the increase of rib effect coefficient. It shows that    which is in an acceptable range.
+
+
+
+ Table 5 – Validation results for available work loss.
+ Combination                                                                             Response Nd/W                        Optimal
+ A                B               C              D             RSM            Our model             Relative error
+ 0.45           430.5            4.3            5.41           16.88             16.66                   1.32%                *
+ 0.38           150.8            7.35           5.44           19.00             19.15                   0.78%
+ 0.32           449.6            9.43           5.63           20.00             20.03                   0.15%
+ 0.41           146.6            9.64           7.97           21.00             20.92                   0.38%
+                                 international journal of refrigeration 60 (2015) 155–165                                               165
+
+
+                                                                        tience and generosity of fruitful discussion and critically reading
+5.        Conclusions                                                   this manuscript.
+
+An efficient and highly accurate optimization method is in-             REFERENCES
+troduced in this article to optimize a helically coiled exchanger
+for J–T cryocoolers. The Response Surface Method with Box–
+Behnken Design approach was successfully applied to design              Ahmadi, P., Hajabdollahi, H., Dincer, I., 2011. Cost and entropy
+the numerical experiments and analyze the statistical results               generation minimization of a cross-flow plate fin heat
+                                                                            exchanger using multi-objective genetic algorithm[J]. J. Heat
+in order to understand the complex relationship between design
+                                                                            Transfer 133 (2), 021801.
+parameters and responses. The main conclusions can be drawn
+                                                                        Ardhapurkar, P.M., Atrey, M.D., 2014. Performance optimization of
+as follows:                                                                 a miniature Joule–Thomson cryocooler using numerical
+                                                                            model[J]. Cryogenics 63, 94–101.
+     (1) To investigate the influence of geometry parameters            Bejan, A., Moran, M.J., 1996. Thermal Design and
+         on the performance of helically coiled heat exchanger,             Optimization[M]. John Wiley & Sons.
+                                                                        Box, G.E.P., Wilson, K.B., 1951. On the experimental attainment of
+         the proposed RSM is used to analyze the correlations
+                                                                            optimum conditions[J]. J. Roy. Stat. Soc. B 13 (1), 1–45.
+         between the geometry parameters such as the
+                                                                        Chua, H.T., Wang, X., Teo, H.Y., 2006. A numerical study of the
+         tube diameter, tube length, rib effect coefficient and shell       Hampson-type miniature Joule–Thomson cryocooler[J]. Int. J.
+         diameter, and their relationships to the response of Nd.           Heat Mass Transfe. 49 (3), 582–593.
+         The ANOVA results of quadratic model of Nd is ana-             Flynn, T., 2004. Cryogenic Engineering, Revised and Expanded[M].
+         lyzed to test the adequacy of the model. The results               CRC Press.
+         show that all four parameters of heat exchanger                Fredrickson, K., Nellis, G., Klein, S., 2006. A design method for
+                                                                            mixed gas Joule–Thomson refrigeration cryosurgical probes[J].
+         have significant impact on the performance of the
+                                                                            Int. J. Refrigeration 29 (5), 700–715.
+         system. The values of R2 and adjusted R2 are 0.9893 and        Grum, J., Slabe, J.M., 2004. The use of factorial design and
+         0.9756 respectively, which implies that the quadratic              response surface methodology for fast determination of
+         model adequately represents the simulation results. The            optimal heat treatment conditions of different Ni–Co–Mo
+         residuals generally fall on a straight line, which also            surfaced layers[J]. J. Mat. Proc. Technol. 155, 2026–2032.
+         indicate that the presented methodology in this                Guo, J., Cheng, L., Xu, M., 2010. Multi-objective optimization of
+         study is effective to optimize the helically coiled heat           heat exchanger design by entropy generation minimization[J].
+                                                                            J. Heat Transfer 132 (8), 081801.
+         exchanger.
+                                                                        Han, H., Li, B., Shao, W., 2014. Multi-objective optimization of
+     (2) The results obtained from the response surface meth-               outward convex corrugated tubes using response surface
+         odology reveal that an appropriate increase in the                 methodology[J]. Appl. Therm. Eng. 70 (1), 250–262.
+         diameter of the capillary tube and rib effect coefficient      Hermes, C.J.L., 2013. Thermodynamic design of condensers and
+         can result in the decrease of the available work loss of           evaporators: formulation and applications[J]. Int. J.
+         heat exchanger, beyond which a further increase causes             Refrigeration 36 (2), 633–640.
+                                                                        Lerou, P., Veenstra, T.T., Burger, J.F., et al., 2005. Optimization of
+         an increase in the available work loss. It is also con-
+                                                                            counterflow heat exchanger geometry through minimization
+         cluded that a longer capillary tube and a smaller shell
+                                                                            of entropy generation[J]. Cryogenics 45 (10), 659–669.
+         diameter lead to a smaller available work loss. The            Maytal, B.Z., 1994. Performance of ideal flow regulated Joule-
+         optimum geometric parameters of the heat exchanger                 Thomson cryocooler[J]. Cryogenics 34 (9), 723–726.
+         obtained from the optimization analysis of RSM are:            Maytal, B.Z., Pfotenhauer, J.M., 2012. Miniature Joule-Thomson
+         L = 430.5 mm, Dt = 0.45 mm, S = 5.41, Ds = 4.3 mm. The op-         Cryocooling: Principles and Practice[M]. Springer.
+         timization results are in good agreement with our model,       Ng, K.C., Xue, H., Wang, J.B., 2002. Experimental and numerical
+                                                                            study on a miniature Joule–Thomson cooler for steady-
+         and the deviations of predicted values are less than 1.32%.
+                                                                            state characteristics[J]. Int. J. Heat Mass Transfe. 45 (3), 609–
+         It shows that the Response Surface Methodology in this             618.
+         study is a powerful, efficient and highly accurate opti-       Ozcelik, B., Erzurumlu, T., 2005. Determination of effecting
+         mization model.                                                    dimensional parameters on warpage of thin shell plastic
+                                                                            parts using integrated response surface method and genetic
+                                                                            algorithm[J]. Int. Commun. Heat Mass Transfer 32 (8), 1085–
+                                                                            1094.
+                                                                        Tzabar, N., Kaplansky, A., 2014. A numerical cool-down analysis
+Acknowledgements                                                            for Dewar-detector assemblies cooled with Joule–Thomson
+                                                                            cryocoolers[J]. Int. J. Refrigeration 44, 56–65.
+                                                                        Xue, H., Ng, K.C., Wang, J.B., 2001. Performance evaluation of the
+This work is supported by the National Natural Science Foun-
+                                                                            recuperative heat exchanger in a miniature Joule–Thomson
+dation of China (No. 51076119 & No 51576150). We are grateful
+                                                                            cooler[J]. Appl. Therm. Eng. 21 (18), 1829–1844.
+for financial and technical support from Kunming Institute of           Ye, H.Y., Lee, K.S., 2012. Refrigerant circuitry design of fin-and-
+Physics. We thank Dr. Huizhe Li of Illinois University and Dr.              tube condenser based on entropy generation minimization[J].
+Liang Chen of Georgia Institute of Technology for their pa-                 Int. J. Refrigeration 35 (5), 1430–1438.
+

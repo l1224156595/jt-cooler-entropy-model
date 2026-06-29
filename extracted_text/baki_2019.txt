@@ -1,0 +1,752 @@
+                                                                            Cryogenics 104 (2019) 102981
+
+
+                                                                      Contents lists available at ScienceDirect
+
+
+                                                                                   Cryogenics
+                                                      journal homepage: www.elsevier.com/locate/cryogenics
+
+
+
+
+Optimization of Joule-Thomson cryocooler heat exchanger using one-                                                                                             T
+dimensional numerical modeling
+                                                                 ⁎
+Murat Bakia,b, Tuba Okutucu-Özyurta, , Cüneyt Serta
+a
+    Department of Mechanical Engineering, Middle East Technical University, Dumlupınar Blv. No. 1, 06800 Ankara, Turkey
+b
+    ASELSAN Inc. Microelectronics, Guidance and Electro-Optic Business Sector, Bal ıkhisar Mah., Koca Seyit Onba ş ı Cad. No:1 Akyurt, 06750 Ankara, Turkey
+
+
+
+
+A R T I C LE I N FO                                          A B S T R A C T
+
+Keywords:                                                    Steady state operation of the heat exchanger of a Joule-Thomson cryocooler is studied numerically through a
+Joule-Thomson cryocooler                                     one-dimensional model. Argon is used as the working ﬂuid. The developed model is ﬁrst veriﬁed using a cooler
+Microscale heat exchanger                                    conﬁguration that is studied extensively in the literature. Then the model is improved in several ways. A major
+Detector cooling                                             mistake seen in many of the previous studies is related to the mismatch of the friction coeﬃcient correlation and
+Optimization
+                                                             the conservation of momentum equation of the tube side ﬂow. With the use of consistent correlations, the
+Grid search
+                                                             calculated tube side pressure drop turned out to be 81% smaller. Additionally, the eﬀect of pressure dependency
+                                                             of enthalpy is considered in the energy conservation equation, resulting in 37% increase in the cooling power.
+                                                             Other improvements are; (i) use of Collins tubing friction correlation for the shell side, (ii) deﬁning the exit
+                                                             pressure of the shell side as atmospheric pressure and calculating the inlet pressure from the pressure drop, (iii)
+                                                             determining the inlet temperature of shell side as saturation temperature at the calculated pressure, and (iv)
+                                                             deﬁning the emissivity of the shield as a function of temperature. An optimization study is performed using the
+                                                             improved model with two objectives (maximization of the speciﬁc cooling power which allows decreasing ﬂow
+                                                             rate and minimization of the shell side pressure drop which results in a decreased working temperature). Five
+                                                             design parameters (heat exchanger length, ﬁnned capillary inner diameter, ﬁn pitch, ﬁn length and ﬁn thickness)
+                                                             are selected through a sensitivity analysis of all possible design parameters. The optimum geometry is obtained
+                                                             using grid search method to maximize the optimization function formed by a weighted sum of two contradicting
+                                                             objectives. The optimum geometry allows a decrease of the ﬂow rate by 46% within the deﬁned constraints. The
+                                                             ﬁnal shell side pressure drop is decreased by 90%.
+
+
+
+
+1. Introduction                                                                                  time, elimination of moving parts and high reliability, JT cryocoolers
+                                                                                                 are widely used in cryogenic applications, such as infrared detectors
+    Joule-Thomson (JT) cryocoolers make use of the JT eﬀect of real                              and cryosurgery probes.
+gases, which is the change of temperature with pressure in an isen-                                  There are many numerical studies in the literature analyzing the
+thalpic expansion, to cool a target body down to cryogenic tempera-                              performance of a JT cryocooler. Maytal [1,2] analyzed the cool down
+tures. The sign and magnitude of the temperature change depends on                               periods of JT coolers through numerical and experimental studies using
+the type, initial temperature, and initial pressure of the gas. In order to                      similarity functions. Later, he optimized the ﬂow rate, length of the
+obtain JT cooling, the JT coeﬃcient of the gas must be positive at the                           heat exchanger and inlet pressure to maximize the cooling power,
+given working conditions. A schematic of a JT cooler, showing sub-                               compactness and liquid production, using similarity functions [3]. The
+systems and dimensions can be seen in Fig. 1. In a JT cooler, the high                           study of Chou et al. [4] presents the ﬁrst numerical model of a JT cooler
+pressure gas (tube side ﬂow) before the expansion is precooled by the                            heat exchanger. They further improved this study [5,6] by modeling a
+low pressure gas (shell side ﬂow) after the expansion through a counter                          thermophysical ﬂow control mechanism. Xue et al. [7] built a 1D nu-
+ﬂow recuperative heat exchanger. At steady state, a certain percentage                           merical model to study the steady state performance of a cooler and
+of the gas is liqueﬁed during the expansion which is used to cool the                            performed experiments to validate the numerical study. Ng et al. [8]
+target body. Due to their high heat ﬂux, homogeneous and stable                                  further improved the numerical model. They provided the temperature
+working temperature, possibility of miniaturization, low cooldown                                and pressure distributions for both the shell and tube sides. Chua et al.
+
+
+
+    ⁎
+        Corresponding author.
+        E-mail address: okutucu@metu.edu.tr (T. Okutucu-Özyurt).
+
+https://doi.org/10.1016/j.cryogenics.2019.102981
+Received 17 April 2019; Received in revised form 8 August 2019; Accepted 23 September 2019
+Available online 23 September 2019
+0011-2275/ © 2019 Elsevier Ltd. All rights reserved.
+M. Baki, et al.                                                                                                                           Cryogenics 104 (2019) 102981
+
+
+
+   Nomenclature                                                                        ε            emissivity [-]
+                                                                                       σ            stefan-Boltzmann constant [W/m2⋅K4]
+   Across         cross sectional area [m2]                                            φ            optimization function
+   cp             speciﬁc heat [J/g⋅K]                                                 w            weight (of the objective)
+   D              diameter [m]
+    f             fanning friction factor [-]                                          Subscripts
+   G              mass ﬂux [kg/m2⋅s]
+   h              heat transfer coeﬃcient [W/m2⋅K]                                     i            inside
+   k              conductivity [W/m⋅K]                                                 o            outside
+   L              length [m]                                                           c            ﬁnned capillary tube
+   ṁ             mass ﬂow rate [kg/s]                                                 m            mandrel
+   Nu             Nusselt number [-]                                                   norm         normalized
+   p              pressure [MPa]                                                       s            shield
+   Pw             wetted perimeter [m]                                                 tsf          tube side ﬂow
+   Pr             Prandtl number [-]                                                   ssf          shell side ﬂow
+   Re             Reynolds number [-]                                                  hel          helical
+   S              pitch [m]                                                            hyd          hydraulic (diameter)
+   t              thickness [m]                                                        amb          ambient
+   T              temperature [K]                                                      ext          external
+   x              longitudinal direction of the heat exchanger [m]
+
+   Greek symbols
+
+   ρ              density of the ﬂuid [kg/m3]
+
+
+
+
+            Fig. 1. Sectional view of JT heat exchanger schematic along the axial direction (top) and normal to the axial direction (bottom) - not to scale.
+
+
+[9] developed a mathematical model incorporating the geometry of the                   helium liquefaction system. Ardhapurkar et al. [16] analyzed the eﬀect
+JT cooler. Hong et al. conducted several experimental and numerical                    of several heat exchanger parameters on the cooling power, eﬀective-
+studies [10–13] to analyze the eﬀect of input parameters such as the                   ness of the heat exchanger and pressure drops. Damle et al. [17] further
+inlet pressure, gas source volume, mass ﬂow rate, heat exchanger                       improved this study to include the transient regime and distributed JT
+geometry on performance parameters such as the cooldown time, ef-                      eﬀect along the heat exchanger as suggested by Maytal [18] and ana-
+fectiveness, cooling capacity, tube side ﬂow and shell side ﬂow pressure               lyzed the eﬀect of inlet gas reservoir volume and pressure on cooldown
+drops. Gupta et al. analyzed the heat transfer coeﬃcient [14] and                      time, operation time, mass ﬂow rate and cooling power [19]. Liu et al.
+friction coeﬃcient [15] correlations suggested for JT coolers, over a                  [20] performed an optimization study using the response surface
+
+                                                                                   2
+M. Baki, et al.                                                                                                                   Cryogenics 104 (2019) 102981
+
+
+method to minimize the entropy generation of the heat exchanger. Can              ﬂow paths and heat interactions is given in Fig. 2. The high pressure gas
+et al. [21] performed 1D simulations of a JT cooler heat exchanger to             enters the heat exchanger at room temperature through the ﬁnned ca-
+compare the performances of diﬀerent friction correlations of the tube            pillary inlet at x = 0 , which is the hot end of the heat exchanger, and
+side found in the literature using the experimental results given in [8].         ﬂows helically inside the tube. At the end of the ﬁnned capillary tube,
+Recently, Cao et al. [22] performed numerical and experimental studies            which is the cold end at x = L , the gas expands through an oriﬁce and
+to analyze eﬀect of several working conditions, such as inlet tempera-            liqueﬁes at cryogenic temperature. The liquid extracts heat from the
+ture, inlet pressure, load temperature on performance parameters such             target body and evaporates. The low pressure gas, which is assumed to
+as cooling capacity and mass ﬂow rate. There are also several re-                 be in saturated vapor state, enters the heat exchanger in the reverse
+searches found in the literature about the mixed refrigerant JT cryo-             direction. It extracts heat from the high pressure gas while ﬂowing
+coolers, which uses mostly nitrogen and hydrocarbons mixtures as the              through the annulus between the mandrel and the shield, around the
+working gas [18,23–28].                                                           ﬁns of the capillary tube. This is actually a shell and tube type heat
+    Many of the studies mentioned above involve discussions on the                exchanger. Thus, the high pressure ﬂow inside the ﬁnned capillary tube
+geometry and working conditions based on a selected objective func-               is called as the tube side and the low pressure ﬂow around the capillary
+tion through analyzing the individual eﬀects of each parameter on                 tube is called as the shell side.
+objectives through graphs. To the best of the authors’ knowledge, an                  Steady state operation of the heat exchanger is considered. Argon is
+optimization method is employed in the study of Maytal [3] where an               used as the coolant. Properties vary throughout the heat exchanger
+idealized cooler is analyzed and in Liu et al. [20] where the entropy             because of the large variations in temperature and pressure.
+generation is minimized using the response surface method. However,               Temperature and pressure dependency of the thermophysical properties
+Maytal [3] discusses that the primary purpose of the cooler is to have            (enthalpy, entropy, speciﬁc heat, density, change of entropy with re-
+higher cooling performance, instead of having lower entropy genera-               spect to pressure) are evaluated using the equations suggested by
+tion. In the current study, an optimization study of the JT cooler is             Stewart et al. [29]. Lemmon et al.’s study [30] is used for transport
+performed. For this purpose, ﬁrst a 1D, steady state numeric model of             properties, the viscosity and thermal conductivity.
+the heat exchanger is built. The model is veriﬁed using the conﬁgura-
+tion given in [8], which is commonly referred in the literature. It is then       3. Theory and governing equations
+corrected and improved through a number of modiﬁcations. The im-
+proved model is used to numerically investigate the eﬀect of all design               In order to determine the steady state temperature and pressure
+parameters (heat exchanger length, ﬁnned capillary inner diameter,                proﬁles along the length of the heat exchanger, conservation of mo-
+ﬁnned capillary wall thickness, ﬁn pitch, ﬁn length and ﬁn thickness)             mentum and energy equations are solved. Conservation of mass equa-
+on two objectives (speciﬁc cooling power and shell side pressure drop).           tion is not solved but used to simplify momentum and energy equations.
+Once the parameters which have a large eﬀect on the objectives are                The solid bodies are assumed to be lumped in radial and angular di-
+determined, an optimization function is built using the objectives. The           rections. As a result, the system is modeled as 1D. The viscous dis-
+selected design parameters will be optimized to maximize the optimi-              sipation terms are neglected. The ﬁnal forms of the conservation
+zation function.                                                                  equations after these assumptions are given in the following sections.
+
+2. Geometry and working conditions of the heat exchanger                          3.1. Conservation of momentum
+
+    The heat exchanger is one of the most critical subsystems of a JT                Conservation of momentum in the ﬂow direction for both tube and
+cryocooler. A schematic of the JT cooler, showing the subsystems, states          shell sides may be expressed as
+and gas ﬂow paths is given in Fig. 1. The heat exchanger consists of a
+ﬁnned capillary tube wounded helically around a cylindrical mandrel.              dp    2fG 2 ⎤ ⎡ G 2 dρ
+                                                                                     =⎡        / 2       − 1⎤
+The tube is placed inside the shield which is another cylindrical body.           dx  ⎣ ρd ⎥
+                                                                                      ⎢       ⎦ ⎢
+                                                                                                ⎣ ρ dp      ⎥
+                                                                                                            ⎦                                             (1)
+Outside of the shield and inside of the mandrel are insulated. It should
+be noted that unlike seen in Fig. 1 (bottom), the ﬁns are not always              where d is the capillary tube inner diameter for the tube side and hy-
+aligned perfectly in the axial direction of the heat exchanger. De-               draulic diameter for the shell side. The pressure drop correlation given
+pending on the relation between ﬁn pitch and helical diameter, the ﬂow            by Timmerhaus and Flynn for ﬂow inside a helical pipe is [31]
+area shown as Across, ssf for one turn of the helix may be followed by a ﬁn
+                                                                                  Δp                 G2           dc,i ⎞
+at the consecutive helix.                                                                = 0.092 ⎡ 0.2 ⎤ ⎛1 + 3.5
+                                                                                                             ⎜           ⎟
+
+                                                                                  ΔL tsf         ⎢
+                                                                                                 ⎣ Re di ρ ⎥
+                                                                                                           ⎦tsf ⎝ dhel ⎠
+    A simpliﬁed representation of the heat exchanger, showing the ﬂuid                                                                                    (2)
+
+
+
+
+                                            Fig. 2. Fluid ﬂow paths and heat interactions of the heat exchanger.
+
+
+                                                                              3
+M. Baki, et al.                                                                                                                                   Cryogenics 104 (2019) 102981
+
+
+where Re is calculated using the inside diameter of the capillary tube.                            dT  GT ∂ρ dp ⎤
+                                                                                  Across, ssf ⎡Gcp    + 2⎛ ⎞              = Pw,co [hssf (Tc − Tssf )]
+From Eqns. (1) and (2), the friction factor for the tube side ﬂow is                          ⎢    dx   ρ ⎝ ∂T ⎠P dx ⎥
+                                                                                              ⎣                      ⎦ssf
+obtained as
+                                                                                                                          + Pw,m [hssf (Tm − Tssf )] + Pw,s [hssf (Ts − Tssf )]
+                     dc,i ⎞ −0.2
+ftsf = 0.046⎛1 + 3.5
+              ⎜            Re
+                           ⎟                                                                                                                                              (8)
+            ⎝        dhel ⎠                                            (3)
+                                                                                     Shell side heat transfer coeﬃcient hssf can be calculated using the
+    The tube side momentum equation given by Chou et al. [4] is                   correlation given below suggested in [31], in which the shell side ﬂow
+written with the Darcy friction factor. Therefore, the coeﬃcient of the           cross sectional area is calculated using the free volume concept [14]
+friction correlation used is four times larger than (3). In some studies
+[8,9,16,17,19,20] even though the momentum equation is written                    hssf = 0.26(cp GRe−0.4 Pr 2/3)ssf                                                       (9)
+using the Fanning friction factor, the correlation given in [4] is used. As       where Re is calculated using the hydraulic diameter of the shell side
+a result, the pressure drop is calculated as four times larger than what it       ﬂow. Energy equation of the ﬁnned capillary, mandrel and shield are
+should be. References [11,15,21,22] are the only ones that avoided this           given below
+mistake.
+    In several earlier studies [9,17,19,20,22], the shell side ﬂow is                            d 2Tc
+                                                                                  kc Across, c         = Pw,ci htsf (Ttsf − Tc ) + Pw,co hssf (Tssf − Tc )
+considered as a ﬂow inside straight channels, formed by the mandrel,                             dx 2                                                                    (10)
+shield, capillary tube and the ﬁns. However, the shell side ﬂow path                          d 2Tm
+cannot be simpliﬁed into straight channels as the geometry is highly              km Across,m            = Pw,m hssf (Tssf − Tm)
+                                                                                               dx 2                                                                      (11)
+complex. The simpliﬁcation of the geometry results in a lower pressure
+drop value than expected. A more suitable friction correlation for the                           d 2Ts
+                                                                                  ks Across,s          = Pw,s hssf (Tssf − Ts )
+shell side would be the one developed for the Collins heat exchanger. In                         dx 2
+Collins heat exchanger, the gas ﬂows inside an annulus, which is ﬁlled                                                                 1  (1 − εext ) As ⎤
+                                                                                                                                                             −1
+                                                                                                          + Pw,so σ (Tamb 4 − Ts 4 ) ⎡ +
+by helically coiled ﬁns. The geometry is very similar with the shell side                                                            ⎢
+                                                                                                                                     ⎣ εs    εext     Aext ⎥
+                                                                                                                                                           ⎦             (12)
+ﬂow of the Giauque-Hampson type heat exchanger considered in the
+current study. Therefore, the following correlation suggested by Tim-                 Copper is used for ﬁnned capillary, monel for mandrel and stainless
+merhaus and Flynn [31] for Collins tubing is used for the shell side              steel for shield. The conductivities of these material are given below as
+pressure drop.                                                                    a function of solid temperature, in Kelvin.
+
+Δp                                                                                k c = 0.0028Tc 2 − 1.525Tc + 608                                                       (13)
+       = 0.952[G 2/ Re 0.2dhyd ρ]ssf , 400 < Re < 10 4
+ΔL ssf                                                                 (4)        k m = 6.5169ln(Tm ) − 14.76                                                            (14)
+Re is calculated using the hydraulic diameter of the shell side ﬂow.
+                                                                                  k s = 5.0353ln(Ts) − 13.797                                                            (15)
+When Eqns. (1) and (4) are combined, the Fanning friction factor for the
+shell side ﬂow is calculated as follows.                                              In an actual cryocooler system, the shield is covered by an external
+                                                                                  cylindrical body. The volume between the external cover and the shield
+fssf   = 0.476Re−0.2                                                   (5)        is vacuumed. The shield has radiation interaction with this external
+                                                                                  cover, which is shown in Eqn. (12). According to Woods et al. [32],
+3.2. Conservation of energy                                                       emissivity of stainless steel changes considerably at cryogenic tem-
+                                                                                  peratures. Curve ﬁtting to the data given in [32], the following linear
+    In most of the previous studies [4,7,8,12,16], enthalpy is considered         correlation is used for the emissivity of stainless steel.
+as a function of temperature at constant pressure, which is the ideal gas         εs = 0.000230Ts + 0.0238                                                               (16)
+assumption. For real gases, enthalpy is a function of both temperature
+and pressure. In several studies, although the energy equations of ﬂuids              The external cylinder described above is always at room tempera-
+are built using ideal gas assumption, thermophysical properties of the            ture, therefore its emissivity is taken constant as 0.08 [9].
+working gas are obtained from equations or software that take the real
+gas eﬀects into account, which causes an inconsistency. Enthalpy                  3.3. Numerical discretization
+should be taken as a function of both temperature and pressure in the
+energy conservation equation, as done in [9,17,19,22]. A similar ap-                  Eqns. (1), (6), (8), (10)–(12) are discretized using the ﬁnite diﬀer-
+proach is suggested by Maytal [18] as the pressure drop along the heat            ence method on a uniform 1D mesh of 1000 nodes. First order space
+exchanger acts as an additional JT expansion in distributed form. The             derivatives of the momentum and energy equations of the ﬂuid medium
+change of enthalpy with temperature can be calculated using speciﬁc               are discretized using upwind diﬀerencing by paying attention to the
+heat of the gas. The change of enthalpy with pressure can either be               ﬂow direction. Second order derivatives are discretized using central
+calculated using Maxwell equations or the JT coeﬃcient of the gas, as             diﬀerencing. All 7 diﬀerential equations are discretized into a single
+suggested in [17,18].                                                             linear algebraic equation system. The system is nonlinear due to the
+    Energy equation for the tube side ﬂow is                                      dependency of the transport and thermophysical properties on the
+                                                                                  unknowns. Solution is obtained iteratively using Picard linearization,
+                 dT  GT ∂ρ dp                                                     where the properties are evaluated using the values of the previous
+Across, tsf ⎡Gcp    + 2 ⎛ ⎞ ⎤ = Pw,ci [htsf (Tc − Ttsf )]
+            ⎢
+            ⎣    dx   ρ ⎝ ∂T ⎠ dx ⎥
+                                  ⎦tsf                                            iteration. Convergence is declared when the diﬀerence between the
+                                                                       (6)
+                                                                                  calculated values for the unknowns of two consecutive iterations drop
+where htsf is found using the following heat transfer correlation sug-            below 10-5, which is typically achieved in less than 25 iterations.
+gested by Timmerhaus and Flynn [31] for turbulent ﬂow inside helical                  For the tube side ﬂow, inlet pressure and temperature are taken as
+tubes                                                                             known. For the shell side ﬂow, it is seen that in most of the studies, the
+                                            dc,i ⎞                                inlet conditions at the cold end are given and exit properties are cal-
+htsf = 0.023(cp GRe−0.2 Pr 2/3)tsf ⎛1 + 3.5
+                                  ⎜             ⎟
+                                                                                  culated. In literature the shell side ﬂow inlet conditions are measured
+                                   ⎝        dhel ⎠                     (7)
+                                                                                  experimentally in a few studies for certain conﬁgurations [8]. However,
+where Re is calculated from the capillary tube inner diameter. Energy             they are subject to change if the geometry and/or the working condi-
+equation for the shell side is                                                    tions change, which is the case for an optimization study. Therefore,
+
+                                                                              4
+M. Baki, et al.                                                                                                                     Cryogenics 104 (2019) 102981
+
+
+assuming known inlet conditions for the shell side ﬂow is not applicable           times larger shell side pressure drop. The combined eﬀect of mod-
+in the current study. Shell side ﬂow exits to the atmosphere at the hot            iﬁcations 4 and 5 results in an increase of the cooling power by 6.8%,
+end with a subsonic speed. Therefore, the exit pressure of the shell side          decrease of the tube side pressure drop by 4.3% and increase of shell
+ﬂow is deﬁned as atmospheric pressure. Similar to the approach used in             side pressure drop by 27.6%. It is important to deﬁne the shell side
+[11], the shell side inlet pressure is determined using the known exit             boundary conditions correctly, as the shell side pressure drop is a cri-
+pressure and the calculated shell side pressure drop. Once the inlet               tical performance parameter for a JT cooler. After all the modiﬁcations
+pressure of shell side ﬂow is found, the inlet temperature is calculated           are applied, the shell side exit temperature is calculated as 270 K.
+as the saturation temperature. This procedure has more physical basis,                  The states of the thermodynamic cycle calculated for the veriﬁca-
+but it puts more emphasis on the correct prediction of the shell side              tion case and with the improved model are given in the temperature-
+pressure drop, which depends on the fssf correlation used.                         entropy diagram of Fig. 4. States 1 and 2 are the inlet and the exit states
+                                                                                   of the tube side ﬂow, respectively. The gas goes through isenthalpic
+4. Numerical model veriﬁcation                                                     expansion from state 2 to 3. The dotted lines shown in Fig. 4 between
+                                                                                   states 2 to state 3 are constant enthalpy lines. State 3 is the liquid-gas
+    Geometry and working conditions of [7,8], which is a conﬁguration              mixture formed at the cold end and state 4 is the inlet of the shell side
+referenced extensively in the literature [9,16,17,19,20], are used to              ﬂow. The mixture extracts heat from the target body from state 3 to 4.
+verify the 1D model and the developed code. Dimensions of the heat                 As discussed above and can be seen in Fig. 4, states 3 and 4 of the
+exchanger are given in Table 1. The tube side inlet pressure is                    veriﬁcation case are very close to each other. In fact, enthalpy of state 3
+179.12 bar, inlet temperature is 291.49 K and mass ﬂow rate is 13.93               is slightly larger than that of state 4, which results in a negative cooling
+SLPM (standard liters per minute).                                                 power. Under the given conditions, liquefaction does not occur in the
+    In order to compare the results with those given in [8], same                  veriﬁcation case.
+equations and correlations are used, neglecting the diﬀerences de-
+scribed in Section 3. The tube side friction correlation is four times
+larger than Eqn. (4), shell side friction correlation given in [9] is used,        6. Optimization of the heat exchanger
+the enthalpy is considered only as a function of temperature and other
+modiﬁcations discussed in Section 3 are not applied. The calculated                    There are various objectives analyzed in the literature for the op-
+temperature distributions for the tube and shell side ﬂows are com-                timization of the heat exchanger of a JT type cooler. Maytal [3] sug-
+pared with the numerical results given in [8] in Fig. 3. The results are in        gested the use of cooling power. However, the required cooling power
+good agreement. The exit temperature of the shell side ﬂow is calcu-               of a cooler is generally pre-deﬁned by the size and type of the device to
+lated in the current study as 284.6 K, which is measured through an                be cooled. Hence, a further increase does not bring additional ad-
+experimental study in [8] as 282.9 K, corresponding to a diﬀerence less            vantage. For a speciﬁed cooling power, maximization of speciﬁc
+than 2 K.                                                                          cooling power (cooling power per mass ﬂow rate) on the other hand,
+                                                                                   will allow decreasing the mass ﬂow rate. This will provide increased
+5. Corrected and improved model results                                            operation time for a constant gas source. For this reason, speciﬁc
+                                                                                   cooling power is chosen as the ﬁrst objective in the present study.
+    Cooling power of a cryocooler is an important performance para-                Another important performance parameter is the target body operation
+meter. It can be calculated from the enthalpy diﬀerence of the shell side          temperature, which is determined by the shell side pressure drop.
+inlet and the tube side exit. Using the states given in [8], the cooling           Therefore, minimization of the shell side pressure drop is selected to be
+power is calculated as −0.096 W. This indicates that the enthalpy of               the second optimization objective. The results presented in [9] shows
+the shell side inlet is lower than the enthalpy of tube side exit, which is        that the cooling power of the JT cooler with the suggested geometry is
+not physical. This shows that the model needs to be corrected. For this            around 7–8 W. For this reason, in the current study, cases with a cooling
+purpose, the following modiﬁcations which are discussed earlier are                power of at least 7.5 W have been considered. In several studies, the
+made.                                                                              working temperature is suggested as 88 K [33,34] when operated with
+                                                                                   pure argon, which is considered as the maximum allowable working
+    Modiﬁcation 1: Friction coeﬃcient of the tube side ﬂow is calcu-               temperature.
+    lated according to Eqn. (4).                                                       The heat exchanger length, ﬁnned capillary inner diameter, capil-
+    Modiﬁcation 2: Pressure dependency of enthalpy is considered in                lary wall thickness, ﬁn pitch, ﬁn length and ﬁn thickness are considered
+    the energy conservation equations.                                             as potential design parameters. The shield diameter is not considered as
+    Modiﬁcation 3: Friction coeﬃcient of the shell side ﬂow is calcu-              a design parameter, as it is determined by the dimensions of the target
+    lated according to Eqn. (6).                                                   body to be cooled and cannot be changed arbitrarily. The mandrel
+    Modiﬁcation 4: Exit pressure of the shell side is deﬁned as atmo-              diameter is calculated from shield diameter and ﬁn outer diameter, and
+    spheric pressure. Shell side inlet pressure is calculated from the shell
+    side pressure drop.                                                               Table 1
+    Modiﬁcation 5: Shell side inlet temperature is deﬁned as the sa-                  Dimensions of the heat exchanger of the veriﬁcation case [7]
+    turation temperature at the shell side inlet pressure.                              Geometric parameter                                     Size [mm]
+    Modiﬁcation 6: Emissivity of the shield is deﬁned as a function of
+                                                                                        Heat exchanger length, L                                50
+    temperature as given in Eqn. (16).
+                                                                                        Finned capillary inner diameter, dci                    0.3
+                                                                                        Finned capillary outer diameter, dco                    0.5
+    These modiﬁcations are implemented in the model one by one. As                      Fin thickness, t f                                      0.1
+seen in Table 2, the 1st and the 2nd modiﬁcations aﬀect the calculated                  Fin length, Lf                                          0.25
+cooling power and tube side pressure drop values the most. Their eﬀect                  Fin pitch, Sf                                           0.3
+on the shell side pressure drop is minor. Correcting only the tube side                 Mandrel inner diameter, dmi                             2.3
+friction coeﬃcient (Modif. 1), it is possible to obtain a positive cooling              Mandrel outer diameter, dmo                             2.5
+                                                                                        Shield inner diameter, dsi                              4.5
+power value. Further considering the pressure dependency of the en-
+                                                                                        Shield outer diameter, dso                              4.8
+thalpy (Modif. 2) increases the cooling load by 37% and decreases the                   Helical pitch, Shel                                     1
+tube side pressure drop by 6%. The change in the shell side pressure                    External cover diameter, dext                           20
+drop correlation increases the cooling load by 9% and it results in 2.7
+
+                                                                               5
+M. Baki, et al.                                                                                                                        Cryogenics 104 (2019) 102981
+
+
+
+
+                                     Fig. 3. Temperature proﬁles of tube and shell side ﬂows in comparison with those of [8].
+
+
+Table 2                                                                               cooler suggested in [8] is known to be a functioning system, and the
+Eﬀect of model modiﬁcations on the performance parameters of the heat ex-             values given there are considered as the base values. Minimum and
+changer.                                                                              maximum values given in Table 4 correspond to practically applicable
+                     Cooling power   Tube side pressure   Shell side pressure         ranges around the base values. The minimum ﬁn pitch is selected such
+                     [W]             drop [bar]           drop [bar]                  that the ﬁn tips at the mandrel side will not touch each other. The
+                                                                                      minimum capillary inner diameter is selected such that the tube side
+  Veriﬁcation case   −0.096          103.22               0.108
+                                                                                      pressure drop is smaller than the tube side inlet pressure.
+  Modif. 1           9.21            20.08                0.111
+  Modif. 1 & 2       12.64           18.87                0.106                           To compare the relative eﬀect of each possible design parameter on
+  Modif. 1, 2 & 3    13.76           18.40                0.283                       an objective in a single plot, parameters are normalized using their base
+  All modiﬁcations   14.70           17.61                0.361                       values. Figs. 5 and 6 show the eﬀects of design parameters on the
+                                                                                      speciﬁc cooling power and the shell side pressure drop, respectively.
+                                                                                          Considering each objective separately, it can be seen from Fig. 5
+                                                                                      that to increase the speciﬁc cooling power, length of the cooler should
+                                                                                      be increased and capillary internal diameter should be decreased. De-
+                                                                                      crease of ﬁn pitch, increase of ﬁn thickness and decrease of ﬁn length
+                                                                                      also cause an increase in the speciﬁc cooling power. To decrease the
+                                                                                      shell side pressure drop, length should be decreased. The change of the
+                                                                                      shell side pressure drop with length is almost linear. Increase in ﬁn
+                                                                                      pitch, ﬁn length and decrease in ﬁn thickness also cause a decrease in
+                                                                                      the shell side pressure drop.
+                                                                                          It can be seen from Figs. 5 and 6 that the eﬀect of capillary thickness
+                                                                                      on both objectives is negligible compared with other parameters and
+                                                                                      may be kept constant as 0.1 mm during the optimization. The capillary
+                                                                                      inner diameter does not have a signiﬁcant eﬀect on the shell side
+                                                                                      pressure drop, compared to the other parameters. Decreasing capillary
+                                                                                      diameter results in an increased cooling power; however, it also results
+                                                                                      in an increased the tube side ﬂow pressure drop. Increasing the tube
+                                                                                      side pressure drop may result in violation of the states of the Joule-
+                                                                                      Thomson cycle and as previously discussed, a negative cooling power.
+                                                                                      Therefore, the minimum capillary inner diameter is constrained with
+
+Fig. 4. States of the heat exchanger obtained by the improved model (*) and the
+veriﬁcation case (**).                                                                Table 3
+                                                                                      Potential design parameters.
+                                                                                       Potential design parameters   Min value      Base value [8]     Max value
+therefore is a dependent variable.
+                                                                                       L [mm]                        30             50                 100
+                                                                                       sf [mm]                       0.18           0.30               0.60
+6.1. Sensitivity analysis
+                                                                                       Lf [mm]                       0.10           0.25               0.50
+                                                                                       t f [mm]                      0.05           0.10               0.20
+    A sensitivity analysis is performed to see the individual, isolated                                              0.22           0.30               0.50
+                                                                                       dci [mm]
+eﬀect of each potential design parameter on the objectives. The con-                   tc [mm]                       0.05           0.10               0.20
+sidered intervals of the design parameters are provided in Table 3. The
+
+                                                                                  6
+M. Baki, et al.                                                                                                                    Cryogenics 104 (2019) 102981
+
+
+           Table 4                                                                 is 729. The result cloud is generated using the numerical model,
+           Ranges of the design parameters and ﬂow rate analyzed in                therefore interacting eﬀects of design parameters are considered, fully
+           the optimization study.                                                 reﬂecting the system characteristic without any loss of information
+             Design parameter                       Values                         about the reaction of the objectives to changes made on the design
+                                                                                   parameters. The results obtained with the full factorial is presented in
+             L [mm]                                 50, 55, 60                     Fig. 7, in comparison with the constraints. Those that lie inside the
+             dci [mm]                               0.20, 0.22, 0.24
+                                                                                   white region meet the constraints. The cases which end up with cooling
+             sf [mm]                                0.35, 0.40, 0.45
+             Lf [mm]                                0.30, 0.35, 0.40
+                                                                                   power below 7.5 W and/or a working temperature above 88 K are ﬁl-
+             t f [mm]                               0.08, 0.10, 0.12               tered out during the optimization. As discussed before, the working
+             m [SLPM]                               7.0, 7.5, 8.0                  temperature is directly related with the shell side pressure drop con-
+                                                                                   straint. 88 K limit shown in Fig. 7 corresponds to 0.091 bar maximum
+                                                                                   allowable shell side pressure drop.
+the tube side ﬂow pressure drop. As the mass ﬂow rate is varied through                The two objectives are brought together using weighted sum
+the optimization study, the limitation of the capillary inner diameter is          method [35], in order to obtain the optimization function as
+also changed. Therefore, capillary inner diameter is selected as one of
+                                                                                   φ = w1 (q)norm + w2 (−Δpssf )norm                                      (17)
+the optimization parameters. As changing length, ﬁn pitch, ﬁn length
+and ﬁn thickness have conﬂicting eﬀects on the two objectives, they are
+                                                                                      The normalized shell side pressure drop has a negative sign in front
+selected as the other optimization parameters.                                     because the objective is to minimize it and the speciﬁc cooling power is
+                                                                                   positive as the objective is to maximize it. The normalization is per-
+6.2. Optimization                                                                  formed using Euclidian approach [36] as following.
+
+    The design parameters are varied between pre-set minimum and                                      qi
+                                                                                   qi, norm =     m
+maximum values. Each design parameter is varied in three levels.                                ∑ j = 1 (qj )2 / m                                        (18)
+Increasing the speciﬁc cooling power allows decreasing of the mass
+ﬂow rate, which is an advantageous result due to the elongated op-                 where i is any speciﬁc cooling power value obtained from one of the
+eration time. The mass ﬂow rate suggested in [8] already results in a              runs and m is the total number of runs. The weights of the objectives are
+cooling power above the minimum limit. However, the shell side                     determined according to the relative importance of each objective. The
+pressure drop is also above the maximum limit deﬁned in the current                summation of weights must be equal to 1. In the current study, a re-
+study. To decrease the shell side pressure drop without violating the              lative importance of one of the objectives over the other is not present.
+minimum cooling power constraint, the mass ﬂow rate is varied in three             Two cases are considered, where in case A the weights of both objec-
+levels, with values lower than what is used in [8]. Similar to the ana-            tives are selected equal and in case B the eﬀect of changing the weights
+lysis described in Section 6.1, the values of the mass ﬂow rate are se-            is discussed. The calculated optimization functions for case A ﬁltered
+lected through a sensitivity analysis where the eﬀect of the mass ﬂow              due to the constraints, scattered according to the ﬂow rate values can be
+rate on the objectives are studied. The mass ﬂow rate values for the               seen in Fig. 8.
+optimization study are derived through this analysis. The values of the                Only one geometry provided a result within the constraints when
+parameters used in the optimization study are listed in Table 4.                   the ﬂow rate is 7 SLPM, in which the optimization function has a lower
+    The results are obtained with the full factorial method, where every           value than the results obtained with 7.5 SLPM and 8 SLPM. The max-
+possible combination of the design parameters and the mass ﬂow rate                imum value of the optimization functions for each ﬂow rate are sum-
+are analyzed. The total number of runs performed according to Table 4              marized in Table 5. As discussed earlier, operating the cooler with a
+
+
+
+
+                                       Fig. 5. Isolated eﬀect of possible design parameters on the speciﬁc cooling power.
+
+
+                                                                               7
+M. Baki, et al.                                                                                                                 Cryogenics 104 (2019) 102981
+
+
+
+
+                                    Fig. 6. Isolated eﬀect of possible design parameters on the shell side pressure drop.
+
+
+
+
+                                   Fig. 7. Result cloud obtained using full factorial, in comparison with the constraints.
+
+
+lower mass ﬂow rate is advantageous. Therefore, the geometry sug-                higher values of optimization function are obtained with lower values
+gested for 7.5 SLPM is suggested as the optimum geometry for case A.             of the shell side pressure drop in case A. On the other hand, a similar
+    Even though the weights of the objectives are given as equal in case         behavior cannot be seen for the speciﬁc cooling power, the maximum
+A, the relative eﬀect of objectives on the optimization function are not         value of the optimization function is closer to the lower values of the
+the same. The scatter of the optimization function values with respect to        speciﬁc cooling power. When analyzed in detail, it can be seen that the
+the normalized q is given in Fig. 9 and the scatter of the optimization          normalized results obtained for the speciﬁc cooling power varies from 1
+function with respect to the normalized shell side pressure drop is given        to 1.17 with a diﬀerence of 0.17. On the other hand, the normalized
+in Fig. 10. When these two graphs are compared, it can be seen that              results obtained for the shell side pressure drop varies from 0.7 to 1.3
+
+
+                                                                             8
+M. Baki, et al.                                                                                                                      Cryogenics 104 (2019) 102981
+
+
+
+
+                                  Fig. 8. Filtered optimization functions scattered according to the ﬂow rate values for case A.
+
+
+Table 5                                                                             yielded optimum geometry diﬀers noticeably from the one obtained for
+Maximum value of the optimization function at each ﬂow rate, corresponding          case A. As discussed above, equal weights result in an optimization
+objective values and design parameters for case A.                                  function where the shell side pressure drop is dominant over the spe-
+                         7 SLPM                7.5 SLPM              8 SLPM         ciﬁc cooling power. As long as the weight of the shell side pressure drop
+                                                                                    is greater than that of the speciﬁc cooling power, the obtained optimum
+  φ [-]                  −0.01                 0.17                  0.17           geometry was quite insensitive to the changing weights. Therefore, in
+  q [W/SLPM]             1.08                  1.00                  0.98
+                                                                                    order to analyze the other extreme, i.e. considerably dominant speciﬁc
+  Δpssf [bar]            0.087                 0.055                 0.052
+                                                                                    cooling power, case B has been developed in which, the weights of the
+  L [mm]                 60                    60                    60
+  dci [mm]               0.2                   0.2                   0.2
+                                                                                    normalized speciﬁc cooling power, and that of shell side pressure drop
+  sf [mm]                0.35                  0.4                   0.45           are taken as 0.8 and 0.2, respectively. The resulting scatter of optimi-
+  Lf [mm]                0.3                   0.4                   0.4            zation function with the normalized objectives is presented in Figs. 11
+  t f [mm]               0.08                  0.08                  0.08           and 12. It can be seen that higher values of optimization function are
+                                                                                    obtained for higher values of the speciﬁc cooling power and lower
+                                                                                    values of the shell side pressure drop.
+with a diﬀerence of nearly 0.6. This shows that the eﬀect of design                     Table 6 lists the values of the objectives and design parameters
+parameters on the speciﬁc cooling power is lower, the speciﬁc cooling               which lead to the maximum values of the optimization function for case
+power values obtained with diﬀerent combinations of design para-                    B. The optimum geometry is quite similar for all three ﬂow rates. Since
+meters are similar. On the other hand, the eﬀect of design parameters               operating with lower mass ﬂow rates is preferred, the parameter set
+on the shell side pressure drop is higher. Therefore, when the weights of           obtained at 7.5 SLPM is considered as the optimum.
+objectives are equal, the optimization function tends to decrease the                   The comparison of the geometries suggested throughout this study
+shell side pressure drop instead of increasing the speciﬁc cooling power.           are summarized in Table 7. As can be seen, the values suggested for
+    For case B, the weights of the objectives are selected so that the              some of the design parameters, such as the length, capillary inner
+
+
+
+
+                         Fig. 9. Scatter of the optimization function with respect to the normalized speciﬁc cooling power for case A.
+
+
+                                                                                9
+M. Baki, et al.                                                                                                                       Cryogenics 104 (2019) 102981
+
+
+
+
+                       Fig. 10. Scatter of the optimization function with respect to the normalized shell side pressure drop for case A.
+
+
+diameter and ﬁn thickness are found out to be at the limit of the studied          versus optimization function for case A is similar with Fig. 9 and for
+range.                                                                             case B is similar with Fig. 11. Unlike the results obtained in the ﬁrst
+    A second iteration, in which the ranges are updated using the results          iteration, the number of combinations which yield solutions within the
+presented in Table 7, is performed to discuss the optimum geometry.                constraints are increased for 7 SLPM. Moreover, the value of the opti-
+The values are updated using the geometry suggested for case A. The                mization function that is obtained with 7 SLPM has also become com-
+updated ranges of the design parameters which are used in the second               parable with those obtained with 7.5 SLPM and 8 SLPM, unlike the
+iteration of the optimization study are presented in Table 8. The ﬁn               results presented in Fig. 8. The results obtained for each case is sum-
+pitch and ﬂow rate ranges are kept the same with those in the ﬁrst                 marized in Tables 9 and 10.
+iteration.                                                                             The comparison of the second iteration with the ﬁrst one shows that
+    The result cloud obtained for the second iteration is given in Fig. 13         the smallest possible capillary diameter and ﬁn thickness results in the
+in comparison with the constraints. Comparing Figs. 7 and 13, it can be            highest performance of the cooler. The ﬁn thickness may be further
+seen that the number of combinations which give results out of the                 decreased theoretically. However, it will be limited by the production
+constraint limits have decreased. Especially, the number of parameters             capabilities. Therefore, 60 µm thickness is considered as a lower limit.
+which are larger than the maximum working temperature constraint                   The minimum capillary diameter is determined by the tube side pres-
+are decreased considerably. This is a consequence of the discussion                sure drop as well as production capabilities. The minimum allowable
+which pointed out that when the weight functions are equal, the eﬀect              capillary diameter is taken as 0.18 mm. When the length of the heat
+of the shell side pressure drop objective on the optimization function is          exchanger is considered, 60 mm is found to be the optimum value.
+higher.                                                                            Depending on the relative importance of the objectives based on ap-
+    The eﬀect of updating the ranges on the scatter plots of normalized            plications, higher length may be preferred for higher speciﬁc cooling
+objectives versus optimization functions are also similar. The plot of             power or lower length for lower shell side pressure drop. The ﬁn
+normalized shell side pressure drop with respect to the optimization               parameters highly depend on the relative importance of the objectives.
+function is almost the same for case A and case B, where the data points           The ﬁnal comparison of the results obtained for each case within the
+are randomly distributed without any increasing or decreasing char-                optimization study are summarized in Table 11. Considering case A
+acteristic. The scatter plot of the normalized speciﬁc cooling power               with balanced weights of the objectives, the ﬁnal ﬂow rate suggested is
+
+
+
+
+                                  Fig. 11. Scatter of the optimization function with respect to the normalized q for case B.
+
+
+                                                                              10
+M. Baki, et al.                                                                                                                                 Cryogenics 104 (2019) 102981
+
+
+
+
+                            Fig. 12. Scatter of the optimization function with respect to the normalized shell side pressure drop for case B.
+
+
+Table 6                                                                                        decreased by 46% and the shell side pressure drop is decreased by 90%.
+Maximum value of the optimization function at each ﬂow rate, corresponding
+objective values and design parameters for case B.
+                                                                                               7. Summary and conclusions
+                                7 SLPM                7.5 SLPM                   8 SLPM
+                                                                                                   A 1D numerical model is developed to analyze the heat exchanger
+  φ [-]                         0.69                  0.71                       0.71
+  q [W/SLPM]                    1.08                  1.04                       1.06
+                                                                                               section of a JT cryocooler. The developed model is ﬁrst tested against
+  Δ pssf [bar]                  0.087                 0.066                      0.073         similar numerical studies available in the literature, with results being
+  L [mm]                        60                    60                         60            in good agreement. Then the model is improved with several mod-
+  dci [mm]                      0.2                   0.2                        0.2           iﬁcations. First, the tube side friction correlation is derived coherently
+  sf [mm]                       0.35                  0.35                       0.35
+                                                                                               with the momentum equation. Then, pressure dependency of the en-
+  Lf [mm]                       0.3                   0.4                        0.4
+  tf [mm]                       0.08                  0.08                       0.08          thalpy is considered within the energy equation, which is neglected in
+                                                                                               some studies but has an important eﬀect on the results. For the calcu-
+                                                                                               lation of the shell side pressure drop, a friction correlation which is
+Table 7                                                                                        more suitable for the geometry studied is selected. The boundary con-
+Design parameters and ﬂow rate suggested throughout the optimization study                     ditions of the shell side ﬂow are deﬁned such that they do not need
+and the corresponding values of the objectives.                                                experimental inputs. This allows performing an optimization, where it
+  Parameter             Suggested in [8]     Suggested in opt.     Suggested in opt.           may not be possible to obtain experimental data for every studied case.
+                                             case A                case B                      Finally, the emissivity of the shield is deﬁned as a function of tem-
+                                                                                               perature, as the high temperature variation along the shield prevents
+  L [mm]                50                   60                    60
+                                                                                               neglecting the change of emissivity with temperature. The suggested
+  dci [mm]              0.30                 0.20                  0.20
+  sf [mm]               0.30                 0.40                  0.35
+                                                                                               modiﬁcations reﬂect the physical aspects of the model more realisti-
+  Lf [mm]               0.25                 0.40                  0.40                        cally. As the shell side pressure drop is an important performance
+  t f [mm]              0.10                 0.08                  0.08                        parameter for a JT cooler. Therefore, more emphasis should be put on
+  m [SLPM]              13.9                 7.5                   7.5                         the suitability of the equations and boundary conditions related with it.
+  Weight of Δpssf [-]   –                    0.5                   0.2                         The most signiﬁcant advantage of the modiﬁcations can be seen when
+  Weight of q [-]       –                    0.5                   0.8                         the cooling power is calculated. The cooling power calculated for the
+  q [W]                 1.06                 1.00                  1.04                        veriﬁcation case using the unmodiﬁed model has a negative value, in
+  ΔPssf [bar]           0.361                0.055                 0.066
+                                                                                               other words, liquefaction does not occur. This unrealistic result is be-
+                                                                                               cause the exit state of the tube side ﬂow has a lower enthalpy than the
+                                                                                               inlet state of the shell side ﬂow. With the modiﬁed model, a meaningful
+Table 8
+                                                                                               cooling power is calculated. Once the improved model is ﬁnalized, an
+Updated ranges of the design parameters and ﬂow rate which are used in the
+                                                                                               optimization study is performed to maximize the speciﬁc cooling power
+second iteration.
+                                                                                               and minimize the shell side pressure drop. By maximizing the speciﬁc
+  Design parameter              Min. value            Base value           Max. value          cooling power, the ﬂow rate used is decreased with respect to the
+  L [mm]                        55                    60                   65
+                                                                                               cooling power constraint. To see the eﬀect of each design parameter on
+  dci [mm]                      0.18                  0.20                 0.22                the objectives, a sensitivity analysis is followed. The eﬀect of selected
+  sf [mm]                       0.35                  0.40                 0.45                six design parameters, namely, the heat exchanger length, ﬁnned ca-
+  Lf [mm]                       0.35                  0.40                 0.45                pillary inner diameter and wall thickness, ﬁn pitch, ﬁn length and ﬁn
+  t f [mm]                      0.06                  0.08                 0.10                thickness on the objectives are studied by performing controlled nu-
+  m [SLPM]                      7.0                   7.5                  8.0                 merical tests. Finally, an optimization function, φ, is built as a weighted
+                                                                                               combination the two objectives. The geometry which results in the
+                                                                                               maximum value of the optimization function is determined using grid
+                                                                                               search method.
+                                                                                                   From the ﬁnal geometry suggested by the current optimization
+                                                                                               study, the shell side pressure drop is decreased by 90% and the ﬂow
+
+                                                                                          11
+M. Baki, et al.                                                                                                                                  Cryogenics 104 (2019) 102981
+
+
+
+
+                             Fig. 13. Result cloud obtained using full factorial, in comparison with the constraints for the second iteration.
+
+
+Table 9                                                                                   Table 11
+Maximum value of the optimization function at each ﬂow rate, corresponding                Design parameters and ﬂow rate suggested throughout the optimization study
+objective values and design parameters for case A.                                        and the corresponding values of the objectives.
+                  7 SLPM                 7.5 SLPM              8 SLPM                      Parameter         Reference     Opt. case     Opt. case    Opt. case     Opt. case
+                                                                                                             study [8]     A, 1st iter   A, 2nd       B, 1st iter   B, 2nd
+                  1st iter    2nd iter   1st iter   2nd iter   1st iter   2nd iter                                                       iter                       iter
+
+  φ [-]           −0.01       0.19       0.17       0.21       0.17       0.19             L [mm]            50            60            60           60            60
+  q [W/SLPM]      1.08        1.08       1.00       1.04       0.98       0.99             dci [mm]          0.30          0.20          0.18         0.20          0.18
+  Δ pssf [bar]    0.087       0.040      0.055      0.035      0.052      0.035            sf [mm]           0.30          0.40          0.45         0.35          0.35
+  L [mm]          60          65         60         60         60         55               Lf [mm]           0.25          0.40          0.45         0.40          0.40
+  dci [mm]        0.2         0.18       0.2        0.18       0.2        0.18             t f [mm]          0.10          0.08          0.06         0.08          0.06
+  sf [mm]         0.35        0.4        0.4        0.45       0.45       0.45             m [SLPM]          13.9          7.5           7.5          7.5           7
+  Lf [mm]         0.3         0.45       0.4        0.45       0.4        0.45
+                                                                                           Weight of Δpssf   –             0.5           0.5          0.2           0.2
+  tf [mm]         0.08        0.06       0.08       0.06       0.08       0.06
+                                                                                                [-]
+                                                                                           Weight of q [-]   –             0.5           0.5          0.8           0.8
+                                                                                           q [W]             1.06          1.00          1.04         1.04          1.13
+Table 10                                                                                   Δpssf [bar]       0.361         0.055         0.035        0.066         0.050
+Maximum value of the optimization function at each ﬂow rate, corresponding
+objective values and design parameters for case B.
+                  7 SLPM                 7.5 SLPM              8 SLPM                     discussed in the current study extensively, the shell side pressure drop is
+                                                                                          an important performance parameter for JT coolers. Therefore, the
+                  1st iter    2nd iter   1st iter   2nd iter   1st iter   2nd iter
+                                                                                          literature on JT coolers further require experimental and computational
+  φ [-]           0.69        0.72       0.71       0.72       0.71       0.73            ﬂuid dynamics studies for the pressure drop over the shell side ﬂow
+  q [W/SLPM]      1.08        1.13       1.04       1.12       1.06       1.22            with the aim of developing suitable pressure drop correlations.
+  Δ pssf [bar]    0.087       0.050      0.066      0.047      0.073      0.067
+  L [mm]          60          60         60         60         60         65
+  dci [mm]        0.2         0.18       0.2        0.18       0.2        0.18            Declaration of Competing Interest
+  sf [mm]         0.35        0.35       0.35       0.40       0.35       0.40
+  Lf [mm]         0.3         0.40       0.4        0.40       0.4        0.35
+  tf [mm]         0.08        0.06       0.08       0.06       0.08       0.06                The authors declare that they have no known competing ﬁnancial
+                                                                                          interests or personal relationships that could have appeared to inﬂu-
+                                                                                          ence the work reported in this paper.
+rate is decreased by 46%. The operation time is expected to increase by
+almost twice. The numerical model built in this study and the optimi-
+zation procedure suggested are capable of optimizing the heat ex-                         Acknowledgement
+changer geometry with respect to selected objectives and for diﬀerent
+cases where the relative importance of each objective is diﬀerent. As                        The ﬁrst author acknowledges the support from ASELSAN Inc.,
+                                                                                          Turkey.
+
+                                                                                     12
+M. Baki, et al.                                                                                                                                            Cryogenics 104 (2019) 102981
+
+
+References                                                                                           heat exchanger for Joule-Thomson cryocoolers using response surface metho-
+                                                                                                     dology. Int J Refrig 2015;60.
+                                                                                                [21] Can F, Erdoğmuş AB, Baki M, Aktas MK. Cooling characterization of conceptual
+ [1] Maytal BZ. Cool-down periods similarity for a fast Joule-Thomson cryocooler.                    joule-thomson cryogenic cooler. International Conference of Cryogenics and
+     Cryogenics 1992;32.                                                                             Refrigeration Technology, 22-25 June, Bucharest, Romania. 2016.
+ [2] Maytal BZ. Performance of ideal ﬂow regulated Joule-Thomson cryocooler.                    [22] Cao J, Hou Y, Wang W, Cai J, Li J, Chen J, et al. Transient modeling and inﬂuence of
+     Cryogenics 1994;34.                                                                             operating parameters on thermodynamic performance of miniature Joule-Thomson
+ [3] Maytal BZ. Maximizing production rates of the Linde-Hampson machine.                            cryocooler. Appl Therm Eng 2018;143.
+     Cryogenics 2006;46.                                                                        [23] Wu Y, Zalewski DR, Vermeer CH, ter Brake HJM. Optimization of the working ﬂuid
+ [4] Chou FC, Pai CF, Chien SB, Chen JS. Preliminary experimental and numerical study                for a sorption-based Joule-Thomson cooler. Cryogenics 2013;58.
+     of transient characteristics for a JT cryocooler. Cryogenics 1994;35.                      [24] Ardhapurkar PM, Sridharan A, Atrey MD. Experimental investigation on tempera-
+ [5] Chien SB, Chen LT, Chou FC. A study on the transient characteristics of a self-reg-             ture proﬁle and pressure drop in two-phase heat exchanger for mixed refrigerant
+     ulating JT cryocooler. Cryogenics 1996;36.                                                      Joule-Thomson cryocooler. Appl Therm Eng 2014;66.
+ [6] Chien SB, Chen LT. Two-phase coexistence analysis of the bellows control me-               [25] Damle RM, Ardhapurkar PM, Atrey MD. Numerical investigation of transient be-
+     chanism for a JT cryocooler. Cryogenics 1998;39.                                                havior of the recuperative heat exchanger in a MR J-T cryocooler using diﬀerent
+ [7] Xue H, Ng KC, Wang JB. Performance evaluation of the recuperative heat exchanger                heat transfer correlations. Cryogenics 2016;80.
+     in a miniature JT cooler. Appl Therm Eng 2001;21.                                          [26] Li M, Gong M, Guo H, Sun Z, Wu J. Steady-state thermodynamic simulation and
+ [8] Ng KC, Xue H, Wang JB. Experimental and numerical study on a miniature JT cooler                structural design of the dephlegmator used in mixed-refrigerant Joule-Thomson
+     for steady-state characteristics. Int J Heat Mass Transf 2002;45.                               refrigerators. Appl Therm Eng 2016;106.
+ [9] Chua HT, Wang XL, Teo HY. A numerical study of the Hampson-type miniature                  [27] Narayanan V, Venkatarathnam G. Prediction of vapour-liquid and vapor-liquid-li-
+     Joule-Thomson cryocooler. Int J Heat Mass Transf 2006;49.                                       quid equilibria of nitrogen-hydrocarbon mixtures used in J-T refrigerators.
+[10] Hong YJ, Park SJ, Kim HB, Choi YD. The cool-down characteristics of a miniature                 Cryogenics 2018;90.
+     Joule-Thomson refrigerator. Cryogenics 2006;46.                                            [28] Meher RS, Venkatarathnam G. Estimation of performance of a J-T refrigerators
+[11] Hong YJ, Park SJ, Choi YD. A numerical study of the performance of a heat ex-                   operating with nitrogen-hydrocarbon mixtures and a coiled tubes-in-tube heat ex-
+     changer for a miniature Joule-Thomson refrigerator. Cryocoolers 2009;15.                        changer. Cryogenics 2018;92.
+[12] Hong YJ, Park SJ, Choi YD. A numerical study on operating characteristics of a             [29] Stewart RB, Jacobsen RT. Thermodynamic properties of argon from the triple point
+     miniature Joule-Thomson refrigerator. Superconductivity Cryogenics 2010;12.                     to 1200 K with pressure to 1000 MPa. J Phys Chem Ref Data 1989;18.
+[13] Hong YJ, Park SJ, Choi YD. Eﬀect of Heat Exchanger Conﬁguration on the                     [30] Lemmon EW, Jacobsen RT. Viscosity and thermal conductivity equations for ni-
+     Performance of Joule-Thomson Refrigerators. Cryocoolers 2011;16.                                trogen, oxygen, argon and air. Int J Thermophys 2004;25.
+[14] Gupta PK, Kush PK, Tiwari A. Experimental research on heat transfer coeﬃcients             [31] Timmerhaus KD, Flynn TM. Cryogenic Process Engineering. New York, USA:
+     for cryogenic cross-counter-ﬂow coiled ﬁnned-tube heat exchangers. Int J Refrig                 Plenum Press; 1989.
+     2009;32.                                                                                   [32] Woods SI, Jung TM, Sears DR, Yu J. Emissivity of silver and stainless steel from 80 K
+[15] Gupta PK, Kush PK, Tiwari A. Experimental studies on pressure drop characteristics              to 300 K: Application to ITER thermal shields. Cryogenics 2014;60.
+     of cryogenic cross-counter ﬂow coiled ﬁnned tube heat exchangers. Cryogenics               [33] Maytal BZ, Pfotenhauer JM. Miniature Joule-Thomson Cryocooling – Principles and
+     2010;50.                                                                                        Practice. New York: Springer; 2013.
+[16] Ardhapurkar PM, Atrey MD. Performance optimization of a miniature JT cryocooler            [34] Tzabar N, Lifshiz I, Kaplansky A. Fast Cool-down J-T Cryocooler to 88 K. Advances
+     using numerical model. Cryogenics 2014;63.                                                      in Cryogenic Engineering: Transactions of the Cryogenic Engineering Conference.
+[17] Damle RM, Atrey MD. The cool-down behaviour of a miniature Joule-Thomson (J-                    2008.
+     T) cryocooler with distributed J-T eﬀect and ﬁnite reservoir capacity. Cryogenics          [35] Bouchekara HREH, Kedous-Lebouc A, Yonnet JP, Chillet C. Multiobjective optimi-
+     2015;71.                                                                                        zation of AMR system. Int J Refrig 2014;37.
+[18] Maytal BZ. Hampson’s type cryocoolers with distributed Joule-Thomson eﬀect for             [36] Kumar R, Kaushik SC, Kumar R, Hans R. Multi-objective thermodynamic optimi-
+     mixed refrigerant closed cycle. Cryogenics 2014;61.                                             zation of an irreversible regenerative Brayton cycle using evolutionary algorithm
+[19] Damle RM, Atrey MD. Transient simulation of a miniature Joule-Thomson (J-T)                     and decision making. Ain Shams Eng J 2015.
+     cryocooler with and without the distributed J-T eﬀect. Cryogenics 2015;65.
+[20] Liu Y, Liu L, Liang L, Liu X, Li J. Thermodynamic optimization of the recuperative
+
+
+
+
+                                                                                           13
+

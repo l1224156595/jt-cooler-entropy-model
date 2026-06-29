@@ -1,0 +1,407 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\geometry{left=22mm,right=22mm,top=24mm,bottom=24mm}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\graphicspath{{../../}}
+\sisetup{detect-all=true}
+
+\title{HX2 一级 JT 回热换热器文献式壳侧等效模型与熵产优化报告}
+\author{基于 Ng/Xue/Liu/Ardhapurkar/Chua/Baki 文献处理方式的当前模型}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文档总结当前 HX2 一级 JT 回热换热器的最新建模版本。该版本放弃将低压侧视作单条二次螺旋长通道，
+转而采用文献中更常见的壳侧等效流动处理：低压侧使用等效自由流通面积 $A_c$、等效水力直径 $D_{h,c}$，
+并沿换热器轴向进行一维分布计算。摩擦关联式采用 Baki 推荐的 Collins tubing 壳侧摩擦形式。
+报告给出控制方程、低压侧几何定义、数值算法、$N_d$ 计算方法、响应面拟合方法，以及固定长度工程方案和四变量探索方案的当前优化结果。
+\end{abstract}
+
+\section{建模路线说明}
+
+参考文献中对于 Hampson 型 JT 回热换热器低压侧流道的处理可以概括为：
+\begin{itemize}
+  \item Xue 和 Ng 将低压侧描述为由翅片管、内芯和外壳围成的复杂回流通道，但计算中仍采用等效流通面积和等效水力直径；
+  \item Liu 的冷侧动量方程和能量方程沿换热器轴向坐标 $z$ 建立，而不是沿翅片二次螺旋路径逐槽积分；
+  \item Ardhapurkar 给出低压侧自由流通面积的显式几何公式，并引入有效换热面积修正；
+  \item Chua 建立了更完整的 double helical 几何模型，但最终仍以横截面投影面积和水力直径进入一维流动模型；
+  \item Baki 指出壳侧不能简单视为直通道，建议采用 Collins tubing 壳侧摩擦关联式。
+\end{itemize}
+
+因此，当前 HX2 模型采用如下策略：
+\begin{equation}
+\text{低压侧}=\text{壳侧等效流动，而非单条二次螺旋长通道。}
+\end{equation}
+
+\section{HX2 几何约束}
+
+高压管采用 \SI{0.25}{inch} 无氧铜管：
+\begin{equation}
+d_i=\SI{5.35}{mm}, \qquad d_o=\SI{6.35}{mm}.
+\end{equation}
+翅片厚度为
+\begin{equation}
+t_f=\SI{0.5}{mm}.
+\end{equation}
+外壳和内芯为 304 不锈钢，外壳壁厚取 \SI{2.5}{mm}，内芯壁厚取 \SI{3.0}{mm}。
+
+本轮约束为：
+\begin{equation}
+D_{s,i}\leq \SI{148}{mm},
+\end{equation}
+且外壳内半径与内芯外半径形成的径向夹层厚度始终比翅片包络直径大 \SI{0.5}{mm}：
+\begin{equation}
+R_{s,i}-R_m=D_f+\SI{0.5}{mm}.
+\end{equation}
+采用与当前实物一致的间隙放置方式：翅片包络内侧贴近内芯，外侧留 \SI{0.5}{mm} 间隙。
+
+翅片包络内外半径为
+\begin{equation}
+R_{f,\mathrm{in}}=R_h-\frac{D_f}{2}, \qquad
+R_{f,\mathrm{out}}=R_h+\frac{D_f}{2}.
+\end{equation}
+若未达到外壳内径上限：
+\begin{equation}
+R_{s,i}=R_{f,\mathrm{out}}+\SI{0.5}{mm},
+\qquad
+R_m=R_{s,i}-D_f-\SI{0.5}{mm}.
+\end{equation}
+若所需 $D_{s,i}$ 超过 \SI{148}{mm}，则固定 $D_{s,i}=\SI{148}{mm}$，并反算内芯外径。
+
+\section{螺旋管展开长度}
+
+高压翅片管绕内芯的轴向螺距取
+\begin{equation}
+p_{\mathrm{coil}}=D_f+\SI{1}{mm}.
+\end{equation}
+高压管绕内芯圈数为
+\begin{equation}
+N_{\mathrm{coil}}=\left\lfloor \frac{L_z}{p_{\mathrm{coil}}}\right\rfloor .
+\end{equation}
+高压管展开长度为
+\begin{equation}
+L_t=N_{\mathrm{coil}}
+\sqrt{(2\pi R_h)^2+p_{\mathrm{coil}}^2}.
+\end{equation}
+注意：$N_{\mathrm{coil}}$ 是高压管绕内芯的圈数，不是翅片绕高压管的圈数。
+
+\section{低压侧壳侧等效流道}
+
+\subsection{自由流通面积}
+
+文献式低压侧自由流通面积采用 Ardhapurkar 型表达：
+\begin{equation}
+A_c=2\pi R_h h_f(1-n_f t_f),
+\end{equation}
+其中
+\begin{equation}
+h_f=\frac{D_f-d_o}{2}
+\end{equation}
+为翅片高度，$n_f$ 为沿高压管展开长度计的翅片密度，$t_f$ 为翅片厚度。
+
+该表达的物理含义是：以高压管绕内芯一圈的周向长度 $2\pi R_h$ 为基准，
+低压侧自由流通面积等于周向长度、翅片高度和翅片净空比例的乘积。
+它不是单个翅片槽面积，也不是将翅片绕管总圈数直接乘入瞬时流通面积。
+
+翅片净空比例为
+\begin{equation}
+\phi_f=1-n_f t_f.
+\end{equation}
+
+\subsection{水力直径}
+
+低压侧水力直径按
+\begin{equation}
+D_{h,c}=\frac{4A_c}{P_w}
+\end{equation}
+计算。当前湿周近似为
+\begin{equation}
+P_w=p_{co}+p_{si}+p_{mo},
+\end{equation}
+其中 $p_{co}$ 为翅片管外侧等效湿周，$p_{si}=\pi D_{s,i}$ 为外壳内壁湿周，
+$p_{mo}=\pi D_m$ 为内芯外壁湿周。
+
+翅片管外侧等效湿周采用
+\begin{equation}
+p_{co}=\pi\left[
+\frac{n_f}{2}\left(D_f^2-d_o^2\right)
+d_o(1-n_f t_f)
+\right].
+\end{equation}
+
+\section{换热与压降模型}
+
+高压侧流通面积为高压管内孔面积：
+\begin{equation}
+A_h=\frac{\pi d_i^2}{4}.
+\end{equation}
+低压侧质量通量为
+\begin{equation}
+G_c=\frac{\dot m}{A_c}.
+\end{equation}
+低压侧雷诺数为
+\begin{equation}
+Re_c=\frac{G_cD_{h,c}}{\mu_c}.
+\end{equation}
+
+高压侧采用 Baki 修正后的 Fanning 摩擦因子：
+\begin{equation}
+f_h=0.046Re_h^{-0.2}\left(1+3.5\frac{d_i}{2R_h}\right).
+\end{equation}
+低压侧采用 Baki/Collins 壳侧摩擦关联式：
+\begin{equation}
+f_c=0.476Re_c^{-0.2}.
+\end{equation}
+
+高压侧换热系数为
+\begin{equation}
+h_h=0.023c_{p,h}G_hRe_h^{-0.2}Pr_h^{-2/3}
+\left(1+3.5\frac{d_i}{2R_h}\right).
+\end{equation}
+低压侧换热系数为
+\begin{equation}
+h_c=0.26c_{p,c}G_cRe_c^{-0.4}Pr_c^{-2/3}.
+\end{equation}
+
+\section{分段逆流数值算法}
+
+换热器划分为 $N$ 个控制体。每段热侧管长为
+\begin{equation}
+\Delta x_t=\frac{L_t}{N},
+\end{equation}
+冷侧压降和能量方程沿轴向长度离散：
+\begin{equation}
+\Delta x_z=\frac{L_z}{N}.
+\end{equation}
+
+每段传热热阻串联：
+\begin{equation}
+\frac{1}{UA_i}
+=\frac{1}{h_{h,i}A_{h,i}}
++\frac{\ln(d_o/d_i)}{2\pi k_w\Delta x_t}
++\frac{1}{h_{c,i}A_{c,i}^{(h)}}.
+\end{equation}
+其中
+\begin{equation}
+A_{h,i}=\pi d_i\Delta x_t,
+\qquad
+A_{c,i}^{(h)}=\eta_Ap_{co}\Delta x_t,
+\end{equation}
+$\eta_A=0.165$ 为由 HX2 实验数据校准得到的有效换热面积系数。
+
+逆流边界采用 shooting 方法。猜测低压出口温度 $T_{c,\mathrm{out}}$，
+沿热流方向积分：
+\begin{equation}
+q_i=UA_i(T_{h,i}-T_{c,i}),
+\end{equation}
+\begin{equation}
+T_{h,i+1}=T_{h,i}-\frac{q_i}{\dot m c_{p,h,i}},
+\end{equation}
+\begin{equation}
+T_{c,i+1}=T_{c,i}-\frac{q_i}{\dot m c_{p,c,i}}.
+\end{equation}
+通过二分迭代使积分末端满足实测冷端低压入口温度。
+
+压降按分段求和：
+\begin{equation}
+\Delta p_{h,i}=2f_{h,i}\frac{\rho_{h,i}u_{h,i}^2}{d_i}\Delta x_t,
+\end{equation}
+\begin{equation}
+\Delta p_{c,i}=2f_{c,i}\frac{\rho_{c,i}u_{c,i}^2}{D_{h,c}}\Delta x_z.
+\end{equation}
+
+\section{可用功损失}
+
+总可用功损失为
+\begin{equation}
+N_d=N_t+N_f.
+\end{equation}
+传热不可逆损失为
+\begin{equation}
+N_t=T_0\sum_i
+\left(\frac{1}{\bar T_{c,i}}-\frac{1}{\bar T_{h,i}}\right)q_i.
+\end{equation}
+流动摩擦不可逆损失为
+\begin{equation}
+N_f=T_0\left[
+\frac{\dot m\Delta p_h}{\bar\rho_h\bar T_h}
++\frac{\dot m\Delta p_c}{\bar\rho_c\bar T_c}
+\right].
+\end{equation}
+本轮计算取 $T_0=\SI{50}{K}$。
+
+\section{响应面方法}
+
+变量编码为
+\begin{equation}
+x=\frac{X-X_0}{(X_{\max}-X_{\min})/2}.
+\end{equation}
+工程固定长度方案采用三变量响应面：
+\begin{equation}
+\begin{aligned}
+N_d={}&\beta_0+\beta_AA+\beta_BB+\beta_CC
++\beta_{AB}AB+\beta_{AC}AC+\beta_{BC}BC\\
+&+\beta_{AA}A^2+\beta_{BB}B^2+\beta_{CC}C^2.
+\end{aligned}
+\end{equation}
+四变量探索方案采用：
+\begin{equation}
+\begin{aligned}
+N_d={}&\beta_0+\beta_AA+\beta_BB+\beta_CC+\beta_DD
++\beta_{AB}AB+\beta_{AC}AC+\beta_{AD}AD\\
+&+\beta_{BC}BC+\beta_{BD}BD+\beta_{CD}CD
++\beta_{AA}A^2+\beta_{BB}B^2+\beta_{CC}C^2+\beta_{DD}D^2.
+\end{aligned}
+\end{equation}
+系数用最小二乘法拟合，优化在编码变量 $[-1,1]$ 内用 L-BFGS-B 搜索。
+
+\section{固定长度工程方案}
+
+固定轴向长度：
+\begin{equation}
+L_z=\SI{510}{mm}.
+\end{equation}
+变量范围：
+\begin{longtable}{llll}
+\toprule
+编码 & 变量 & 范围 & 单位\\
+\midrule
+$A$ & 翅片密度 $n_f$ & 180--420 & \si{m^{-1}}\\
+$B$ & 翅片包络直径 $D_f$ & 14--50 & \si{mm}\\
+$C$ & 螺旋中心半径 $R_h$ & 39.5--58.0 & \si{mm}\\
+\bottomrule
+\end{longtable}
+
+当前响应面质量为
+\begin{equation}
+\overline{\varepsilon}_{\mathrm{abs}}=0.171\%,\qquad
+\varepsilon_{\max}=0.431\%.
+\end{equation}
+最优结果为：
+\begin{longtable}{ll}
+\toprule
+量 & 数值\\
+\midrule
+$N_d$ & \SI{35.826}{W}\\
+翅片密度 $n_f$ & \SI{420}{m^{-1}}\\
+翅片包络直径 $D_f$ & \SI{14}{mm}\\
+螺旋中心半径 $R_h$ & \SI{58}{mm}\\
+外壳内径 $D_{s,i}$ & \SI{131}{mm}\\
+外壳外径 $D_{s,o}$ & \SI{136}{mm}\\
+低压侧自由流通面积 $A_c$ & \SI{1101.200}{mm^2}\\
+低压侧水力直径 $D_{h,c}$ & \SI{5.179}{mm}\\
+翅片净空比例 $\phi_f$ & 0.79\\
+高压管绕内芯圈数 $N_{\mathrm{coil}}$ & 34\\
+高压管展开长度 $L_t$ & \SI{12.401}{m}\\
+\bottomrule
+\end{longtable}
+
+\section{四变量仿真探索方案}
+
+四变量范围为：
+\begin{longtable}{llll}
+\toprule
+编码 & 变量 & 范围 & 单位\\
+\midrule
+$A$ & 翅片密度 $n_f$ & 180--420 & \si{m^{-1}}\\
+$B$ & 翅片包络直径 $D_f$ & 14--50 & \si{mm}\\
+$C$ & 螺旋中心半径 $R_h$ & 39.5--58.0 & \si{mm}\\
+$D$ & 轴向长度 $L_z$ & 390--630 & \si{mm}\\
+\bottomrule
+\end{longtable}
+
+响应面质量为
+\begin{equation}
+\overline{\varepsilon}_{\mathrm{abs}}=0.610\%,\qquad
+\varepsilon_{\max}=2.489\%.
+\end{equation}
+最优结果为：
+\begin{longtable}{ll}
+\toprule
+量 & 数值\\
+\midrule
+$N_d$ & \SI{29.849}{W}\\
+翅片密度 $n_f$ & \SI{420}{m^{-1}}\\
+翅片包络直径 $D_f$ & \SI{14}{mm}\\
+螺旋中心半径 $R_h$ & \SI{58}{mm}\\
+轴向长度 $L_z$ & \SI{630}{mm}\\
+外壳内径 $D_{s,i}$ & \SI{131}{mm}\\
+外壳外径 $D_{s,o}$ & \SI{136}{mm}\\
+低压侧自由流通面积 $A_c$ & \SI{1101.200}{mm^2}\\
+低压侧水力直径 $D_{h,c}$ & \SI{5.179}{mm}\\
+高压管绕内芯圈数 $N_{\mathrm{coil}}$ & 42\\
+高压管展开长度 $L_t$ & \SI{15.319}{m}\\
+\bottomrule
+\end{longtable}
+
+\section{验证图与响应面图}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{figures/reproduced/user_hx2_rsm/fixed_length_shell_cap/predicted_vs_numerical.png}
+  \caption{固定长度工程方案：$N_{d,\mathrm{RSM}}$ 与 $N_{d,\mathrm{num}}$ 对比。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{figures/reproduced/user_hx2_rsm/fixed_length_shell_cap/residual_normal_plot.png}
+  \caption{固定长度工程方案：残差正态概率图。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/reproduced/user_hx2_rsm/fixed_length_shell_cap/surfaces/surface_1_AB.png}
+  \caption{固定长度工程方案：翅片密度与翅片包络直径对 $N_d$ 的联合影响。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/reproduced/user_hx2_rsm/fixed_length_shell_cap/surfaces/surface_2_AC.png}
+  \caption{固定长度工程方案：翅片密度与螺旋中心半径对 $N_d$ 的联合影响。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/reproduced/user_hx2_rsm/fixed_length_shell_cap/surfaces/surface_3_BC.png}
+  \caption{固定长度工程方案：翅片包络直径与螺旋中心半径对 $N_d$ 的联合影响。}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{figures/reproduced/user_hx2_rsm/shell_cap_4f/predicted_vs_numerical.png}
+  \caption{四变量探索方案：$N_{d,\mathrm{RSM}}$ 与 $N_{d,\mathrm{num}}$ 对比。}
+\end{figure}
+
+\section{结论}
+
+采用文献式壳侧等效模型后，低压侧不再出现二次螺旋单通道模型中的压降崩溃问题。
+当前结果显示：
+\begin{enumerate}
+  \item 固定长度工程方案下，模型倾向于提高翅片密度到当前搜索上限 \SI{420}{m^{-1}}；
+  \item 翅片包络直径倾向保持 \SI{14}{mm}；
+  \item 螺旋中心半径倾向增加到当前搜索上限 \SI{58}{mm}；
+  \item 外壳内径约 \SI{131}{mm}，低于用户给出的 \SI{148}{mm} 上限；
+  \item 若允许轴向长度变化，模型继续倾向于增加长度到当前上限 \SI{630}{mm}，但工程上仍应以固定长度方案作为主要参考。
+\end{enumerate}
+
+后续若要得到最终工程定型结果，建议在固定长度方案附近缩小变量范围，例如：
+\begin{equation}
+n_f=350\text{--}500~\si{m^{-1}},\quad
+D_f=12\text{--}18~\si{mm},\quad
+R_h=50\text{--}65~\si{mm},
+\end{equation}
+重新进行局部 DOE 和 RSM 拟合。
+
+\end{document}

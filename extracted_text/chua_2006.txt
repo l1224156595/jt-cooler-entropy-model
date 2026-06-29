@@ -1,0 +1,760 @@
+                                     International Journal of Heat and Mass Transfer 49 (2006) 582–593
+                                                                                                                     www.elsevier.com/locate/ijhmt
+
+
+
+
+                      A numerical study of the Hampson-type miniature
+                                Joule–Thomson cryocooler
+                               Hui Tong Chua a,*, Xiaolin Wang b, Hwee Yean Teo c
+        a
+            School of Mechanical Engineering, University of Western Australia, MDBP M050, 35 Stirling Highway, Crawley WA 6009, Australia
+             b
+               Department of Mechanical Engineering, National University of Singapore, 10 Kent Ridge Crescent, Singapore 119260, Singapore
+                 c
+                   Oﬃce of Estate and Development, National University of Singapore, 2 Estate Oﬃce Drive, Singapore 117587, Singapore
+
+                                          Received 12 August 2004; received in revised form 27 August 2005
+                                                         Available online 17 October 2005
+
+
+
+
+Abstract
+
+   The Hampson-type miniature Joule–Thomson (J–T) cryocooler is widely used in electronic cooling. We develop the geometry model
+of the Hampson-type cryocooler to better understand the double helical tube-and-ﬁn heat exchanger. The steady-state governing equa-
+tions of the cryogen, helical tube and ﬁns, and shield are solved numerically and yield good agreements with experiment data. The con-
+ventional way of simulating a Hampson-type J–T cryocooler, which is accompanied by a host of empirical correction factors, especially
+vis-à-vis the heat exchanger geometry could now be superseded. The eﬀort and time spent in designing a Hampson-type J–T crycooler
+could be greatly reduced.
+Ó 2005 Elsevier Ltd. All rights reserved.
+
+
+
+
+1. Introduction                                                             time by using an ideal, ﬂow regulated Hampson-type
+                                                                            Joule–Thomson (J–T) cryocooler. However heat-and-mass
+   Recently the Hampson-type miniature J–T cryocooler                       transfer among the cryogen, tube wall, Dewar and mandrel
+has been gaining more and more attentions. It is commonly                   were not considered in the study. A one-dimensional tran-
+used for thermal management of power intensive electronic                   sient model of a J–T cryocooler was presented by Chou
+devices due to its compactness, simple conﬁguration and                     et al. [2,3]. The momentum and energy transport equations
+having no moving parts. Such a J–T cryocooler can trans-                    were incorporated in the model, but the prediction was lim-
+port the refrigeration over a fairly large distance for spot                ited because the choking of ﬂow and the curvature eﬀect of
+cooling at several locations. Its performance can be sub-                   the helical capillary tube and ﬁns were not considered. In
+stantially improved by the recuperative heat exchanger                      addition the model adopted ideal heat transfer coeﬃcients
+which incorporates the double helical tube-and-ﬁn conﬁgu-                   for the tube wall, Dewar and mandrel, which was not real-
+ration. Fig. 1 shows a schematic of a typical Hampson-type                  istic as they were highly temperature sensitive. Chien et al.
+J–T cryocooler. Its typical dimensions are listed in Table 1.               [4] further adopted this simulation onto a self-regulating
+   Limited experimental and theoretical works were re-                      J–T cryocooler. The work concentrated mainly on the
+ported in the literature due to the complexity of its geom-                 investigation of a bellow control mechanism on the self-
+etry and variable physical properties of the compressible                   regulating Joule–Thomson (J–T) cryocooler. Recently the
+working ﬂuid. Maytal [1] performed an experimental anal-                    eﬀectiveness, ﬂow characteristics, heat conduction and liq-
+ysis on the relationship between the pressure and operation                 ueﬁed yield fraction of a Hampson-type Joule–Thomson
+                                                                            (J–T) cryocooler were reported [5,6]. However the aﬃliated
+ *
+   Corresponding author.
+                                                                            formulation exhibited signiﬁcant thermodynamic incon-
+   E-mail addresses: htchua@mech.uwa.edu.au (H.T. Chua), mpewx@             sistency and the double helical tube geometry was not con-
+nus.edu.sg (X. Wang), oedthy@nus.edu.sg (H.Y. Teo).                         sidered. Instead of using the real surface area for the
+
+0017-9310/$ - see front matter Ó 2005 Elsevier Ltd. All rights reserved.
+doi:10.1016/j.ijheatmasstransfer.2005.08.024
+                           H.T. Chua et al. / International Journal of Heat and Mass Transfer 49 (2006) 582–593                                            583
+
+
+
+  Nomenclature
+
+  A        contact area, m2                                            h           angle for helical tube, rad
+  a        primary helical radius, m                                   q           density, kg/m3
+  b        pitch of helical tube, m                                    r           Stefan–Boltzmann constant, W/(m2 K4)
+  COP      coeﬃcient of performance
+  cp       speciﬁc heat capacity, J/kg K                               Superscripts and subscripts
+  D        diameter, m                                                 1       inlet of heat exchanger
+  f        fanning friction coeﬃcient                                  3       nozzle outlet
+  FOM      ﬁgure of merit                                              amb     ambient
+  G        mass ﬂux, kg/m2 s                                           abs     absolute
+  h        convective heat transfer coeﬃcient, W/m2 K                  f       refrigerant inside the tube
+  k        thermal conductivity, W/m K                                 ﬁn      helical ﬁns
+  L        heat exchanger length, m                                    ﬁni     ﬁns interior
+  m_       mass ﬂow rate, kg/s                                         ﬁnm     ﬁn and metal tube
+  M        standard volume ﬂow rate SLPM                               ﬁno     ﬁns exterior
+  n        number of helical tubes or ﬁns                              fm      gas and tube
+  Pitch    helical ﬁn pitch, m                                         Hx      hydraulic diameter
+  p        pressure, Pa                                                i       ideal
+  Pr       Prandtl number                                              l       return refrigerant along the ﬁns
+  q        heat ﬂux, W/cm2                                             m       capillary tube
+  R, r     radius, m                                                   man     Mandrel
+  Rcurve   radius of curvature of capillary tube, m                    max     maximum
+  Re       Reynolds number                                             mi      capillary tube interior
+  Sgen     entropy generation, J/K                                     min     minimum
+  s        J–T primary helical direction (capillary tube), m           mo      capillary tube exterior
+  T        temperature, K                                              out     outlet
+  u        bulk mean velocity of cryogen, m/s                          sat     saturation situation
+  W        eﬀective ﬁn width, m                                        sh      shield
+  H        eﬀective ﬁn height, m                                       si      shield interior
+  z        J–T primary axial direction, m                              spc1    inner spacer
+  a        ﬁn surface angle, rad                                       spc2    outer spacer
+  b        angle for helical ﬁns, rad                                  surf    ﬁn surface
+  e        emissivity, eﬀectiveness                                    Tot     total
+  l        viscosity, N s/m2                                           v       volume
+  lJ–T     Joule–Thomson coeﬃcient, K/Pa
+
+
+calculation of the double helical tube geometry, correction            2. Geometry models
+factors for the heat exchange areas were used to adjust the
+simulation result. The curvature eﬀect of the helical tube             2.1. Capillary tube
+and the choking of ﬂow were also missing from the
+simulation.                                                                 The geometry models of the helical tube and ﬁns are de-
+    In this paper, the sophisticated geometry model of the             rived and presented below. The notations are shown in
+Hampson-type heat exchanger is presented and incorpo-                  Figs. 2 and 3. The locus of the helical tube could be ex-
+rated into the simulation model. The choking of ﬂow in                 pressed as follows:
+the capillary tube is also considered in the simulation. This             r ¼ a cos h^i þ a sin h^j þ b h k             ^                                    ð1Þ
+eliminates the primary limitations embodied in those ear-                             1                            ^                  ^      ^
+                                                                         ^r ¼ qﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ ða cos h i þ a sin h j þ b h kÞ                         ð2Þ
+lier works [2–6]. The performance of the Hampson-type
+                                                                                 a2 þ ðb hÞ2
+Joule–Thomson (J–T) cryocooler in the steady state condi-
+                                                                                   1
+                                                                       b ¼ pﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+tion is predicted and compared favorably with the experi-              T                    ﬃ ða sin h^i þ a cos h^j þ b kÞ              ^                  ð3Þ
+mental data. The conventional way of simulating the                              a þ b2
+                                                                                  2
+                                                                                                                                      n
+                                                                                                      1
+Hampson-type Joule–Thomson (J–T) cryocooler, which is                   ^n ¼ qﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ ½cos h  ð1 þ bÞ sin h^i
+accompanied by a host of empirical correction factors,                                               2                              2
+                                                                                 1 þ ð1 þ bÞ þ a2 ð1 þ 1=bÞ                                      o
+especially vis-à-vis the heat exchanger geometry could
+                                                                             þ½sin h þ ð1 þ bÞ cos h^j  ½að1 þ 1=b2 Þk                      ^             ð4Þ
+now be superseded.
+584                          H.T. Chua et al. / International Journal of Heat and Mass Transfer 49 (2006) 582–593
+
+
+
+
+                                         Fig. 1. Schematic of a typical Hampson type J–T cryocooler.
+
+
+
+
+          b ^
+where ^r; T; n form an orthogonal system which traces the                                      b the locus of the helical ﬁn is deﬁned
+                                                                              Therefore at any T,
+helical tube.                                                            as
+
+2.2. Fins                                                                rfin ¼ r cos b^r þ r sin b ^n                             ð8Þ
+
+^e^r ¼ cos b^r þ sin b ^
+                       n                                        ð5Þ      and its absolute location is described by
+^eb ¼  sin b^r þ cos b ^
+                        n                                       ð6Þ
+      b                                                                  r2nd ¼ r þ rfin                                           ð9Þ
+^e^ ¼ T                                                         ð7Þ
+  T
+
+                                                                         Alternatively it can be described as
+where ^e^r ; ^eb ; ^e^T form an orthogonal system which traces the
+helical ﬁn.                                                              r2nd ¼ fx^i þ fy^j þ fz k
+                                                                                                 ^                               ð10Þ
+                                 H.T. Chua et al. / International Journal of Heat and Mass Transfer 49 (2006) 582–593                                                                       585
+
+Table 1                                                                           where
+The dimensions of Hampson-type J–T cryocooler                                                              r cos b
+                                                                                  fx ¼ a cos h þ qﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ ðcos h  sin hÞ
+Items                                         Speciﬁcations
+                                                                                                           2 þ a2 =b2
+                                              Internal              Outer                                  h                                                                       i
+                                                                                                                    bþa2 =b                                  bþa2 =b
+                                              diameter              diameter                   r sin b  2þa           2 =b2     cos    h          b     2þa2 =b2
+                                                                                                                                                                            sin    h
+                                              (mm)                  (mm)               þ r ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+                                                                                                                                                           h            2 i2
+                                                                                                               2                                  2
+                                                                                                bþa2 =b                            bþa2 =b                  2 1  1 bþa =b
+Capillary tube, dm                            0.3                   0.5                             2
+                                                                                               2þa =b    2        þ      b            2
+                                                                                                                                  2þa =b    2        þ   a              b    2þa2 =b2
+Mandrel, dmandrel                             2.3                   2.5
+Shield, dsh                                   4.6                   5.0                                                                                                                  ð11Þ
+Diameter of spacer 1, dspc1                              0.2 mm                                            r cos b
+                                                                                  fy ¼ a sin h þ qﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ ðcos h þ sin hÞ
+Diameter of spacer 2, dspc2                              0.2 mm
+Helical pitch, b (or Pitchm),                            1.0 mm                                           2 þ a2 =b2
+                                                                                                           h                                                                       i
+  of capillary tube                                                                                                 bþa2 =b                                 bþa2 =b
+                                                                                               r sin b  2þa           2 =b2     sin   h   þ       b      2þa2 =b2
+                                                                                                                                                                            cos    h
+Fin height, H                                            0.25 mm                       þ r ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+Fin thickness, Wﬁn                                       0.1 mm                                               2                                2           h            2 i2
+                                                                                                bþa2 =b                            bþa2 =b                  2 1  1 bþa =b
+Fin pitch, Pitchﬁn                                       0.3 mm                                     2
+                                                                                               2þa =b    2        þ      b            2
+                                                                                                                                  2þa =b    2        þ   a              b    2þa2 =b2
+Length of heat exchanger, L                              50.0 mm
+Number of complete                                          50
+                                                                                                                                                                                          ð12Þ
+  helical turns, nm
+                                                                                            a r cos b
+                                                                                  fz ¼ b h  qﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+Number of ﬁn turns in the                                  37                               b
+                                                                                              2 þ a2 =b2
+  control volume, nﬁn                                                                                                             h             2 i
+                                                                                                                                                    bþa =b
+Fin surface angle, a                                     0.38 rad                                                     r sin b a  ab 2þa               2 =b2
+Primary helical tube radius, am                          2.0 mm                            rﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+                                                                                              2 2                                            2             h            2 i2ﬃ
+Primary helical ﬁn radius, aﬁn                           2.0 mm                                  bþa =b                             bþa2 =b                  2 11              bþa =b
+Primary helical spacer 1 radius, aspc1                   1.35 mm                                2þa2 =b2
+                                                                                                                   þ      b       2þa2 =b2
+                                                                                                                                                      þ   a              b 2þa2 =b2
+Primary helical spacer 2 radius, aspc2                   2.65 mm                                                                                                                          ð13Þ
+
+
+
+
+                                                                Fig. 2. Helical coil notations.
+586                            H.T. Chua et al. / International Journal of Heat and Mass Transfer 49 (2006) 582–593
+
+
+
+
+                                          Fig. 3. Elevation view of the helical coil capillary tube and ﬁns.
+
+
+   The related Jacobian is                                                   state ﬂow is assumed. The conservation of mass of the high
+                                  
+        oðfx Þ oðfy Þ oðfy Þ oðfx Þ                                        pressure refrigerant inside the helical capillary tube could
+J m ¼                                                        ð14Þ
+          ob     or     ob     or                                           be expressed as
+where fz = constant and the relationship between h and b is                  dm_ f
+deﬁned as                                                                          ¼0                                                   ð20Þ
+                                             pﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ                 ds
+         h  h0              2p  ðh  h0 Þ  a2 þ b2                        Since the cryogen is compressible, the continuity equation
+b  b0 ¼         2p ¼                                        ð15Þ
+           Dh                         Pitchfin                               is deﬁned as
+where
+               pﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ                                                   ouf     oq
+Dh ¼ Pitchfin = a2 þ b2 and b0 ¼ 0 when h0 ¼ 0                ð16Þ           qf       þ uf f ¼ 0                                        ð21Þ
+                                                                                  os      os
+The surface of the helical ﬁn is described as                                The refrigerant pressure inside the capillary tube drops rap-
+rsurf ¼ rfin cos b^r þ rfin sin b ^                       b
+                                  n þ ðrfin  rmo Þ tan a T        ð17Þ      idly due to the high velocity and viscosity of the refrigerant.
+                                                                             The pressure drop along the natural helical direction (or
+where
+                                                                             the s-direction) of the capillary tube is given by
+rmo 6 rfin 6 W fin cos a þ rmo                                     ð18Þ
+                                                                             dpf   2f q u2 dðqf u2f Þ
+Hence its absolute description is given by,                                      ¼ f f f                                              ð22Þ
+                                                                             ds      Dmi     ds
+rabs           ^           ^        ^
+ surf ¼ a cos h i þ a sin h j þ b h k þ rsurf                      ð19Þ
+                                                                             where for a compressible ﬂuid,
+Fig. 3 demonstrates the elevation view of the helical coil
+tube and ﬁns calculated from the above model. The corre-                     dqf ðT f ; pf Þ oqf dT f oqf dpf
+                                                                                            ¼         þ                                 ð23Þ
+sponding heat transfer surface areas for the thermody-                            ds          oT f ds   opf ds
+namic model could be computed according to this model
+as tabulated in Table 2.                                                     The fanning friction factor for the ﬂow inside a helical
+                                                                             coil is suggested by Timmerhaus [7] and Flynn [8] as
+3. Thermodynamic model                                                       follows:
+                                                                                                                 
+                                                                                                              Dmi                0:2
+   To analyze the performance of a Hampson-type Joule–                       ff ðpf ; T f Þ ¼ 0:184 1:0 þ 3:5      Reðpf ; T f Þ        ð24Þ
+Thomson (J–T) cryocooler, the mathematical model which                                                        DHx
+incorporates the geometry model of the recuperated heat
+                                                                             The cryogen temperature varies along the capillary tube
+exchanger is proposed. The governing equations consist
+                                                                             due to the pressure drop, frictional loss and heat transfer
+of the energy balance, conservation of mass, thermal con-
+                                                                             between the gas and the tube wall. It is expressed as
+duction and radiation between diﬀerent components. They
+are listed in the following sections.                                        hf ðT m  T f ÞpDmi
+                                                                                                                             
+                                                                                              dT f            omf dpf dðu2f =2Þ
+3.1. High pressure refrigerant in the helical capillary tube                     ¼ Gf Af cpf       þ mf  T f         þ                 ð25Þ
+                                                                                               ds             oT f ds   ds
+   Since the capillary tube diameter is much smaller than                    where the heat transfer coeﬃcient between the tube and gas
+the capillary tube length, 1–1840, one-dimension steady                     is proposed by Timmerhaus [7] and Flynn [8] as
+                                                  H.T. Chua et al. / International Journal of Heat and Mass Transfer 49 (2006) 582–593                                                           587
+
+Table 2
+Heat transfer speciﬁcations and areas
+Descriptions                                                                                                  Expression
+                                                                                                                  qﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+Control volume length, ds                                                                                     ds ¼ ðPitchfin =2pÞ2 þ R2curve                      ðPitchfin =2pÞ
+                                                                                                                            qﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+Fin length in control volume, d ﬁn                                                                            d fin ¼ 2pnfin ðPitchfin =2pÞ2 þ ðDmo =2Þ2
+
+Total length of capillary tube                                                                                Ls ¼ nm  ds
+Total length of ﬁns                                                                                           Lfin ¼ nm  d fin
+Total cross-sectional area of shield excluding mandrel core in dz direction                                   ATot ¼ pðD2si  D2mandrel Þ=4
+                                                                                                                    Z rmi Z 2p
+Cross-sectional area of capillary tube in dz directiona                                                       Am ¼             J m db dr
+                                                                                                                          0        0
+                                                                                                                          Z rspc1 Z 2p
+Cross-sectional area of spacer 1 in dz directiona                                                             Aspc1 ¼                        J m db dr
+                                                                                                                              0        0
+
+                                                                                                                          Z rspc2 Z 2p
+Cross-sectional area of spacer 2 in dz directiona                                                             Aspc2 ¼                        J m db dr
+                                                                                                                              0        0
+                                                                                                                        Z rfino
+Cross-sectional area of ﬁns in dz directiona                                                                  Afin ¼               J m db dr
+                                                                                                                           rfini
+Cross-sectional area of return ﬂuid ﬂow in dz direction                                                       Al ¼ ATot  Am  Aspc1  Aspc2  Afin
+                                                    b
+Hydraulic diameter of return ﬂuid, DHx = 4Al/[p(Dsi + Dmandrel) + Lspc1 + Lspc2 + Lm + Lﬁn]
+                Z 2p qﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+  where Lspc1 ¼        fx2 þ fy2 db; f z ¼ constant and r ¼ rspc1
+                           0
+                   Z 2p qﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+           Lspc2 ¼       fx2 þ fy2 db;                   f z ¼ constant and r ¼ rspc2
+                         0
+                    Z 2p qﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+           Lm ¼           fx2 þ fy2 db;              f z ¼ constant and r ¼ rm
+                     0
+                    Z b2 qﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+           Lfin ¼         fx2 þ fy2 db;                 f z ¼ constant; r ¼ rfin ; 0 6 b 6 2p and b1 > b2
+                      b1
+
+Contact area between ﬂuid and capillary tube per ds                                                           Afm ¼ pDmi  ds
+Contact area between ﬁns and capillary tube per ds                                                            Afinm ¼ d fin  W fin
+Contact area between return ﬂuid and capillary tube per ds                                                    Aml ¼ pDmo  ds  d fin  W fin
+                                                                                                                             qﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ 
+Contact area between ﬁns and return ﬂuid per ds                                                               Afinl ¼ 2pnfin ðPitchfin =2pÞ2 þ ðDmo =2 þ H fin Þ2 þ d fin
+                                                                                                                                  qﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+                                                                                                              H fin þ 2pnfin W fin ðPitchfin =2pÞ2 þ ðDmo =2Þ2
+
+Area of ﬂuid ﬂow in capillary tube along ds direction                                                         Af ¼ pD2mi =4
+Cross-sectional area of capillary tube along ds direction                                                     Am ¼ pðD2mo  D2mi Þ=4
+Cross-sectional area of ﬁns along ds direction                                                                Afin ¼ W fin  H fin
+Total area of shield                                                                                          Asi ¼ pðD2so  D2si Þ=4
+ a
+     Jm is obtained from Eq. (14).
+ b
+     fx, fy, fz stem from Eqs. (11)–(13), respectively.
+
+
+
+                                                                
+                               0:2        2=3              Dmo                                 d2 T m         hf ðT m  T f ÞðAfm =dsÞ hl ðT m  T l ÞðAml =dsÞ
+hf ¼ 0:023cp Gf Re                    Pr           1:0 þ 3:5                            ð26Þ            ¼                                 
+                                                             DHx                                  ds 2                     Am k m                 Am k m
+                                                                                                                2k T ðT m  T fin ÞðAfinm =dsÞ
+                                                                                                                                                                 ð27Þ
+3.2. Helical capillary tube                                                                                                  Am k m
+                                                                                                 where
+   The energy balance equation for the helical capillary                                                         k m  k fin
+                                                                                                 kT ¼                                                             ð28Þ
+tube can be expressed as                                                                                k fin  W fin þ k m  H fin
+588                               H.T. Chua et al. / International Journal of Heat and Mass Transfer 49 (2006) 582–593
+
+3.3. Helical ﬁns                                                              where the fanning friction factor for the return gas is given
+                                                                              as [8]
+   The energy balance equation for the helical ﬁns around
+                                                                                                                           0:2
+the helical capillary tube can be expressed as                                fl ðpl ; T l Þ ¼ 0:184Reðpl ; T l Þ                          ð38Þ
+ 2
+d T fin    hl ðT fin  T l ÞðAfinl =dsÞ 2k T ðT fin  T m ÞðAfinm =dsÞ
+        ¼                                                                   The conversion factor between ds and dz is given by,
+ ds 2                Afin k fin                     Afin k fin
+                                                                                     qﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+                                                                  ð29Þ                                         2
+                                                                              ds      ðPitchm =2pÞ þ R2curve
+where the heat transfer coeﬃcient [8] for the external return                    ¼                                                         ð39Þ
+                                                                              dz                 Pitchm =2p
+gas could be expressed as
+hl ¼ 0:26cp Gl Re0:4 Pr2=3                                           ð30Þ   3.6. Spacers
+
+3.4. Shield                                                                      Nylon strings, which possess an extremely low thermal
+                                                                              conductivity, are wound round the helical capillary tube
+  The energy balance equation for the shield could be                         and ﬁns to ensure that the returning low pressure gas only
+written as                                                                    ﬂows pass, and thereby enhancing its contact with, the ﬁns
+                                                                              and the primary helical capillary tube. In our model the
+d2 T sh     hl ðT sh  T l ÞpDsi hr pDsi ðT 4sh  T 4amb Þ                    cross-sectional area occupied by the spacers is consistently
+        ¼                                                            ð31Þ
+ dz2                Asi k sh              Asi k sh                            calculated according to the geometry model. This provides
+The radiative heat transfer coeﬃcient [8] between the ambi-                   an accurate evaluation of the ﬂow cross-sectional area and
+ent temperature external enclosure and the shield is given                    the aﬃliated heat transfer surface area.
+as
+                    r                                                         3.7. Entropy generation for the internal ﬂuid
+hr ¼                                                   ð32Þ
+     1=esh þ ðAsh =Aamb Þð1=eencl  1Þ
+where esh and eamb are respectively 0.048 and 0.08. Ash/                         The entropy generation equation is used to assess the
+Aamb  Dsh Dz/Dencl Æ L, with Damb being 20 mm.                               choking position of the high pressure gas in the capillary
+                                                                              tube and is expressed as
+3.5. External return gas                                                                                                   
+                                                                              dS_ gen        1        dT f     1 T f dqf dpf        1 dpf
+                                                                                      ¼ m_ f      cpf      þ     þ              
+    The mass conservation of the external return gas along                     ds            Tf        ds      qf q2f dT f ds     qf T f ds
+                                                                                                        
+the outside ﬁns is expressed as                                                               Tm  Tf        Afm
+                                                                                         hf                    P 0.                     ð40Þ
+dm_ l                                                                                             Tm         ds
+      ¼0                                                 ð33Þ
+ dz
+It is a compressible ﬂuid and the continuity equation is cast                 3.8. Jet impingement boiling
+as
+   oul     oq                                                                    The jet impingement boiling correlation on a heated sur-
+ql     þ ul l ¼ 0                                        ð34Þ
+    oz     oz                                                                 face [9] is used to estimate the heat ﬂux at the load
+The momentum equation of the return gas along the
+primary axial direction (or the z-direction) of the helical                   Q=A ¼ 181:146ðDT Þ1:218                                      ð41Þ
+capillary tube and ﬁns could be written as                                    where DT is the temperature diﬀerence between the surface
+ dp 2f q u2 dðql u2l Þ                                                        and the measured bulk ﬂuid.
+ l¼ l l l þ                                                           ð35Þ
+ dz   DHl     dz
+                                                                              3.9. Performance calculation
+where
+dql ðT l ; pl Þ oql dT l oql dpl                                                The coeﬃcient of performance (COP) of the heat ex-
+               ¼        þ                                              ð36Þ   changer, for an ideal cryocooler, is deﬁned as
+     dz          oT l dz opl dz
+The energy balance equation of the return gas along the                                             h5  h 1
+primary axial direction (or the z-direction) of the heat                      COPi ¼                                                       ð42Þ
+                                                                                           T 5 ðs5  s1 Þ  ðh5  h1 Þ
+exchanger is represented by
+                                                                              whereas for a practical cryocooler, it could be represented
+                Aml                     Afinl                                 as
+hl ðT l  T m Þ     þ hl ðT l  T fin Þ       þ hl ðT l  T sh ÞpDsi
+                dz                       dz
+                                                                                                         h5  h1
+                 dT l               dml dpl dðu2l =2Þ                         COP ¼                                                        ð43Þ
+    ¼ Gl Al cpl       þ ml  T l                þ                      ð37Þ               T 5 ðs5  s1 Þ  ðh5  h1 Þ þ cp ðT 5  T 50 Þ
+                 dz                 dT l dz             dz
+                                   H.T. Chua et al. / International Journal of Heat and Mass Transfer 49 (2006) 582–593                                  589
+
+Table 3
+Thermal conductivities of materials
+Materials                                          Correlation                                                                  Relative errors [11]
+                                                           (
+                                                             0:2413T 2  47:775T þ 2848; ð60K 6 T 6 100KÞ
+Copper (ﬁns)                                       k fin ¼                                                                      <1.5%
+                                                             0:028T 2  1:525T þ 608; ð100K 6 T 6 300KÞ
+
+Monel (shield)                                     k sh ¼ 6:5169 ln T  14:76; ð40K 6 T 6 400KÞ                                 <1.0%
+Stainless steel (capillary tube)                   k m ¼ 5:0353 ln T  13:797; ð40K 6 T 6 400KÞ                                 <1.0%
+
+
+
+
+The corresponding ﬁgure of merit (FOM) is given by
+            COP
+FOM ¼                                                                ð44Þ
+            COPi
+The eﬀectiveness of the heat exchanger is commonly de-
+ﬁned as [8]
+                                                                                                                Mandrel
+     h50  h4                                                                                                    Core
+e¼                                                                   ð45Þ
+     h5  h4
+The liqueﬁed yield fraction of the heat exchanger is given                                                                                      Shield
+by [8]
+    ðh5  h1 Þ  ð1  eÞðh5  h4 Þ                                                Spacer 2
+y¼                                                    ð46Þ                           Spacer 1                                    Capillary
+    ðh5  hf Þ  ð1  eÞðh5  h4 Þ
+                                                                                                Fins                             Tube
+
+                                                                                          Fig. 4. Cross-sectional view of the J–T cryocooler.
+3.10. Physical properties of the cryogen and materials
+
+   Argon is chosen as the cryogen due to its easy availabil-                   and ﬁns and helps designers to better understand the
+ity, low cost and being able to achieve a relatively low cryo-                 Hampson-type J–T heat exchanger. The heat and mass
+genic temperature. The thermophysical properties of argon                      transfer surface area and the cross-section area could there-
+are obtained from NIST [10] which makes use of the Helm-                       fore be accurately calculated. This eliminates the estima-
+holtz energy equation, a modiﬁed Benedict–Webb–Rubin                           tion and adjustment for the surface area and ﬂow
+equation (mBWR), and an extended corresponding states                          hydraulic diameter which has been used in some previous
+model (ECS). The viscosity and thermal conductivity val-                       works [5,6].
+ues are determined with a ﬂuid speciﬁc model and a varia-                         The simulation results are compared with the experi-
+tion of the ECS method.                                                        mental data [6] as shown in Table 4. In our simulation,
+   Temperature dependent thermal conductivities of cop-                        the heat exchanger inlet pressure, nozzle outlet pressure
+per, monel, stainless steel and polycarbonate are used in                      and the corresponding saturated temperature are used as
+the simulation. Copper is used for the ﬁns that are wound                      input to the computation. Only the relative errors of the
+round the stainless steel capillary tube. In the experiments                   outlet temperatures of the return gas are compared with
+from which we obtain the performance data to validate our                      the simulated results. This is due to the unavailability of
+model [5,6], the assembly is inserted into a monel shield                      tiny sensors to measure the pressures and temperatures
+and insulated with polycarbonate. Dewar is favored in ac-                      within the capillary tube. It is noted that the measured re-
+tual applications and can be readily analyzed by our simu-                     turn gas outlet temperature is slightly higher than the sim-
+lation. The exterior of the polycarbonate is assumed to be                     ulated results. This could be due to: (i) the use of the
+perfectly insulated in our model. The relevant empirical                       polycarbonate instead of a Dewar ﬂask, which inevitably
+correlations are summarized in Table 3 [8,11].                                 increases the heat gain during the experiment; (ii) readings
+                                                                               of the temperature sensor at the return gas outlet are af-
+4. Results and discussion                                                      fected by the ambient conditions on account of the minute-
+                                                                               ness of the exit port. However, it is observed that the
+    This simulation was applied to a Hampson-type Joule–                       relative errors between the simulations and experiments
+Thomson (J–T) cryocooler which is shown in Fig. 1 and                          all fell within 3%.
+its dimensions are delineated in Table 1.                                         Fig. 5 shows the simulated temperature–entropy dia-
+    Figs. 3 and 4 feature the elevation view of the helical coil               gram of the cryogen in the cryocooler. The trend is similar
+capillary tube and ﬁns and the cross-sectional view of the                     to a typical T–S chart [8]. However, we ﬁnd that the pres-
+J–T cryocooler respectively as obtained from the geometry                      sure drops much more rapidly in the high pressure gas
+model. This provides the real locus of the helical coil tube                   channel due to the higher frictional loss and expansion
+590                                                 H.T. Chua et al. / International Journal of Heat and Mass Transfer 49 (2006) 582–593
+
+Table 4
+A comparison between the experimental data [6] and simulation results
+Case        Pressure (bar)                                                      Temperature (K)                                   Mv (SLPM)                      Temperature (Toutlet, K)                     Relative error (%)
+            p1               p3                                                 Tinlet              Tsat = f(p3)                                                 Experiment                    Simulation
+1           179.12           1.7272                                             291.49              92.68                         13.927                         282.57                        276.93         2.00
+2           169.86           1.7460                                             291.40              92.80                         13.102                         283.73                        277.12         2.33
+3           160.10           1.6362                                             292.25              92.11                         12.060                         284.77                        278.53         2.19
+4           149.66           1.4713                                             292.14              90.99                         10.948                         284.90                        279.20         2.00
+5           140.47           1.3426                                             291.94              90.06                         10.145                         284.98                        279.34         1.98
+
+
+
+                                                    320
+                                                                               Input Pressure: 179.12 bar         Iso bar (179.12 bar)             Iso bar (1.7272 bar)
+                                                                               Input Temperature: 291.49K
+                                                                                                                                           1                                      Iso bar (1.55 bar)
+                                                                                                                                                                           5
+                                                    280
+                                                                                                                                                                          5'
+                                                                                                        JT_Inversion Curve
+
+
+                                                    240
+                                  Temperature (K)
+
+
+
+
+                                                                                                                                               Isobar (81.40 bar)
+                                                    200
+
+                                                                                                                                    2
+
+                                                    160
+
+
+                                                    120
+
+                                                                                                                                               3             4
+                                                                                                              f                                    Cooling
+                                                     80
+                                                                           0                     1000                    2000                      3000                        4000                    5000
+                                                                                                                       Specific entropy (J/kg K)
+
+                                                                                       Fig. 5. A T–s diagram of the Hampson-type J–T cryocooler.
+
+
+process than in the low pressure channel. This in turn in-                                                                                  Fig. 6 presents the eﬀect of the load temperature on the
+creases the cooling capacity of the Hampson-type Joule–                                                                                  cooling capacity. With an increase in the cooling load tem-
+Thomson (J–T) cryocooler and demonstrates the eﬃcacy                                                                                     perature, the cooling capacity increases greatly. This cor-
+of the recuperative method in substantially improving its                                                                                roborates with the basic theory commonly used in the
+performance. The Joule–Thomson (J–T) inversion curve                                                                                     traditional air-conditioning and refrigerant systems. It is
+has also been plotted into the chart. To the right of the                                                                                noted that the cooling capacity is almost linearly propor-
+curve is where the cooling process occurs.                                                                                               tional to the load temperature.
+
+
+                                                                           9.00
+                                                                                   Case1 : P1 = 179.12bar, T1 = 291.49 K, Mv = 13.927 SLPM
+                                                                                   Case5 : P1 = 140.47bar, T1 = 291.94 K, Mv = 10.145 SLPM
+
+                                                                           8.00
+                                                     Cooling capacity, W
+
+
+
+
+                                                                           7.00                                                                         Case 1
+
+
+
+                                                                           6.00
+
+                                                                                                                                  Case 5
+                                                                           5.00
+
+
+                                                                           4.00
+
+
+                                                                           3.00
+                                                                               85             90            95            100            105          110            115              120          125
+                                                                                                                             Load temperature, K
+
+                                                                                      Fig. 6. Eﬀect of the load temperature on the cooling capacity.
+                                      H.T. Chua et al. / International Journal of Heat and Mass Transfer 49 (2006) 582–593                                                                 591
+
+                                                    8.0
+
+                                                    7.5
+
+                                                    7.0
+
+
+
+                         Cooling capacity, W
+                                                                                       Cooling load temperature at 110 K
+                                                    6.5
+
+                                                    6.0
+
+                                                    5.5
+
+                                                    5.0                                                                              Cooling load temperature at 95 K
+
+
+                                                    4.5
+
+                                                    4.0
+                                                       140                                      150                          160                       170                           180
+                                                                                                                  Input pressure, bar
+
+                                                                                 Fig. 7. Eﬀect of the input pressure on the cooling capacity.
+
+
+
+                                                                      8.60
+                                                                             Case 1: P1 = 179.12 bar,T1 = 291.49 K, Mmax = 13.927 SLPM
+                                                                             Case 4: P1 = 149.66 bar,T1 = 292.14 K, Mmax = 10.948 SLPM
+                                                                      8.20
+
+                                                                      7.80
+                                               Cooling capacity (W)
+
+
+
+
+                                                                      7.40                                                                                    Choked Point
+                                                                                                                                          Case 1
+
+                                                                      7.00
+
+                                                                      6.60
+                                                                                     Invalid                                                                        Invalid
+                                                                                     Range                                                                          Range
+                                                                      6.20
+
+                                                                      5.80                                                                                    Choked Point
+                                                                                                                                         Case 4
+                                                                      5.40
+
+                                                                      5.00
+
+                                                                      4.60
+                                                                         0.80                  0.85               0.90                   0.95            1.00                 1.05
+                                                                                                Normalized volumetric flow rate (Mv/Mmax)
+
+                                                                       Fig. 8. Eﬀect of the cryogen volumetric ﬂow rate on the cooling capacity.
+
+
+    The higher the heat exchanger inlet pressure, the higher                                                                     The COPs and FOMs of the Hampson-type J–T cryoco-
+the cooling capacity that could be achieved. This is evident                                                                  oler at diﬀerent inlet pressures and the corresponding max-
+from the simulation results as shown in Fig. 7. Within our                                                                    imum cryogen ﬂow rates are plotted in Fig. 9. It is clear
+simulated range, the cooling capacity increases with the in-                                                                  that these two parameters improve with the inlet pressure.
+let pressure. It is observed from the chart that the cooling                                                                     Fig. 10 shows the variations of eﬀectiveness and lique-
+capacity increases gently at the lower pressure range while                                                                   ﬁed yield fractions under diﬀerent inlet pressures. It is
+it increases more rapidly at the higher range.                                                                                shown from the chart that:
+    Fig. 8 shows the eﬀect of the cryogen ﬂow rate on the
+cooling capacity. Within the valid range as considered in                                                                          (i) the Hampson-type J–T cryocooler have relatively low
+our simulation, the higher the ﬂow rate supplied to the heat                                                                           yields with only about 10% of the circulated gas
+exchanger, the higher the achievable cooling capacity. The                                                                             becoming liquid,
+choked point happens when the local entropy generation                                                                            (ii) the liqueﬁed yield fraction increases with the input
+equals zero and the entropy generation becomes negative                                                                                pressure,
+when liquid phase exists. This ﬁgure eﬀectively demon-                                                                           (iii) the cryocooler eﬀectiveness decreases as the input
+strates the ability of our formalism in ascertaining the max-                                                                          pressure increases, and
+imum cryogen ﬂow rate based on a set of given heat                                                                               (iv) the liqueﬁed yield fraction is sensitive to the heat
+exchanger speciﬁcations.                                                                                                               exchanger eﬀectiveness.
+592                                                  H.T. Chua et al. / International Journal of Heat and Mass Transfer 49 (2006) 582–593
+
+                                                    0.14                                                                                           0.81
+
+                                                    0.13                                                             Figure of merit
+                                                                                                                                                   0.80
+
+
+                       Coefficient of performance
+                                                    0.12
+                                                                                                                                                   0.79
+
+
+
+
+                                                                                                                                                           Figure of merit
+                                                    0.11
+                                                                                Ideal J-T Cycle
+
+                                                    0.10                                                                                           0.78
+                                                                                                        Real J-T Cryocooler
+                                                    0.09
+                                                                                                                                                   0.77
+                                                    0.08
+                                                                                                                                                   0.76
+                                                    0.07
+
+                                                    0.06                                                                                        0.75
+                                                        140      145      150         155         160         165            170       175   180
+                                                                                        Input pressure (bar)
+
+                                                    Fig. 9. Coeﬃcients of performance and ﬁgures of merit under diﬀerent inlet pressures.
+
+
+
+
+                                                    1.00                                                                                           0.100
+
+
+                                                    0.98                                                                                           0.095
+                                                                                                  Liquefied yield fraction
+
+
+
+
+                                                                                                                                                               Liquefied yield fraction
+                                                    0.96                                                                                           0.090
+                                                                            Effectiveness
+                       Effectiveness
+
+
+
+
+                                                    0.94                                                                                           0.085
+
+
+                                                    0.92                                                                                           0.080
+
+
+                                                    0.90                                                                                           0.075
+
+
+                                                    0.88                                                                                           0.070
+                                                        140     145      150         155          160        165             170       175   180
+                                                                                       Input pressure (bar)
+
+                       Fig. 10. Variation of the eﬀectiveness and liqueﬁed yield fraction with diﬀerent inlet pressures.
+
+
+
+5. Conclusions                                                                                          avoid most of the ‘‘trial and error’’ procedures commonly
+                                                                                                        adopted.
+   A geometry model of the recuperative heat exchanger of
+the Hampson-type J–T cryocooler has been formulated
+and it accurately reproduces the actual locus of the double                                             References
+helical tube and ﬁns. Based on this, the simulation design
+                                                                                                         [1] B.Z. Maytal, Performance of ideal ﬂow regulated Joule–Thomson
+tool for a Hampson-type Joule–Thomson (J–T) cooler
+                                                                                                             cryocooler, Cryogenics 34 (1994) 723–726.
+has been developed to predict and analyze the performance                                                [2] F.C. Chou, S.M. Wu, C.F. Pai, Prediction of ﬁnal temperature
+of such cryocoolers. The result shows that the numerical                                                     following Joule–Thomson expansion of nitrogen gas, Cryogenics 33
+simulation agrees well with the experimental data. The                                                       (1993) 857–862.
+performance characteristics of a Hampson-type Joule–                                                     [3] F.C. Chou, S.B. Chien, Preliminary experimental and numerical
+                                                                                                             study of transient characteristics for a Joule–Thomson cryocooler,
+Thomson (J–T) cooler are analyzed and discussed. Our
+                                                                                                             Cryogenics 35 (1995) 311–316.
+formalism is therefore useful for the prediction, estimation                                             [4] S.B. Chien, L.T. Chen, F.C. Chou, A study on the transient
+and evaluation of the Hampson-type J–T coolers. It                                                           characteristics of a self-regulating Joule–Thomson cryocooler, Cryo-
+provides realistic design solutions for manufacturers and                                                    genics 36 (1996) 979–984.
+                              H.T. Chua et al. / International Journal of Heat and Mass Transfer 49 (2006) 582–593                           593
+
+[5] H. Xue, K.C. Ng, J.B. Wang, Performance evaluation of the              [8] M.T. Flynn, Cryogenic Engineering, Marcel Dekker Inc., NewYork,
+    recuperative heat exchanger in a miniature Joule–Thomson cooler,           1997.
+    Applied Thermal Engineering 21 (2001) 1829–1844.                       [9] A. Brian, S. Sherman, H. Schwartz, Jet impingement boiling using a
+[6] K.C. Ng, H. Xue, J.B. Wang, Experimental and numerical study on a          J–T cryostat, ASME, Cryogenic Heat Transfer 167 (1991) 11–17.
+    miniature Joule–Thomson cooler for steady-state characteristics,      [10] E.W. Lemmon, A.P. Peskin, M.O. McLinden, D.G. Friend, Ther-
+    International Journal of Heat and Mass Transfer 45 (2002) 609–             modynamic and transport properties of pure ﬂuids, NIST Standard
+    618.                                                                       Reference Database 12, Version 5.0 (2000).
+[7] K.D. Timmerhaus, T.M. Flynn, Cryogenic Process Engineering,           [11] R.H. Perry, D.W. Green, J.O. Maloney, Perrys Chemical Engineers
+    Plenum Press, New York, USA, 1989.                                         Handbook, McGraw-Hill, New York, 1997, pp. 2-318–2-337.
+

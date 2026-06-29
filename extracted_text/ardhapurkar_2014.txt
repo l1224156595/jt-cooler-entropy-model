@@ -1,0 +1,731 @@
+                                                                       Cryogenics 63 (2014) 94–101
+
+
+
+                                                             Contents lists available at ScienceDirect
+
+
+                                                                           Cryogenics
+                                           journal homepage: www.elsevier.com/locate/cryogenics
+
+
+
+
+Performance optimization of a miniature Joule–Thomson cryocooler
+using numerical model
+P.M. Ardhapurkar a,b, M.D. Atrey a,⇑
+a
+    Mechanical Engineering Department, IIT Bombay, Mumbai 400 076, India
+b
+    S.S.G.M. College of Engineering, Shegaon 444 203, India
+
+
+
+a r t i c l e          i n f o                         a b s t r a c t
+
+Article history:                                       The performance of a miniature Joule–Thomson cryocooler depends on the effectiveness of the heat
+Received 14 April 2014                                 exchanger. The heat exchanger used in such cryocooler is Hampson-type recuperative heat exchanger.
+Received in revised form 9 July 2014                   The design of the efﬁcient heat exchanger is crucial for the optimum performance of the cryocooler.
+Accepted 15 July 2014
+                                                         In the present work, the heat exchanger is numerically simulated for the steady state conditions and
+Available online 27 July 2014
+                                                       the results are validated against the experimental data available from the literature. The area correction
+                                                       factor is identiﬁed for the calculation of effective heat transfer area which takes into account the effect of
+Keywords:
+                                                       helical geometry. In order to get an optimum performance of the cryocoolers, operating parameters like
+Joule–Thomson cryocooler
+Heat exchanger
+                                                       mass ﬂow rate, pressure and design parameters like heat exchanger length, helical diameter of coil, ﬁn
+Optimization                                           dimensions, ﬁn density have to be identiﬁed. The present work systematically addresses this aspect of
+Cooling capacity                                       design for miniature J–T cryocooler.
+Performance                                                                                                                 Ó 2014 Elsevier Ltd. All rights reserved.
+
+
+
+
+1. Introduction                                                                        design of Hampson-type heat exchanger is crucial due to its com-
+                                                                                       plex geometry, variation in thermo-physical properties of ﬂuid
+    Joule–Thomson (J–T) cryocoolers have been widely used for                          and thermal losses. Ng et al. [1] and Xue et al. [2] reported experi-
+many applications such as cooling of infrared detectors, cryosurgery                   mental and numerical study of the J–T cryocooler for steady-state
+probes, thermal cameras, and missile guidance systems, due to their                    characteristics with argon as a working ﬂuid. Chua et al. [4] have
+special features such as simple conﬁguration, compact structure and                    argued that, Ng et al. [1] and Xue et al. [2], in their numerical work,
+rapid cooldown characteristics. It consists of a recuperative heat                     have not used the actual heat transfer area for the low pressure
+exchanger, an expansion device, and an evaporator. Fig. 1 shows                        return stream in the helical heat exchanger, but have used some cor-
+the schematic of a J–T cryocooler. The thermodynamic performance                       rection factors to compute effective area of heat transfer in the
+of these cryocoolers is mainly governed by the effectiveness of the                    return line. Additionally, there is very little information available
+heat exchanger. Usually, the heat exchanger is Hampson-type                            in the literature related to the effect of various operating and design
+ﬁnned tube heat exchanger. The ﬁnned tubes are helically wound                         parameters on the performance of the J–T cryocooler.
+on mandrel and shield is provided on the outside of the coil. The                          The design of recuperative heat exchanger for its optimum per-
+working ﬂuid such as nitrogen, argon at high pressure ﬂows inside                      formance depends on many parameters such as type of ﬂuid, mass
+the helically coiled ﬁnned tube, and returns over the ﬁns after                        ﬂow rate, supply pressure, and various design parameters such as
+expansion through an oriﬁce at the end of heat exchanger. The                          heat exchanger length, ﬁn tube diameter, helical diameter of coil,
+low-pressure stream circulates over the ﬁnned tube surface in oppo-                    ﬁn dimensions, and ﬁn density. In the present work, numerical
+site direction to the high-pressure stream. The process 1–2 repre-                     simulation of the heat exchanger is performed to carry out the
+sents the heat rejection by the hot ﬂuid at high pressure, whereas                     parametric study for the optimum performance of the cryocooler.
+the process 4–5 is the heat gain by the cold ﬂuid at low pressure.
+    Several researchers have worked to compute steady state perfor-
+                                                                                       2. Numerical model of heat exchanger
+mance of the J–T cryocooler [1–4]. Few studies on transient analysis
+of J–T cryocooler have also been reported in the literature [5–7]. The
+                                                                                       2.1. Heat exchanger geometry
+
+    ⇑ Corresponding author. Tel.: +91 22 2576 7522; fax: +91 22 2572 6875.             2.1.1. Calculation of ﬂow area for low pressure stream in shell side
+   E-mail    addresses:    pm_ardhapurkar@yahoo.com         (P.M.    Ardhapurkar),        In the present study, the speciﬁcations of the heat exchanger
+matrey@iitb.ac.in (M.D. Atrey).                                                        are taken from the literature [1], which are given in Table 1. The
+
+http://dx.doi.org/10.1016/j.cryogenics.2014.07.006
+0011-2275/Ó 2014 Elsevier Ltd. All rights reserved.
+                                                          P.M. Ardhapurkar, M.D. Atrey / Cryogenics 63 (2014) 94–101                                          95
+
+
+
+   Nomenclature
+
+   A               area, m2                                                              Greek symbol
+   As              surface area, m2                                                      DP       pressure drop, Pa
+   Cp              speciﬁc heat capacity, J/kg K                                         q        density, kg/m3
+   d               diameter, m
+   df              ﬁn tube diameter, m                                                   Subscripts
+   Dh              hydraulic diameter, m                                                 a          ambient
+   Dhel            mean diameter of helical coil, m                                      c          cold ﬂuid
+   f               friction factor                                                       ci         capillary inside
+   G               mass ﬂux, kg/m2 s                                                     co         capillary outside
+   h               heat transfer coefﬁcient, w/m2 K                                      h          hot ﬂuid
+   k               thermal conductivity, w/m K                                           i          inside
+   L               length of heat exchanger, m                                           in         inlet
+   m_              mass ﬂow rate, kg/s                                                   m          mandrel
+   n               ﬁn density, number of ﬁns per meter                                   mi         mandrel inside
+   Nﬁns/coil       number of ﬁns per coil turn                                           mo         mandrel outside
+   P               pressure, Pa                                                          o          outside
+   p               perimeter of heat transfer, m                                         out        outlet
+   Pr              Prandtl number                                                        r          radiation
+   Re              Reynolds number                                                       s          shield
+   t               mean ﬁn thickness, m                                                  si         shield inside
+   T               temperature, K                                                        so         shield outside
+   u               mean velocity, m/s                                                    w          wall
+
+
+
+
+accurate calculation of the ﬂow area for the low-pressure stream is                          Alternatively, the projected area method [8] can be used to cal-
+essential for modeling the ﬁnned tube heat exchanger. Fig. 2 shows                       culate ﬂow area and outside perimeter of the ﬁnned tube. Accord-
+the cross-section of the ﬁnned tube heat exchanger. In order to cal-                     ing to this method, the total available free ﬂow area on shell side,
+culate ﬂow area for low pressure stream, Ac, cross-sectional area of                     Ac, neglecting diametrical clearance is given in Eq. (3).
+tube without ﬁns and area of ﬁns in one coil turn is subtracted
+                                                                                         Ac ¼ pDhel ½ðdf  dco Þð1  n  tÞ                              ð3Þ
+from the total annular area between shield and mandrel. It is
+expressed in Eq. (1)                                                                     where n is number of ﬁns per m.
+       p     2     2        p              2                2
+Ac ¼       ðdsi  dmo Þ  ½ðDhel þ dco Þ  ðDhel  dco Þ                                2.1.2. Calculations of surface area & Perimeter of ﬁnned tube
+       4                4
+        tðdf  dco Þ  Nfins per coil                                          ð1Þ          In order to calculate outside perimeter of the ﬁnned tube, calcu-
+                                                                                         lations are done for one turn of the coil neglecting the surface area
+where dsi is inside diameter of shield, dmo is outside diameter of                       of tips of the ﬁns. The outside surface area of ﬁnned tube is calcu-
+mandrel, Dhel is diameter of the helical coil, df is ﬁnned tube diam-                    lated by subtracting surface area occupied by base of all ﬁns on
+eter, dco is the ﬁn root diameter, and t is mean thickness of the ﬁn.                    tube in one coil turn from the surface area of bare capillary tube
+Nﬁns per coil represents the number of ﬁns per turn of the coil, which                   and the surface area of two sides of all ﬁns in one coil turn. There-
+is given in Eq. (2).                                                                     fore, surface area offered by the outer ﬁnned surface in one coil
+                     pDhel                                                               turn, As, is calculated as given in Eq. (4).
+Nfins per coil ¼                                                                ð2Þ                 hn                             i
+                   fin pitch                                                                               2    2
+                                                                                         As ¼ p 2        ðdf  dco Þ þ dco ð1  ntÞ Dhel                  ð4Þ
+                                                                                                    2
+                                                                                            Hence, perimeter of outer ﬁnned surface (surface area per unit
+                                                                                         axial length), pco, is obtained as
+
+                                                                                         Table 1
+                                                                                         Speciﬁcations of the heat exchanger [1].
+
+                                                                                            Parameters                                            Dimension
+                                                                                            Inside diameter tube, dci (mm)                        0.3
+                                                     Heat                                   Outside diameter tube, dco (mm)                       0.5
+                                                     exchanger                              Inside diameter of mandrel, dmi (mm)                  2.3
+                                                                                            Outside diameter of mandrel, dmo (mm)                 2.5
+                                                                                            Inside diameter of shield, dsi (mm)                   4.5
+                                                                                            Outside diameter of shield, dso (mm)                  4.8
+                                                                                            Length of heat exchanger, L (mm)                      50
+                                                                                            Straight length of tube (mm)                          549.5
+                                                                                            Diameter of helical coil, Dhel (mm)                   3.5
+                                                                                            Pitch of tube (mm)                                    1.0
+                                                                                            Number of turn of tube                                50
+                                                                                            Height of ﬁn (mm)                                     0.25
+                                                                                            Pitch of ﬁn (mm)                                      0.3
+                                                                                            Thickness of ﬁn, t (mm)                               0.1
+                                                                                            Fin density (ﬁns/mm)                                  3.3
+                                Fig. 1. J–T cryocooler.
+96                                                           P.M. Ardhapurkar, M.D. Atrey / Cryogenics 63 (2014) 94–101
+
+
+                                                                                                Momentum equation:
+                                                                Fin
+                                                                                                          2
+                                                                                            dP    2fG      dð1=qÞ
+                                                                                               ¼      G2                                                                             ð7Þ
+                                                                                            dx     qd        dx
+
+                                                                                            where the fanning friction factor for ﬂow in a helical coil, f is given
+                                                                                            by
+                                                                                                                  
+                                                                                                              dci
+                                                                                            f ¼ 0:184 1 þ 3:5         Re0:2
+                                                                                                              Dhel
+                                                                                                Energy equations:
+                                                                                                                                 dT h
+                                                                                            ðaÞ Hot fluid :      _ h Cph
+                                                                                                                 m                    ¼ hh pci ðT w  T h Þ                            ð8Þ
+                                                                                                                                 dx
+
+                                                                                                                   :             dT c
+                                                                                            ðbÞ Cold fluid : mc Cpc                   ¼ hc ½pco ðT c  T w Þ þ psi ðT c  T s Þ
+                                                                                                                                 dx
+                                                                                                                                        þ pmo ðT c  T m Þ                            ð9Þ
+
+                                                                                                                                                    2
+                                                                                                                                                   d Tw
+                                                                                            ðcÞ Finned capillary tube :                    kw Aw        2
+                                                                                                                                                            ¼ hh pci ðT w  T h Þ
+                                                                                                                                                   dx
+                                                                                                                                                              þ hc pco ðT w  T c Þ   ð10Þ
+
+                                                                                                                                 2
+                                                                                                                                d Tm
+                                                                                            ðdÞ Mandrel :        k m Am              2
+                                                                                                                                         ¼ hc pmo ðT m  T c Þ                        ð11Þ
+                                                                                                                                dx
+                                                                                                                        2
+                                                                                                                       d Ts
+                                                                                            ðeÞ Shield :      ks As         2
+                                                                                                                                ¼ hc psi ðT s  T c Þ þ hr pso ðT 4s  T 4a Þ         ð12Þ
+                                                                                                                       dx
+                                                                                              Convective heat transfer coefﬁcient for hot side ﬂuid for single
+                                                                                            phase turbulent ﬂow, Re > 1  104 is given in Eq. (13).
+                                                                                                                                           
+                                                                                                                         2=3          dci
+                                                                                            hh ¼ 0:023  Cph Gh Re0:2
+                                                                                                                  h    Prh     1 þ 3:5                                                ð13Þ
+                                                                                                                                       Dhel
+                     Fig. 2. Cross-sectional view of J–T heat exchanger.
+                                                                                               Convective heat transfer coefﬁcient for cold side ﬂuid for turbu-
+              hn                                iD                                          lent ﬂow, 2.0  103 < Re < 3.2  104 is given in Eq. (14).
+          2          2    2                       hel
+pco ¼ p            ðdf  dco Þ þ dco ð1  ntÞ                                      ð5Þ
+              2                                  df
+                                                                                            hc ¼ 0:26  Cpc Gc Re0:4
+                                                                                                                 c    Pr2=3
+                                                                                                                        c                                                             ð14Þ
+   Hydraulic diameter for return stream for pressure drop estima-
+tion is calculated as
+             4Ac                                                                            2.2.2. Boundary conditions
+Dh ¼                                                                                           Adiabatic boundary conditions are used at both, the hot and the
+       Wetted perimeter
+                                                                                            cold ends of the heat exchanger which are given in Eqs. (15) and
+2.1.3. Assumptions                                                                          (16), respectively.
+   The assumptions made in the numerical modeling of the heat                                                               dT w      dT s      dT m
+exchanger for J–T cryocooler are as given below.                                            At x ¼ 0; T h ¼ T h;in ;             ¼ 0;      ¼ 0;      ¼ 0; P ¼ Ph;in                   ð15Þ
+                                                                                                                             dx       dx         dx
+1. Heat transfer is one dimensional along the axis of heat                                                                  dT w      dT s      dT m
+   exchanger.                                                                               At x ¼ L; T c ¼ T c;in ;             ¼ 0;      ¼ 0;      ¼ 0; P ¼ Pc;in                   ð16Þ
+                                                                                                                             dx       dx         dx
+2. Heat conduction in radial direction across the capillary wall is
+   neglected.                                                                                  The above governing Eqs. (6)–(12) are solved over the control
+3. The helical tube is assumed to be perfectly circular and closely                         volume using ﬁnite difference technique in MATLAB. It is an accu-
+   spaced.                                                                                  rate method as compared to segmental approach since the conduc-
+4. Diametrical clearance between ﬁns and shield is neglected.                               tion and radiation losses can be considered in this method. The
+5. The emissivity of the shield is assumed to be constant with                              numerical solution to the descretized form of the governing equa-
+   respect to variation in shield temperature.                                              tions is obtained using Gauss–Seidel iterative method. The Gauss–
+                                                                                            Seidel method requires much less memory than the direct matrix
+2.2. Governing equations and boundary conditions                                            solution method and requires less computational effort as well.
+                                                                                            At each node, temperatures are initialized using a set of reasonable
+2.2.1. Governing equations                                                                  guess values. The ﬁnite difference equation that results from an
+    The governing equations used in the numerical model are as                              energy balance on each control volume is solved explicitly for
+follows:                                                                                    the temperature of the node, T(i), as a function of the temperatures
+    Continuity equation:                                                                    of the surrounding nodes. Properties are updated with local tem-
+ _
+dm   dðGAÞ                                                                                  perature and pressure conditions in the simulation. All properties
+   ¼       ¼0                                                                      ð6Þ
+dx     dx                                                                                   of the working ﬂuid are evaluated using BWR-S equation of state
+      _ ¼ quA ¼ GA.
+where m                                                                                     in aspenONE software [9].
+                                                                        P.M. Ardhapurkar, M.D. Atrey / Cryogenics 63 (2014) 94–101                                                                              97
+
+
+3. Validation of the model                                                                             ating conditions. This is probably the only experimental data avail-
+                                                                                                       able in the literature for temperature proﬁles in a miniature J–T
+   The numerical model developed is validated against the exper-                                       cryocooler. The wetted outside perimeter of the heat exchanger
+imental results available in the literature [1]. Figures 3 and 4 show                                  is reduced step-by-step to study its effect on the temperature pro-
+the comparison of predicted temperature proﬁles for two different                                      ﬁles. The numerical analysis is performed systematically in order
+cases of supply pressures of 179 and 140 bar, respectively, when                                       to achieve the minimum difference between the predicted and
+the working ﬂuid is argon. It is clear from these ﬁgures that the                                      the experimental temperature proﬁles for different operating con-
+temperature proﬁles for the hot ﬂuid are in good agreement with                                        ditions. It is noted that, with the decrease in surface area on the
+the experimental results. However, the temperature proﬁles of                                          cold side, temperatures of the cold ﬂuid decrease, while there is
+the cold ﬂuid do not match very well. It over predicts the temper-                                     not much change in the temperatures of the hot ﬂuid. Using area
+atures which indicates that the theoretically computed rate of heat                                    correction factor of 0.3, the predicted and the experimentally
+gain by the cold ﬂuid is higher. It means that, in actual case there is                                obtained temperature proﬁles show a reasonably close match. It
+inefﬁcient heat transfer between the cold ﬂuid and the outside sur-                                    means that the effective heat transfer area is 70% of the actual area
+face area of the ﬁnned tube. This may be due to reduction in actual                                    on the cold side. A further reduction in the theoretical area shows
+heat transfer area because of non-uniform ﬂow distribution over                                        mismatch in the predicted and the experimentally obtained tem-
+the ﬁnned surface. In other words, effective heat transferring area                                    perature proﬁles of the hot and the cold ﬂuid.
+which interacts with the cold ﬂuid on the shell side is less. There-                                       Figures 5 and 6 show the temperature proﬁles for area correc-
+fore, it necessitates the use of area correction factor to compute                                     tion factor equal to 0.3. These ﬁgures reveal that the temperature
+effective heat exchange area for the return stream. This is also                                       proﬁles obtained with the correction factor are in good agreement
+pointed out by Chua et al. [4] without giving actual value for the                                     with the experimental data for both the cases of the supply pres-
+same.                                                                                                  sures. These ﬁgures also compare the pressure distribution of the
+   In the present work, the area correction factor is determined for                                   hot ﬂuid with that reported by Ng et al. [1] for both the cases of
+the heat transfer area on the cold side. The relevant condition for                                    the supply pressure. The total pressure drop in the hot ﬂuid is
+area correction factor is to validate the numerical results against                                    108.7 bar for the case of supply pressure of 179.12 bar, whereas
+the experimental data reported by Ng et al. [1] for different oper-                                    it is 71.7 bar when the supply pressure is 140.47 bar. The hot ﬂuid
+                                                                                                       pressure proﬁles are in close approximation with the results given
+                                                                                                       in the literature [1].
+                   300
+                                                                          Ph,in = 179.12 bar
+                   275
+                                                                                                                           300                                                                       1.2
+                   250                                                                                                                                                      Ph,in = 179.12 bar
+                                                                                                                           275
+                                                                                                                                                                                                     1
+  Temperature, K
+
+
+
+
+                   225
+                                                                                                                           250
+                                                                                                                                                                                                     0.8
+                                                                                                          Temperature, K
+
+
+
+
+                   200
+                                                                                                                           225
+
+
+
+
+                                                                                                                                                                                                           Ph/Ph,in
+                   175
+                                                                                                                           200                                                                       0.6
+
+                   150        Hot fluid
+                                                                                                                           175         Hot fluid
+                              Cold fluid
+                                                                                                                                       Hot fluid (Ng et al.)                                         0.4
+                   125        Hot fluid [Ng et al.]                                                                        150         Cold fluid
+                              Cold fluid [Ng et al.]                                                                                   Cold fluid (Ng et al.)                                        0.2
+                   100                                                                                                     125         Ph
+                         0   0.1      0.2    0.3    0.4     0.5   0.6    0.7      0.8    0.9       1                                   Ph (Ng et al.)
+                                            Heat exchanger length, (x/L)                                                   100                                                                       0
+                                                                                                                                 0   0.1   0.2    0.3    0.4    0.5   0.6   0.7    0.8   0.9     1
+                             Fig. 3. Temperature proﬁles (Ph,in = 179.12 bar).                                                                   Heat exchanger length, (x/L)
+
+                                                                                                                    Fig. 5. Temperature proﬁles with area correction factor (Ph,in = 179.12 bar).
+
+                   300
+                                                                               Ph,in =140.47 bar
+                   275                                                                                                     300                                                                       1.2
+                                                                                                                                                                            Ph,in = 140.47 bar
+                   250                                                                                                     275
+                                                                                                                                                                                                     1
+  Temperature, K
+
+
+
+
+                                                                                                                           250
+                   225
+                                                                                                          Temperature, K
+
+
+
+
+                                                                                                                                                                                                     0.8
+                                                                                                                           225
+                   200
+                                                                                                                                                                                                           Ph/Ph,in
+
+
+
+
+                                                                                                                           200                                                                       0.6
+                   175
+                                                                                                                           175         Hot fluid
+                                                                                                                                       Hot fluid (Ng et al.)                                         0.4
+                   150             Hot fluid                                                                               150         Cold fluid
+                                   Cold fluid                                                                                          Cold fluid (Ng et al.)
+                   125                                                                                                                                                                               0.2
+                                   Hot fluid - Ng et al.                                                                   125         Ph
+                                   Cold fluid - Ng et al.                                                                              Ph (Ng et al.)
+                   100                                                                                                     100                                                                       0
+                         0   0.1      0.2    0.3    0.4     0.5   0.6    0.7      0.8    0.9       1                             0   0.1   0.2    0.3    0.4    0.5   0.6   0.7    0.8   0.9     1
+                                            Heat exchanger length, (x/L)                                                                         Heat exchanger length, (x/L)
+
+                             Fig. 4. Temperature proﬁles (Ph,in = 140.47 bar).                                      Fig. 6. Temperature proﬁles with area correction factor (Ph,in = 140.47 bar).
+98                                                              P.M. Ardhapurkar, M.D. Atrey / Cryogenics 63 (2014) 94–101
+
+
+    The predicted temperatures of the cold ﬂuid at the outlet of the                                                                   1                                                                                             0.7
+                                                                                                                                                          Working fluid: Argon
+heat exchanger are compared with the experimental data and the                                                                                                   Case 1:
+simulation results from the literature. Table 2 gives the validation                                                                              Ph,in = 179.12 bar, Pc,in = 1.7272 bar
+                                                                                                                                     0.99                                                                                            0.6
+
+
+
+
+                                                                                                                                                                                                                                           Pressure drop in cold fluid, bar
+                                                                                                   Effectiveness of heat exchanger
+                                                                                                                                                   Th,in = 291.49 K, Tc,in = 110.36 K
+of the numerical results in tabular form for the outlet temperature                                                                                              Case 2:
+                                                                                                                                                  Ph,in = 140.47 bar, Pc,in = 1.3426 bar
+of the cold ﬂuid as well as relative errors between predicted and                                                                                   Th,in = 291.94 K, Tc,in = 108.7 K
+                                                                                                                                     0.98                                                                                            0.5
+actual results. Table 3 compares the results for pressure drop in
+both, the hot and the cold ﬂuid against the literature data. It is
+noted that the pressure drop in both, the hot and the cold ﬂuid,                                                                     0.97                                                                                            0.4
+are comparable with that of the literature values. It is clear from
+Table 2 that the predicted temperature of the cold ﬂuid at the out-                                                                  0.96                                                                                            0.3
+let is close to experimental values. The relative error in the simu-
+lated results for the outlet temperatures of the ﬂuid are within                                                                                                                                       Case 1: Effectiveness
+                                                                                                                                     0.95                                                              Case 2: Effectiveness         0.2
+1% limit.                                                                                                                                                                                              Case 1: Pressure drop
+                                                                                                                                                                                                       Case 2: Pressure drop
+                                                                                                                                     0.94                                                                                            0.1
+                                                                                                                                            2.7       2.8      2.9      3       3.1        3.2   3.3   3.4    3.5     3.6      3.7
+
+4. Performance optimization of cryocooler                                                                                                                                   Fin density, fins/mm
+
+                                                                                                                                        Fig. 7. Effect of ﬁn density on the heat exchanger performance.
+   Performance of the J–T cryocooler depends on various design
+and operating parameters. The design parameters considered in
+the present work are ﬁn density, coil diameter, heat exchanger                                  4.1.1. Effect of ﬁn density on heat exchanger performance
+length, while the operating parameters considered are working                                       Fin density is optimized with the objective of maximizing effec-
+ﬂuid, mass ﬂow rate, and supply pressure. In the following section,                             tiveness of the heat exchanger and with the constraints of allow-
+effect of design parameters is studied for a J–T cryocooler, speciﬁ-                            able pressure drop in the cold ﬂuid. Fig. 7 shows the effect of ﬁn
+cations of which are given in Table 1, while in the later section, the                          density on the effectiveness of the heat exchanger for the case with
+performance optimization is attempted for this speciﬁc design of                                the supply pressure of 179.12 bar and 140.47 bar. It is observed
+the J–T cryocooler. The optimization is carried out to maximize                                 that with the increase in ﬁn density, the effectiveness of the heat
+cooling capacity at low temperature for which J–T cryocooler is                                 exchanger increases due to increased area of heat transfer. How-
+designed. The parameters optimized are heat exchanger length,                                   ever, increase in effectiveness is less beyond certain ﬁn density,
+pressure, mass ﬂow rate for different working ﬂuids, argon and                                  i.e. 3.3 ﬁns per mm. This is due to more resistance to ﬂow on the
+nitrogen. The constraints in optimizing different parameters are                                cold side. Fig. 7 also shows the effect of ﬁn density on the pressure
+as given below.                                                                                 drop in the cold ﬂuid for both the cases of supply pressures. It is
+                                                                                                noted that the pressure drop on cold side increases with increase
+     (a) The condition of the hot stream at the outlet of the heat                              in ﬁn density for both the cases of supply pressures. It is also found
+         exchanger should be such that the state of the working ﬂuid                            that the pressure drop in the cold ﬂuid increases with the increase
+         after isenthalpic expansion should fall in vapor dome so as                            in supply pressure for any value of ﬁn density. The pressure drop in
+         to have sufﬁcient cooling effect.                                                      the cold ﬂuid is more crucial since increased pressure drop leads to
+     (b) Pressure drop in the return line should be kept minimum so                             more power consumption. The allowable pressure drop in the cold
+         that the net pressure at the return line outlet remains above                          ﬂuid for the case of supply pressure of 179 bar is 0.7 bar, while it is
+         atmospheric pressure.                                                                  0.35 bar for the case of supply pressure of 140 bar. Therefore, opti-
+                                                                                                mum ﬁn density for both the operating pressures is 3.3.
+
+
+4.1. Effect of geometry on performance of the cryocooler                                        4.1.2. Effect of helical diameter of heat exchanger on performance of
+                                                                                                the cryocooler
+   The effect of the design parameters of the heat exchanger such                                  In order to study the effect of the helical diameter of the heat
+as ﬁn density, helical coil diameter on the performance of the cryo-                            exchanger on the performance of the cryocooler, two cases of the
+cooler is studied to determine its optimum performance.                                         helical diameters, 3.5 mm and 4.5 mm are considered. The heat
+
+Table 2
+Prediction of heat exchanger temperatures.
+
+     Input conditions                                                               Tc,out (K) (Ng et al. [1])                                                                Tc,out (K) numerical                  Relative error (%)
+     Ph,in (bar)        Pc,in (bar)                 Th,in (K)      Tc,in (K)        Experimental                                              Numerical
+     179.12             1.7272                      291.49         110.36           282.57                                                    282.85                          284.38                                +0.63
+     169.86             1.7460                      291.40         110.42           283.73                                                    282.90                          285.53                                +0.63
+     160.1              1.6362                      292.25         109.9            284.77                                                    284.07                          285.23                                0.161
+     149.66             1.4713                      292.14         109.28           284.90                                                    284.19                          284.74                                0.056
+     140.47             1.3426                      291.94         108.70           284.98                                                    284.15                          284.96                                0.007
+
+
+
+
+Table 3
+Prediction of pressure drop.
+
+     Ph,in (bar)                      Pc,in (bar)                  Pressure drop (bar) (Ng et al. [1])                                                                                      Pressure drop (bar)
+                                                                   Hot ﬂuid                                                          Cold ﬂuid                                              Hot ﬂuid                           Cold ﬂuid
+     179.12                           1.7272                       109.26                                                            0.67                                                   108.69                             0.529
+     140.47                           1.3426                        77.25                                                            0.3176                                                  71.7                              0.385
+                                                                            P.M. Ardhapurkar, M.D. Atrey / Cryogenics 63 (2014) 94–101                                                                                         99
+
+
+transfer area is kept constant for both the cases. Therefore, the                                                                           200
+length of the heat exchanger decreases to 38.9 mm from 50 mm                                                                                            Argon                                                       50 MPa
+                                                                                                                                            180
+with the increase in helical diameter from 3.5 mm to 4.5 mm.                                                                                                                                                        40 MPa
+The cooling capacity is calculated at 110 K keeping all the param-                                                                          160                                                                     30 MPa
+
+
+
+
+                                                                                                               Enthalpy difference, kJ/kg
+eters constant for both the cases. Supply pressure for argon is ﬁxed                                                                        140                                                                     20 MPa
+at 200 bar.                                                                                                                                                                                                         10 MPa
+                                                                                                                                            120
+    Fig. 8 gives the comparison of the cooling capacity variation
+with respect to mass ﬂow rate for two different cases of the helical                                                                        100
+diameter. It is observed that the cooling capacity is more for the                                                                           80
+heat exchanger having less helical diameter. This is due to higher
+                                                                                                                                             60
+turbulence due to secondary ﬂows in the heat exchanger. Due to
+increase in the helical diameter, the heat transfer rate decreases                                                                           40
+while there is compensation in pressure drop in the cold ﬂuid                                                                                20
+due to reduced ﬂow path for the cold ﬂuid. Therefore, the decrease
+in the maximum cooling capacity is only 3.7% with the increase in                                                                             0
+                                                                                                                                                  80   100     120   140    160   180   200    220   240     260     280     300
+the helical diameter for the above case. The maximum cooling
+                                                                                                                                                                              Temperature, K
+capacity corresponds to the same mass ﬂow rate of 0.28 g/s for
+both the cases.                                                                                                                                                Fig. 9. Ideal cooling capacity for argon.
+
+
+4.2. Effect of operating parameters on performance of the cryocooler
+                                                                                                                                            200
+                                                                                                                                                                Nitrogen                                           50 MPa
+   In this section, the effect of the working ﬂuid and other operat-                                                                        180
+                                                                                                                                                                                                                   40 MPa
+ing parameters such as mass ﬂow rate, supply pressure on the                                                                                160
+                                                                                                              Enthalpy difference, kJ/kg
+                                                                                                                                                                                                                   30 MPa
+cooling capacity is analyzed to determine the optimum perfor-
+                                                                                                                                            140                                                                    20 MPa
+mance of the cryocooler.
+                                                                                                                                            120                                                                    10 MPa
+
+                                                                                                                                            100
+4.2.1. Effect of working ﬂuid
+    Usually, nitrogen and argon are used as working ﬂuids in the J–T                                                                        80
+cryocooler. The properties of the ﬂuid signiﬁcantly affect the per-                                                                         60
+formance of the cryocooler. In a perfect recuperator (i.e. one with
+an inﬁnite conductance), maximum possible refrigeration capacity                                                                            40
+per unit mass ﬂow is the minimum value of the speciﬁc enthalpy                                                                              20
+difference (isothermal J–T effect) over the entire operating temp
+                                                                                                                                             0
+range. In order to study the effect of ﬂuid on the performance of                                                                                 80   100     120   140    160   180   200    220   240     260     280     300
+the cryocooler, ideal cooling capacities are calculated for two dif-                                                                                                          Temperature, K
+ferent ﬂuids: nitrogen and argon. Figures 9 and 10 show variation
+in the speciﬁc enthalpy difference with respect to supply pressure                                                                                           Fig. 10. Ideal cooling capacity for nitrogen.
+for argon and nitrogen, respectively. It is observed that the
+enthalpy difference between the two pressures decreases at higher
+temperatures since gas behaves more like an ideal gas. The mini-                                           possible cooling capacity of the J–T cryocooler with the use of
+mum enthalpy difference at temperature of 300 K increases with                                             nitrogen and argon is compared in Table 4. It is noted that the ideal
+the increase in supply pressure up to 40 MPa. At pressures higher                                          cooling capacity for argon is more than that for nitrogen for the
+than 40 MPa, the increase in ideal cooling capacity is less for argon;                                     same operating range of temperatures and pressures.
+however, there is decrease in cooling capacity in the case of nitro-                                          Fig. 11 compares the cooling capacity of the J–T cryocooler
+gen for increase in supply pressure beyond 40 MPa. The maximum                                             working with argon and nitrogen for the same operating condi-
+                                                                                                           tions. As pointed out in Table 4, it is found that the cooling capacity
+                                                                                                           for argon at 110 K is more than that for nitrogen at any operating
+                        8
+                                                                                                           mass ﬂow rate of the ﬂuid. The difference in the cooling capacity
+                                  Helical dia. = 3.5 mm                                                    increases with the increase in the mass ﬂow rate. The maximum
+                        7         Helical dia. = 4.5 mm
+                                                                                                           cooling capacity obtained is 6.79 W at the mass ﬂow rate of
+                        6                                                                                  0.28 g/s for argon. In the case of nitrogen, the maximum cooling
+  Cooling capacity, W
+
+
+
+
+                                                                                                           capacity is 4.0 W only at the mass ﬂow rate of 0.22 g/s. This is
+                        5                                                                                  due to reduced isothermal J–T effect for nitrogen as a working
+                                                                                                           ﬂuid. Fig. 11 also proves that the pressure drop in the hot ﬂuid is
+                        4
+                                                                                                           more in the case of nitrogen as compared to that for the argon.
+                        3
+                                                                                                           Due to cumulative effect of increased pressure drop in the hot ﬂuid
+                                                                                                           and reduced isothermal J–T effect, cooling capacity is lower with
+                        2       Th,in = 300 K                                                              the nitrogen as a working ﬂuid.
+                                Tc,in = 110 K
+                                                                                                              The pressure drop in the hot ﬂuid is 46.8 bar corresponding to
+                                Ph,in = 200 bar
+                        1                                                                                  maximum cooling capacity at 0.28 g/s for the case of argon. For
+                                Pc,in = 1.7 bar
+                                                                                                           nitrogen, this pressure drop is 43.3 bar corresponding to maximum
+                        0
+                         0.05      0.1     0.15     0.2     0.25      0.3     0.35     0.4     0.45        cooling capacity at 0.22 g/s. It is also noted from Fig. 11 that pres-
+                                                    Mass flow rate, g/s                                    sure drop in the hot ﬂuid increases signiﬁcantly with increase in
+                                                                                                           the mass ﬂow rate. In the case of argon, the pressure drop in the
+                            Fig. 8. Effect of helical diameter on performance of the cooler.               hot ﬂuid increases to 89.9 bar for mass ﬂow rate of 0.38 g/s.
+100                                                                                                   P.M. Ardhapurkar, M.D. Atrey / Cryogenics 63 (2014) 94–101
+
+
+Table 4
+Maximum cooling capacity per unit mass ﬂow rate at various supply pressures (Ph, in) and Pc,in = 1 bar.
+
+           Fluid                                         Temp. range                            Speciﬁc enthalpy difference (kJ/kg) at supply pressure in MPa
+                                                                                                10                                              20                                                     30                                40                            50
+           N2                                            80–300 K                               19.40                                           30.90                                                  36.16                             37.62                         36.73
+           Ar                                            90–300 K                               18.0                                            32.10                                                  41.10                             46.30                         48.99
+
+
+
+
+                                    8                                                                                     100
+                                                Cooling capacity - Ar                                                                                                                        12                                                                             120
+                                                                                                                                                                                                       150 bar
+                                                Cooling capacity- N2                                                      90                                                                                     Fluid: Argon             Cooling capacity
+                                    7                                                                                                                                                                  160 bar   Th,in = 300 K            Pressure drop in hot fluid
+                                                Pressure drop - Ar
+
+
+
+
+                                                                                                                                    Pressure drop in hot fluid, bar
+                                                                                                                                                                                                       170 bar   Tc,in = 110 K
+                                                Pressure drop - N2                                                        80                                                                                     Pc,in = 1.7 bar
+                                    6                                                                                                                                                        10        180 bar                                                              100
+                                                                                                                                                                                                                  L = 50 mm
+
+
+
+
+                                                                                                                                                                                                                                                                                  Pressure drop in hot fluid, bar
+                                                                                                                                                                                                       200 bar
+      Cooling capacity, W
+
+
+
+
+                                                                                                                          70                                                                           220 bar
+                                    5                                                                                                                                                                  240 bar
+
+
+
+
+                                                                                                                                                                       Cooling capacity, W
+                                                                                                                          60                                                                 8         150 bar                                                              80
+                                                                                                                                                                                                       160 bar
+                                    4                                                                                     50                                                                           170 bar
+                                                                                                                                                                                                       180 bar
+                                                                                                                          40                                                                 6         200 bar                                                              60
+                                    3                                                                                                                                                                  220 bar
+                                                                                                                          30                                                                           240 bar
+                                    2
+                                                                                                      Th,in = 300 K       20                                                                 4                                                                              40
+                                                                                                       Tc,in = 110 K
+                                    1                                                                 Ph,in = 200 bar     10
+                                                                                                      Pc,in = 1.7 bar
+                                    0                                                                                      0                                                                 2                                                                              20
+                                     0.05       0.1       0.15          0.2        0.25         0.3         0.35        0.4
+                                                                 Mass flow rate, g/s
+                                                                                                                                                                                             0                                                                            0
+                                        Fig. 11. Effect of working ﬂuid on performance of J–T cryocooler.
+                                                                                                                                                                                              0.05      0.1       0.15             0.2   0.25       0.3        0.35    0.4
+                                                                                                                                                                                                                          Mass flow rate, g/s
+
+                                                                                                                                                                                              Fig. 13. Effect of supply pressure on performance of the cryocooler.
+4.2.2. Effect of mass ﬂow rate on performance of heat exchanger
+   Fig. 12 shows the effect of mass ﬂow rate on the effectiveness of
+the heat exchanger and pressure drop in the hot ﬂuid. It is found
+that, pressure drop in the hot ﬂuid increases signiﬁcantly and                                                                                                        calculated to be 46.8 bar for the supply pressure of 200 bar, while
+effectiveness of the heat exchanger decreases with the increase                                                                                                       it is 39.8 bar for the supply pressure of 240 bar with mass ﬂow
+in mass ﬂow rate.                                                                                                                                                     0.3 g/s. This is due to the fact that both, the friction factor and
+                                                                                                                                                                      the density increase with the increase in the supply pressure. How-
+                                                                                                                                                                      ever, increment in the density is more than increment in the fric-
+4.2.3. Effect of supply pressure on performance of the cryocooler
+                                                                                                                                                                      tion factor. Therefore, the cooling capacity is more with increase
+     Fig. 13 shows the effect of supply pressure of argon on the per-
+                                                                                                                                                                      in supply pressure for any operating condition of mass ﬂow rate.
+formance of the cryocooler for the input conditions of Th,in = 300 K,
+                                                                                                                                                                      Additionally, it is observed that the increase in mass ﬂow rate
+Tc,in = 110 K, and Pc,in = 1.7 bar. It is clear from the ﬁgure that cool-
+                                                                                                                                                                      beyond 0.35 g/s leads to increased pressure drop in the cold ﬂuid.
+ing capacity increases with the increase in supply pressure. It can
+                                                                                                                                                                      For the supply pressure greater than 180 bar, the pressure drop in
+also be seen that the optimum mass ﬂow rate for producing max-
+                                                                                                                                                                      the cold ﬂuid is more than the allowable limit to have positive
+imum cooling capacity increases with the increase in supply pres-
+                                                                                                                                                                      pressure at the suction to the compressor. Therefore, maximum
+sure. The optimal mass ﬂow rate is 0.18 g/s for the supply pressure
+                                                                                                                                                                      limit on the operating mass ﬂow rate is 0.35 g/s for the supply
+of 150 bar, while it increases to 0.28 g/s for the supply pressure of
+                                                                                                                                                                      pressures greater than 180 bar. However, for the lower supply
+200 bar. Also, pressure drop in the hot ﬂuid decreases with
+                                                                                                                                                                      pressures, limit on the maximum mass ﬂow rate is determined
+increase in supply pressure. The pressure drop in the hot ﬂuid is
+                                                                                                                                                                      due to cooling capacity.
+                                                                                                                                                                          On the basis of above study, the optimum size of the heat
+                                    0.985                                    Fluid: Argon                                      80                                     exchanger to have maximum cooling capacity at low temperature
+                                                                  Th,in = 291.94 K, Tc,in = 108.7 K,                                                                  of 110 K is determined for the given operating conditions. For this,
+                                                                 Ph,in = 140.47 bar, Pc,in = 1.3426 bar                        70                                     high pressure and low pressure are 200 bar and 1.7 bar, respec-
+  Effectiveness of heat exchanger
+
+
+
+
+                                     0.98                                                                                                                             tively. It is clear from Fig. 13 that, for the heat exchanger length
+                                                                                                                               60
+                                                                                                                                                                      of 50 mm, a maximum cooling capacity of 6.8 W at 110 K can be
+                                                                                                                                        Pressure drop, bar
+
+
+
+
+                                                                                                                               50                                     achieved with supply pressure of 200 bar and mass ﬂow rate of
+                                    0.975
+                                                                                                                                                                      0.28 g/s. Also, for lower mass ﬂow rate of 0.2 g/s, the cooling capac-
+                                                                                                                               40                                     ity obtained is 5.84 W; however, this is not the maximum cooling
+                                     0.97                                                                                                                             capacity that can be obtained from the speciﬁed heat exchanger.
+                                                                                                                               30
+                                                                                                                                                                      Therefore, an optimum size of the heat exchanger should be found
+                                                                                                                               20                                     out for the speciﬁc mass ﬂow rate.
+                                    0.965                                                                                                                                 Fig. 14 shows the variation in cooling capacity with respect to
+                                                                               Effectiveness                                   10                                     the heat exchanger length. Cooling capacity decreases with the
+                                                                               Pressure drop - Hot fluid                                                              increase in length beyond optimum value because of increase in
+                                     0.96                                                                                      0
+                                         0.05          0.1              0.15              0.2            0.25            0.3                                          pressure drop in the heat exchanger. It is found from Fig. 14 that
+                                                                  Mass flow rate, g/s                                                                                 the optimum heat exchanger length required is 45 mm only, to
+                                                                                                                                                                      have maximum cooling capacity of 6.84 W when the mass ﬂow
+                                    Fig. 12. Effect of mass ﬂow rate on performance the heat exchanger.                                                               rate is 0.28 g/s. On the other hand, when the mass ﬂow rate is
+                                                                P.M. Ardhapurkar, M.D. Atrey / Cryogenics 63 (2014) 94–101                                                    101
+
+
+                         7                                                                     observations given by the other researchers. The numerical model
+                                                                                               followed in the present study is simple and gives realistic results
+                                                                                               with the inclusion of area correction factor.
+                        6.5                                                                        The cryocooler performance is analyzed to determine optimum
+                                                                                               design and operating parameters. Effect of various parameters such
+  Cooling capacity, W
+
+
+
+
+                                                                                               as supply pressure, ﬁn density, mass ﬂow rate on the performance
+                         6
+                                                                                               of the cryocooler is studied. The cooling capacity increases with
+                                                                                               increase in the supply pressure of the working ﬂuid. The optimum
+                                                                     Ph,in = 200 bar           mass ﬂow rate of the ﬂuid to have maximum cooling capacity for a
+                        5.5
+                                                                     Th,in = 300 K             given J–T cryocooler increases with the increase in supply pressure.
+                                                                     Pc,in = 1.7 bar           The optimum length of the heat exchanger for given pressure and
+                                                                     Tc, in = 110 K            temperature conditions of the ﬂuid decreases with increased in
+                         5
+                                                                        m = 0.28 g/s           mass ﬂow rate. The present work ﬁnds signiﬁcance in optimization
+                                                                        m = 0.2 g/s            and performance comparison of the given miniature J–T
+                        4.5                                                                    cryocoolers.
+                              20   30        40           50            60             70
+                                        Heat exchanger length, mm                              References
+            Fig. 14. Effect of heat exchanger length on performance of the cryocooler.         [1] Ng KC, Xue H, Wang JB. Experimental and numerical study on a miniature
+                                                                                                   Joule–Thomson cooler for steady-state characteristics. Int J Heat Mass Transfer
+                                                                                                   2002;45:609–18.
+0.2 g/s, optimum length required is 55 mm for the maximum cool-                                [2] Xue H, Ng KC, Wang JB. Performance evaluation of the recuperative heat
+                                                                                                   exchanger in a miniature Joule–Thomson cooler. Appl Therm Eng
+ing capacity. Therefore, it can be concluded that the optimum size                                 2001;21:1829–44.
+of the heat exchanger required is less for the higher mass ﬂow rate                            [3] Hong Y, Park SJ, Choi YD. A numerical study of the performance of a heat
+conditions, when the other operating conditions are kept constant.                                 exchanger for a miniature Joule–Thomson refrigerator. Cryocoolers
+                                                                                                   2009;15:379–86.
+                                                                                               [4] Chua HT, Wang X, Teo HY. A Numerical study of the Hampson-type miniature
+5. Conclusions                                                                                     Joule–Thomson cryocooler. Int J Heat Mass Transfer 2006;49:582–93.
+                                                                                               [5] Chou FC, Chien SB. Preliminary experimental and numerical study of transient
+                                                                                                   characteristics for a Joule–Thomson cryocooler. Cryogenics 1995;35:311–6.
+   In the present work, a miniature J–T cryocooler is simulated                                [6] Chien SB, Chen LT, Chou FC. A study on the transient characteristics of a self-
+using control volume approach. It is revealed that realistic heat                                  regulating Joule–Thomson cryocooler. Cryogenics 1996;36:979–84.
+exchange area needs to be considered for performance prediction.                               [7] Hong Yong-Ju, Park Seong-Je, Kim Hyo-Bong, Choi Young-Don. The cool-down
+                                                                                                   characteristics of a miniature Joule–Thomson refrigerator. Cryogenics
+Based on the experimental results and model predictions, it is clear                               2006;46:391–5.
+that the actual area of heat transfer is less than theoretically avail-                        [8] Gupta PK, Kush PK, Tiwari A. Design and optimization of coil ﬁnned-tube heat
+able heat transfer area. In view of this, a new parameter called heat                              exchangers for cryogenic applications. Cryogenics 2007;47:322–32.
+                                                                                               [9] aspenONE V 7.1. Aspen Technology Inc, Burlington, MA 01803, USA; 2009.
+transfer area correction factor is used, which conﬁrms with the
+
